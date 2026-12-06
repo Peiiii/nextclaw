@@ -1,5 +1,5 @@
 export default {
-  "generatedAt": "2026-12-05T10:36:53.095Z",
+  "generatedAt": "2026-12-06T10:17:23.217Z",
   "hero": {
     "currentLoc": 312233,
     "testLoc": 136100,
@@ -10,17 +10,12 @@ export default {
     "latestReleaseDate": "2026-11-18",
     "latestNoteDate": "2026-11-18",
     "benchmarkName": "openclaw",
-    "benchmarkCodeLines": 4207331,
+    "benchmarkCodeLines": 4205509,
     "basePercentOfBenchmark": 7.42,
     "lighterByPercent": 92.58
   },
   "trends": {
     "locDaily": [
-      {
-        "key": "2026-08-08",
-        "label": "08-08",
-        "value": 224341
-      },
       {
         "key": "2026-08-09",
         "label": "08-09",
@@ -614,6 +609,11 @@ export default {
       {
         "key": "2026-12-05",
         "label": "12-05",
+        "value": 312233
+      },
+      {
+        "key": "2026-12-06",
+        "label": "12-06",
         "value": 312233
       }
     ],
@@ -1657,14 +1657,14 @@ export default {
         "key": "2026-12-05",
         "label": "12-05",
         "value": 136100
+      },
+      {
+        "key": "2026-12-06",
+        "label": "12-06",
+        "value": 136100
       }
     ],
     "commitDaily": [
-      {
-        "key": "2026-11-06",
-        "label": "11-06",
-        "value": 1
-      },
       {
         "key": "2026-11-07",
         "label": "11-07",
@@ -1808,6 +1808,11 @@ export default {
       {
         "key": "2026-12-05",
         "label": "12-05",
+        "value": 1
+      },
+      {
+        "key": "2026-12-06",
+        "label": "12-06",
         "value": 0
       }
     ],
@@ -1870,7 +1875,7 @@ export default {
       {
         "key": "2026-11-30",
         "label": "11-30",
-        "value": 5
+        "value": 6
       }
     ],
     "releaseMonthly": [
@@ -1997,7 +2002,7 @@ export default {
     ],
     "benchmark": {
       "name": "openclaw",
-      "benchmarkCodeLines": 4207331,
+      "benchmarkCodeLines": 4205509,
       "basePercentOfBenchmark": 7.42,
       "lighterByPercent": 92.58
     },
@@ -3699,7 +3704,7 @@ export default {
   },
   "meta": {
     "locProfile": "source",
-    "locGeneratedAt": "2026-12-05T10:36:50.886Z",
+    "locGeneratedAt": "2026-12-06T10:17:21.708Z",
     "sourceCount": {
       "notes": 86,
       "scopes": 8
