@@ -1,5 +1,47 @@
 # @nextclaw/client-sdk
 
+## 0.12.24
+
+### Patch Changes
+
+- @nextclaw/server@0.23.24
+
+## 0.12.23
+
+### Patch Changes
+
+- @nextclaw/server@0.23.23
+
+## 0.12.22
+
+### Patch Changes
+
+- @nextclaw/server@0.23.22
+
+## 0.12.21
+
+### Patch Changes
+
+- @nextclaw/server@0.23.21
+
+## 0.12.20
+
+### Patch Changes
+
+- @nextclaw/server@0.23.20
+
+## 0.12.19
+
+### Patch Changes
+
+- @nextclaw/server@0.23.19
+
+## 0.12.18
+
+### Patch Changes
+
+- @nextclaw/server@0.23.18
+
 ## 0.12.17
 
 ### Patch Changes

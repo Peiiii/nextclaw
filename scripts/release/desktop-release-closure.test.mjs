@@ -1,13 +1,15 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { inferExistingDesktopDraft, readNextDesktopReleaseTag } from "./desktop-release-recovery.mjs";
+import { inferExistingDesktopDraft, inferExistingReleaseRecovery, readNextDesktopReleaseTag } from "./desktop-release-recovery.mjs";
+import { prepareDesktopDraft } from "./desktop-release-github.mjs";
 import {
   assertDesktopReleaseAssetMetadata,
   assertDesktopReleaseAssetSet,
   buildDesktopReleaseObservation,
   buildExpectedDesktopReleaseAssetNames,
-  waitForPublicManifest
+  waitForPublicManifest,
+  waitForWorkflowSuccess
 } from "./desktop-release-closure.mjs";
 
 const releaseOptions = {
@@ -16,6 +18,45 @@ const releaseOptions = {
   runtimeVersion: "0.42.3",
   tag: "v0.42.3-desktop.5"
 };
+
+test("desktop observer follows the same run through capacity recovery without stopping other builds", async () => {
+  const states = [
+    {status:"in_progress",jobs:[{status:"completed",conclusion:"cancelled"},{status:"in_progress"}]},
+    {status:"completed",conclusion:"failure"},
+    {status:"queued"},
+    {status:"completed",conclusion:"failure"},
+    {status:"in_progress"},
+    {status:"completed",conclusion:"success"},
+  ];
+  let elapsed=0;
+  const reads=[];
+  const recoveries=[];
+  const result=await waitForWorkflowSuccess({repo:"owner/repo",runAttempts:10,runDelayMs:10}, {databaseId:73}, {
+    read:async(repo,id)=>{reads.push([repo,id]);return states.shift();},
+    pause:async ms=>{elapsed+=ms;},now:()=>elapsed,
+    recover:async request=>{recoveries.push(request);return {runId:74};},
+  });
+  assert.equal(result.conclusion,"success");
+  assert.deepEqual(reads,Array.from({length:6},()=>["owner/repo",73]));
+  assert.deepEqual(recoveries,[{repo:"owner/repo",workflow:"release-recovery.yml",branch:"master",inputs:{run_id:"73"}}]);
+});
+
+test("desktop observer fails after a bounded recovery window and immediately for cancellation", async () => {
+  for (const conclusion of ["failure","cancelled"]) {
+    let elapsed=0;let reads=0;let recoveries=0;
+    await assert.rejects(waitForWorkflowSuccess({repo:"owner/repo",runAttempts:10,runDelayMs:60_000}, {databaseId:73}, {
+      read:async()=>{reads++;return {status:"completed",conclusion,url:"run73"};},
+      pause:async ms=>{elapsed+=ms;},now:()=>elapsed,
+      recover:async()=>{recoveries++;return {runId:74};},
+    }),/Workflow did not finish successfully: run73/);
+    assert.equal(reads,conclusion==="failure"?3:1);
+    assert.equal(recoveries,conclusion==="failure"?1:0);
+  }
+  await assert.rejects(waitForWorkflowSuccess({repo:"owner/repo",runAttempts:10,runDelayMs:1}, {databaseId:73}, {
+    read:async()=>({status:"completed",conclusion:"failure"}),
+    recover:async()=>{throw new Error("recovery dispatch rejected");},
+  }),/recovery dispatch rejected/);
+});
 
 test("desktop identities reserve hidden drafts and reuse only an exact target", () => {
   const options = { ...releaseOptions, repo: "owner/repo", target: "new-source" };
@@ -44,6 +85,47 @@ test("defines the complete five-platform desktop release asset set", () => {
   assert.ok(assets.includes("NextClaw.Desktop-0.0.266-arm64.dmg"));
   assert.ok(assets.includes("NextClaw.Desktop-0.0.266-linux-x64.AppImage"));
   assert.ok(assets.includes("update-bundle-public.pem"));
+});
+
+test("published Desktop recovery preserves identity across content and control-plane commits", () => {
+  const options = { ...releaseOptions, repo: "owner/repo", target: "current" };
+  const release = {
+    isDraft: false, isPrerelease: false, targetCommitish: "original",
+    assets: buildExpectedDesktopReleaseAssetNames(options).map((name) => ({ name, size: 100, state: "uploaded" }))
+  };
+  const run = (command, args) => {
+    if (command === "curl") return `Version: ${options.desktopVersion}\n`;
+    if (args[0] === "ls-remote") return "original refs/tags/v0.42.3-desktop.5";
+    if (args[0] === "diff") return args.includes("--") ? "" : "docs/notes.md\n.github/workflows/release.yml";
+    return "";
+  };
+  assert.deepEqual(inferExistingReleaseRecovery(options, run, () => release), {
+    existingReleaseComplete: true, reuseExistingRelease: true,
+    tag: options.tag, target: "original"
+  });
+  assert.equal(inferExistingReleaseRecovery(options, (command, args) =>
+    args[0] === "diff" ? "apps/desktop/package.json" : run(command, args), () => release), undefined);
+  assert.throws(() => inferExistingReleaseRecovery(options, (command, args) =>
+    args[0] === "diff" ? "packages/nextclaw/src/index.ts" : run(command, args), () => release), /unpublished runtime changes/);
+  const noApt = (command, args) => command === "curl" ? "Version: 0.0.1\n" : run(command, args);
+  assert.deepEqual(inferExistingReleaseRecovery(options, noApt, () => release), {
+    publishLinuxAptOnly: true, reuseExistingRelease: true,
+    tag: options.tag, target: "original"
+  });
+  const aptPublisherChanged = (command, args) => args[0] === "diff"
+    ? "scripts/desktop/build-linux-apt-repo.mjs" : noApt(command, args);
+  assert.deepEqual(inferExistingReleaseRecovery(options, aptPublisherChanged, () => release), {
+    publishLinuxAptOnly: true, reuseExistingRelease: true,
+    tag: options.tag, target: "original"
+  });
+});
+
+test("preparing a published Desktop checkpoint does not recreate or require a Draft", () => {
+  for (const checkpoint of [{ existingReleaseComplete: true }, { publishLinuxAptOnly: true }]) {
+    prepareDesktopDraft({ ...releaseOptions, ...checkpoint, reuseExistingRelease: true }, 0, () => {
+      assert.fail("published checkpoint must not invoke a mutation");
+    });
+  }
 });
 
 test("uses the same complete contract for beta with beta manifests", () => {
@@ -208,8 +290,8 @@ test("desktop publication is Draft-first and workflow-dispatched", () => {
   );
 
   assert.match(githubRelease, /"--draft"/);
-  assert.match(githubRelease, /"workflow",\s*\n\s*"run"/);
-  assert.match(githubRelease, /`dispatch_id=\$\{workflowDispatchId\}`/);
+  assert.match(githubRelease, /return_run_details: true/);
+  assert.match(githubRelease, /dispatch_id: randomUUID\(\)/);
   assert.match(workflow, /run-name: desktop-release .* dispatch=\$\{\{ inputs\.dispatch_id \}\}/);
   assert.match(
     releaseScript,
@@ -248,7 +330,7 @@ test("desktop owner infers APT recovery without public recovery inputs", () => {
   const releaseScript = readFileSync(new URL("./release-desktop.mjs", import.meta.url), "utf8");
   const githubRelease = readFileSync(new URL("./desktop-release-github.mjs", import.meta.url), "utf8");
   const recovery = readFileSync(new URL("./desktop-release-recovery.mjs", import.meta.url), "utf8");
-  assert.match(githubRelease, /publish_linux_apt_only=\$\{publishLinuxAptOnly === true\}/);
+  assert.match(githubRelease, /publish_linux_apt_only: String\(publishLinuxAptOnly === true\)/);
   assert.match(
     releaseScript,
     /inferExistingReleaseRecovery\(options, run\) \?\? inferExistingDesktopDraft\(options, run\)[\s\S]*?options\.tag \?\?= readNextDesktopReleaseTag/,
@@ -261,10 +343,10 @@ test("desktop Draft dispatch carries an immutable target before the tag exists",
   const closure = readFileSync(new URL("./desktop-release-closure.mjs", import.meta.url), "utf8");
   const githubRelease = readFileSync(new URL("./desktop-release-github.mjs", import.meta.url), "utf8");
 
-  assert.match(githubRelease, /"--ref",\s*\n\s*branch/);
+  assert.match(githubRelease, /ref: branch/);
   assert.doesNotMatch(githubRelease, /"--ref",\s*\n\s*tag/);
-  assert.match(githubRelease, /`release_target=\$\{target\}`/);
-  assert.match(githubRelease, /`node_version=\$\{nodeVersion\}`/);
+  assert.match(githubRelease, /release_target: target/);
+  assert.match(githubRelease, /node_version: nodeVersion/);
   assert.equal(
     workflow.match(/node-version: \$\{\{ inputs\.node_version \}\}/g)?.length,
     2,

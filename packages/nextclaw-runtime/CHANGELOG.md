@@ -1,5 +1,19 @@
 # @nextclaw/runtime
 
+## 0.4.59
+
+### Patch Changes
+
+- Updated dependencies [ed1e434]
+  - @nextclaw/core@0.18.10
+
+## 0.4.58
+
+### Patch Changes
+
+- Updated dependencies [5d4c94c]
+  - @nextclaw/core@0.18.9
+
 ## 0.4.57
 
 ### Patch Changes

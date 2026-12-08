@@ -1,5 +1,99 @@
 # @nextclaw/desktop
 
+## 0.0.312
+
+### Patch Changes
+
+- Updated dependencies [73135e3]
+  - @nextclaw/kernel@0.19.12
+  - nextclaw@0.59.11
+  - @nextclaw/harness@0.2.38
+  - @nextclaw/server@0.23.24
+
+## 0.0.311
+
+### Patch Changes
+
+- Updated dependencies [8e7849a]
+  - @nextclaw/kernel@0.19.11
+  - nextclaw@0.59.10
+  - @nextclaw/harness@0.2.37
+  - @nextclaw/server@0.23.23
+
+## 0.0.310
+
+### Patch Changes
+
+- Updated dependencies [a60572e]
+  - nextclaw@0.59.9
+  - @nextclaw/kernel@0.19.10
+  - @nextclaw/harness@0.2.36
+  - @nextclaw/server@0.23.22
+
+## 0.0.309
+
+### Patch Changes
+
+- Updated dependencies [7dfa9fa]
+  - nextclaw@0.59.8
+  - @nextclaw/kernel@0.19.9
+  - @nextclaw/harness@0.2.35
+  - @nextclaw/server@0.23.21
+
+## 0.0.308
+
+### Patch Changes
+
+- Updated dependencies [ed1e434]
+  - @nextclaw/core@0.18.10
+  - @nextclaw/kernel@0.19.8
+  - nextclaw@0.59.7
+  - @nextclaw/channel-extension-dingtalk@0.2.59
+  - @nextclaw/channel-extension-discord@0.2.59
+  - @nextclaw/channel-extension-email@0.2.59
+  - @nextclaw/channel-extension-slack@0.2.59
+  - @nextclaw/channel-extension-telegram@0.2.59
+  - @nextclaw/channel-extension-wecom@0.2.59
+  - @nextclaw/channel-extension-whatsapp@0.2.59
+  - @nextclaw/server@0.23.20
+  - @nextclaw/harness@0.2.34
+
+## 0.0.307
+
+### Patch Changes
+
+- Updated dependencies [518cb14]
+  - nextclaw@0.59.6
+
+## 0.0.306
+
+### Patch Changes
+
+- Updated dependencies [02cc054]
+  - @nextclaw/kernel@0.19.7
+  - nextclaw@0.59.5
+  - @nextclaw/harness@0.2.33
+  - @nextclaw/server@0.23.19
+
+## 0.0.305
+
+### Patch Changes
+
+- Updated dependencies
+- Updated dependencies [5d4c94c]
+  - nextclaw@0.59.4
+  - @nextclaw/core@0.18.9
+  - @nextclaw/kernel@0.19.6
+  - @nextclaw/channel-extension-dingtalk@0.2.58
+  - @nextclaw/channel-extension-discord@0.2.58
+  - @nextclaw/channel-extension-email@0.2.58
+  - @nextclaw/channel-extension-slack@0.2.58
+  - @nextclaw/channel-extension-telegram@0.2.58
+  - @nextclaw/channel-extension-wecom@0.2.58
+  - @nextclaw/channel-extension-whatsapp@0.2.58
+  - @nextclaw/server@0.23.18
+  - @nextclaw/harness@0.2.32
+
 ## 0.0.304
 
 ### Patch Changes

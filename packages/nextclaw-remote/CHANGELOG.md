@@ -1,5 +1,63 @@
 # @nextclaw/remote
 
+## 0.3.81
+
+### Patch Changes
+
+- Updated dependencies [73135e3]
+  - @nextclaw/kernel@0.19.12
+  - @nextclaw/server@0.23.24
+
+## 0.3.80
+
+### Patch Changes
+
+- Updated dependencies [8e7849a]
+  - @nextclaw/kernel@0.19.11
+  - @nextclaw/server@0.23.23
+
+## 0.3.79
+
+### Patch Changes
+
+- Updated dependencies [a60572e]
+  - @nextclaw/kernel@0.19.10
+  - @nextclaw/server@0.23.22
+
+## 0.3.78
+
+### Patch Changes
+
+- Updated dependencies [7dfa9fa]
+  - @nextclaw/kernel@0.19.9
+  - @nextclaw/server@0.23.21
+
+## 0.3.77
+
+### Patch Changes
+
+- Updated dependencies [ed1e434]
+  - @nextclaw/core@0.18.10
+  - @nextclaw/kernel@0.19.8
+  - @nextclaw/server@0.23.20
+
+## 0.3.76
+
+### Patch Changes
+
+- Updated dependencies [02cc054]
+  - @nextclaw/kernel@0.19.7
+  - @nextclaw/server@0.23.19
+
+## 0.3.75
+
+### Patch Changes
+
+- Updated dependencies [5d4c94c]
+  - @nextclaw/core@0.18.9
+  - @nextclaw/kernel@0.19.6
+  - @nextclaw/server@0.23.18
+
 ## 0.3.74
 
 ### Patch Changes

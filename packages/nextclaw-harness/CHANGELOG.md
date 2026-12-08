@@ -1,5 +1,54 @@
 # @nextclaw/harness
 
+## 0.2.38
+
+### Patch Changes
+
+- Updated dependencies [73135e3]
+  - @nextclaw/kernel@0.19.12
+
+## 0.2.37
+
+### Patch Changes
+
+- Updated dependencies [8e7849a]
+  - @nextclaw/kernel@0.19.11
+
+## 0.2.36
+
+### Patch Changes
+
+- Updated dependencies [a60572e]
+  - @nextclaw/kernel@0.19.10
+
+## 0.2.35
+
+### Patch Changes
+
+- Updated dependencies [7dfa9fa]
+  - @nextclaw/kernel@0.19.9
+
+## 0.2.34
+
+### Patch Changes
+
+- Updated dependencies [ed1e434]
+  - @nextclaw/kernel@0.19.8
+
+## 0.2.33
+
+### Patch Changes
+
+- Updated dependencies [02cc054]
+  - @nextclaw/kernel@0.19.7
+
+## 0.2.32
+
+### Patch Changes
+
+- Updated dependencies [5d4c94c]
+  - @nextclaw/kernel@0.19.6
+
 ## 0.2.31
 
 ### Patch Changes

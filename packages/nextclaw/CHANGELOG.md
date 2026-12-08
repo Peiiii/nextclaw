@@ -1,5 +1,106 @@
 # nextclaw
 
+## 0.59.11
+
+### Patch Changes
+
+- 73135e3: Fix manual compaction getting stuck when the summary model returns a usable summary from shortened long fields. Preserve the archive notice and record the checkpoint and budget details needed to diagnose failures.
+- Updated dependencies [73135e3]
+  - @nextclaw/kernel@0.19.12
+  - @nextclaw/remote@0.3.81
+  - @nextclaw/server@0.23.24
+  - @nextclaw/service@0.7.18
+
+## 0.59.10
+
+### Patch Changes
+
+- 8e7849a: Fix valid compacted sessions being rejected when bounded previews omit original message parts. Preserve typed preview parts and source coordinates, rebuild old derived indexes, and prevent derived summary failures from locking a successfully written journal.
+- Updated dependencies [8e7849a]
+  - @nextclaw/kernel@0.19.11
+  - @nextclaw/remote@0.3.80
+  - @nextclaw/server@0.23.23
+  - @nextclaw/service@0.7.17
+
+## 0.59.9
+
+### Patch Changes
+
+- a60572e: Keep recent tool results readable by the model instead of replacing them with history previews. Restore populated tool cards carrying older deferred flags, and fix invalid model round boundaries after history cropping or full compaction, including older empty leading rounds.
+- Updated dependencies [a60572e]
+  - @nextclaw/kernel@0.19.10
+  - @nextclaw/ncp-agent-runtime@0.4.30
+  - @nextclaw/remote@0.3.79
+  - @nextclaw/server@0.23.22
+  - @nextclaw/service@0.7.16
+  - @nextclaw/ncp-toolkit@0.6.28
+
+## 0.59.8
+
+### Patch Changes
+
+- 7dfa9fa: Restore tool calls in archived conversations without blanket reconfirmation. Fix crashes after large tool results and when loading older malformed preview content, while preserving original history and storage-failure protection.
+- Updated dependencies [7dfa9fa]
+  - @nextclaw/kernel@0.19.9
+  - @nextclaw/ncp-agent-runtime@0.4.29
+  - @nextclaw/remote@0.3.78
+  - @nextclaw/server@0.23.21
+  - @nextclaw/service@0.7.15
+  - @nextclaw/ncp-toolkit@0.6.28
+
+## 0.59.7
+
+### Patch Changes
+
+- ed1e434: Keep conversations usable when a catalog or preview update fails after history was saved. Retain unexecuted queued input during storage faults and recover the same session on the next send after storage access is restored, without restarting or replaying an already executed request. Preserve the underlying storage error and failure stage in diagnostic logs, and keep log-file failures from interrupting conversations.
+- Updated dependencies [ed1e434]
+  - @nextclaw/core@0.18.10
+  - @nextclaw/kernel@0.19.8
+  - @nextclaw/mcp@0.3.60
+  - @nextclaw/nextclaw-ncp-runtime-stdio-client@0.3.60
+  - @nextclaw/remote@0.3.77
+  - @nextclaw/runtime@0.4.59
+  - @nextclaw/server@0.23.20
+  - @nextclaw/service@0.7.14
+  - @nextclaw/ncp-mcp@0.2.60
+
+## 0.59.6
+
+### Patch Changes
+
+- 518cb14: Include the platform libSQL native resource in runtime bundles so older Desktop hosts can prepare and read saved conversation history after upgrading.
+
+## 0.59.5
+
+### Patch Changes
+
+- 02cc054: Stop affected runs when session history cannot be saved, retain the original storage error without repeated log flooding, and report unreadable existing history instead of treating it as a missing session.
+- Updated dependencies [02cc054]
+  - @nextclaw/kernel@0.19.7
+  - @nextclaw/remote@0.3.76
+  - @nextclaw/server@0.23.19
+  - @nextclaw/service@0.7.13
+
+## 0.59.4
+
+### Patch Changes
+
+- Auto-generated full public release batch.
+
+  Packages:
+  - nextclaw
+
+- Updated dependencies [5d4c94c]
+  - @nextclaw/core@0.18.9
+  - @nextclaw/kernel@0.19.6
+  - @nextclaw/mcp@0.3.59
+  - @nextclaw/nextclaw-ncp-runtime-stdio-client@0.3.59
+  - @nextclaw/remote@0.3.75
+  - @nextclaw/runtime@0.4.58
+  - @nextclaw/server@0.23.18
+  - @nextclaw/service@0.7.12
+  - @nextclaw/ncp-mcp@0.2.59
+
 ## 0.59.3
 
 ### Patch Changes

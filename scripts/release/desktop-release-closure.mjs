@@ -1,6 +1,8 @@
 import { execFileSync } from "node:child_process";
 import { setTimeout as sleep } from "node:timers/promises";
 
+import { dispatchDesktopWorkflowRun, readDesktopWorkflowRun } from "./desktop-release-github.mjs";
+
 const ROOT_DIR = process.cwd();
 
 function run(command, args) {
@@ -49,62 +51,20 @@ function readTagSha(tag) {
 }
 
 async function waitForWorkflowRun(options) {
-  const {
-    repo,
-    runId,
-    workflow,
-    workflowDispatchId,
-    workflowDispatchStartedAt = 0
-  } = options;
-  if (runId) {
-    return await readWorkflowRun(repo, runId);
+  const { repo, runId } = options;
+  if (!Number.isSafeInteger(Number(runId)) || Number(runId) <= 0) {
+    throw new Error("Desktop closure requires the dispatch run ID; refusing title-based discovery.");
   }
-
-  for (let attempt = 1; attempt <= 30; attempt += 1) {
-    const runs = await readJsonCommand("gh", [
-      "run",
-      "list",
-      "--repo",
-      repo,
-      "--workflow",
-      workflow,
-      "--event",
-      "workflow_dispatch",
-      "--limit",
-      "40",
-      "--json",
-      "databaseId,createdAt,displayTitle,headSha,status,conclusion,url"
-    ]);
-    const runEntry = runs.find(
-      (entry) =>
-        String(entry.displayTitle ?? "").includes(`dispatch=${workflowDispatchId}`) &&
-        Date.parse(entry.createdAt ?? "") >= workflowDispatchStartedAt - 60_000
-    );
-    if (runEntry) {
-      return runEntry;
-    }
-    await sleep(5000);
-  }
-
-  throw new Error(`Timed out locating ${workflow} workflow_dispatch run for ${options.tag}.`);
+  return await readWorkflowRun(repo, runId);
 }
 
 async function readWorkflowRun(repo, runId) {
-  return await readJsonCommand("gh", [
-    "run",
-    "view",
-    String(runId),
-    "--repo",
-    repo,
-    "--json",
-    "databaseId,status,conclusion,url,jobs,headSha"
-  ]);
+  return await readDesktopWorkflowRun(repo, runId, readJsonCommand);
 }
 
 function summarizeJobs(runSummary) {
   const jobs = runSummary.jobs ?? [];
   const completed = jobs.filter((job) => job.status === "completed").length;
-  const failed = jobs.filter((job) => job.conclusion && job.conclusion !== "success" && job.conclusion !== "skipped");
   const important = jobs
     .filter((job) =>
       [
@@ -117,7 +77,7 @@ function summarizeJobs(runSummary) {
     )
     .map((job) => `${job.name}:${job.status}/${job.conclusion || "pending"}`)
     .join(", ");
-  return { completed, failed, important, total: jobs.length };
+  return { completed, important, total: jobs.length };
 }
 
 function durationMs(startedAt, completedAt) {
@@ -165,30 +125,40 @@ function printDesktopReleaseObservation(runSummary) {
   console.log(`[desktop:release-observation] ${JSON.stringify(buildDesktopReleaseObservation(runSummary))}`);
 }
 
-async function waitForWorkflowSuccess(options, runEntry) {
+export async function waitForWorkflowSuccess(options, runEntry, { read = readWorkflowRun, pause = sleep, now = Date.now, recover = dispatchDesktopWorkflowRun } = {}) {
   const { repo, runAttempts, runDelayMs, runId: optionRunId } = options;
   const runId = runEntry.databaseId ?? optionRunId;
   let previousLine = "";
+  let failureSince = null;
+  let recoveryRequested = false;
   for (let attempt = 1; attempt <= runAttempts; attempt += 1) {
-    const runSummary = await readWorkflowRun(repo, runId);
+    const runSummary = await read(repo, runId);
     const jobSummary = summarizeJobs(runSummary);
     const line = `[desktop:release] run ${runId}: ${runSummary.status}/${runSummary.conclusion || "pending"} jobs ${jobSummary.completed}/${jobSummary.total} ${jobSummary.important}`;
     if (line !== previousLine) {
       console.log(line);
       previousLine = line;
     }
-    if (jobSummary.failed.length > 0) {
-      printDesktopReleaseObservation(runSummary);
-      throw new Error(`Workflow has failed jobs: ${runSummary.url}`);
-    }
     if (runSummary.status === "completed") {
+      // Explicit dispatch also works for children started with GITHUB_TOKEN.
+      // Release Recovery alone classifies failures; never redispatch the build.
+      if (runSummary.conclusion === "failure" && !recoveryRequested) {
+        await recover({repo, workflow:"release-recovery.yml", branch:"master", inputs:{run_id:String(runId)}});
+        recoveryRequested = true;
+      }
+      failureSince ??= now();
+      if (runSummary.conclusion === "failure" && now() - failureSince < 120_000) {
+        await pause(runDelayMs);
+        continue;
+      }
       printDesktopReleaseObservation(runSummary);
       if (runSummary.conclusion !== "success") {
         throw new Error(`Workflow did not finish successfully: ${runSummary.url}`);
       }
       return runSummary;
     }
-    await sleep(runDelayMs);
+    failureSince = null;
+    await pause(runDelayMs);
   }
   try {
     run("gh", ["run", "cancel", String(runId), "--repo", repo]);
