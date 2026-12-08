@@ -1,5 +1,60 @@
 # nextclaw-server
 
+## 0.23.24
+
+### Patch Changes
+
+- Updated dependencies [73135e3]
+  - @nextclaw/kernel@0.19.12
+
+## 0.23.23
+
+### Patch Changes
+
+- Updated dependencies [8e7849a]
+  - @nextclaw/kernel@0.19.11
+
+## 0.23.22
+
+### Patch Changes
+
+- Updated dependencies [a60572e]
+  - @nextclaw/kernel@0.19.10
+
+## 0.23.21
+
+### Patch Changes
+
+- Updated dependencies [7dfa9fa]
+  - @nextclaw/kernel@0.19.9
+
+## 0.23.20
+
+### Patch Changes
+
+- Updated dependencies [ed1e434]
+  - @nextclaw/core@0.18.10
+  - @nextclaw/kernel@0.19.8
+  - @nextclaw/mcp@0.3.60
+  - @nextclaw/runtime@0.4.59
+
+## 0.23.19
+
+### Patch Changes
+
+- Updated dependencies [02cc054]
+  - @nextclaw/kernel@0.19.7
+
+## 0.23.18
+
+### Patch Changes
+
+- Updated dependencies [5d4c94c]
+  - @nextclaw/core@0.18.9
+  - @nextclaw/kernel@0.19.6
+  - @nextclaw/mcp@0.3.59
+  - @nextclaw/runtime@0.4.58
+
 ## 0.23.17
 
 ### Patch Changes

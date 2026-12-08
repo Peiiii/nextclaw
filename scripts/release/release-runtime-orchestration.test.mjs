@@ -8,8 +8,7 @@ import test from "node:test";
 
 import {
   assertPublishedDesktopRuntimeIdentity,
-  resolveDesktopReleaseTarget,
-  selectPreflightWorkflowRun
+  resolveDesktopReleaseTarget
 } from "./desktop-release-preflight.mjs";
 import {
   selectPreparedRuntimeWorkflowRun,
@@ -51,21 +50,33 @@ test("desktop recovery isolates packaging fixes from the published runtime ident
   const resolve = (paths) => resolveDesktopReleaseTarget("published", "current", {
     runCommand: (_command, args) => args[0] === "diff" ? paths : args[0] === "log" ? "desktop-fix" : ""
   });
-  assert.equal(resolve("apps/docs/notes.md\n.github/workflows/release.yml"), "published");
-  assert.equal(resolve("apps/desktop/package.json\napps/docs/notes.md"), "desktop-fix");
-  assert.equal(resolve("apps/desktop/package.json\ndocs/later.md"), "desktop-fix");
+  assert.equal(resolve("apps/docs/notes.md\n.github/workflows/release.yml"), "current");
+  assert.equal(resolve("apps/desktop/package.json\napps/docs/notes.md"), "current");
+  assert.equal(resolve("apps/desktop/package.json\ndocs/later.md"), "current");
+  assert.equal(resolve("scripts/dev/node/project-node-version-contract.test.mjs"), "current");
+  assert.throws(() => resolve("scripts/dev/node/project-node-version-contract.mjs"), /unpublished runtime changes/);
   assert.throws(() => resolve("packages/nextclaw/src/index.ts"), /unpublished runtime changes/);
   assert.throws(() => resolve("pnpm-lock.yaml"), /unpublished runtime changes/);
 });
 
-test("desktop recovery rejects runtime drift at the selected historical build source", () => {
-  assert.throws(() => resolveDesktopReleaseTarget("published", "current", {
-    runCommand: (_command, args) => {
-      if (args[0] === "log") return "desktop-fix";
-      if (args[0] !== "diff") return "";
-      return args[3] === "current" ? "apps/desktop/package.json" : "packages/nextclaw/src/index.ts";
-    }
-  }), /unpublished runtime changes/);
+test("desktop first release freezes the validated source including current workflow files", () => {
+  const fixture = mkdtempSync(join(tmpdir(), "nextclaw-desktop-source-"));
+  const runCommand = (command, args) => execFileSync(command, args, { cwd: fixture, encoding: "utf8" }).trim();
+  try {
+    runCommand("git", ["init", "-b", "master"]);
+    runCommand("git", ["-c", "user.name=fixture", "-c", "user.email=fixture@example.test", "commit", "--allow-empty", "-m", "published"]);
+    const published = runCommand("git", ["rev-parse", "HEAD"]);
+    mkdirSync(join(fixture, ".github/workflows"), { recursive: true });
+    writeFileSync(join(fixture, ".github/workflows/release.yml"), "name: current\n");
+    runCommand("git", ["add", "."]);
+    runCommand("git", ["-c", "user.name=fixture", "-c", "user.email=fixture@example.test", "commit", "-m", "release control plane"]);
+    const current = runCommand("git", ["rev-parse", "HEAD"]);
+    const target = resolveDesktopReleaseTarget(published, current, { runCommand });
+    assert.equal(target, current);
+    assert.equal(runCommand("git", ["diff", "--name-only", target, current, "--", ".github/workflows"]), "");
+  } finally {
+    rmSync(fixture, { recursive: true, force: true });
+  }
 });
 
 test("workflow dispatch selectors use unique caller identity instead of mutable branch head", () => {
@@ -84,17 +95,19 @@ test("workflow dispatch selectors use unique caller identity instead of mutable 
       headSha: "new-master"
     }
   ];
-  assert.equal(selectPreflightWorkflowRun(runs, "mine", startedAt)?.headSha, "new-master");
   assert.equal(selectRuntimeWorkflowRun(runs, "mine", startedAt)?.headSha, "new-master");
 });
 
-test("stable Runtime promotion selects only the completed exact-source prepare run", () => {
+test("stable Runtime promotion prefers successful exact-source preparation and waits for an active match", () => {
   const runs = [
     { headSha: "wanted", status: "in_progress", conclusion: "", databaseId: 1 },
     { headSha: "other", status: "completed", conclusion: "success", databaseId: 2 },
     { headSha: "wanted", status: "completed", conclusion: "success", databaseId: 3 },
   ];
   assert.equal(selectPreparedRuntimeWorkflowRun(runs, "wanted")?.databaseId, 3);
+  assert.equal(selectPreparedRuntimeWorkflowRun(runs.slice(0, 2), "wanted")?.databaseId, 1);
+  assert.equal(selectPreparedRuntimeWorkflowRun([{ headSha: "wanted", status: "completed", conclusion: "failure", databaseId: 4 }], "wanted"), null);
+  assert.equal(selectPreparedRuntimeWorkflowRun(runs, "missing"), null);
 });
 
 test("published runtime identity retries unavailable registry reads without calling them missing", () => {
@@ -154,7 +167,6 @@ test("published runtime identity distinguishes persistent unavailability from a 
 test("release workflows bind dispatch identity and immutable source commits", () => {
   const preflight = readFileSync(new URL("../../.github/workflows/desktop-release-preflight.yml", import.meta.url), "utf8");
   const runtime = readFileSync(new URL("../../.github/workflows/npm-runtime-update-release.yml", import.meta.url), "utf8");
-  const prepare = readFileSync(new URL("../../.github/workflows/npm-release-prepare.yml", import.meta.url), "utf8");
   const release = readFileSync(new URL("../../.github/workflows/release.yml", import.meta.url), "utf8");
   const beta = readFileSync(new URL("./release-beta.mjs", import.meta.url), "utf8");
 
@@ -163,12 +175,6 @@ test("release workflows bind dispatch identity and immutable source commits", ()
   assert.match(preflight, /node-version: \$\{\{ inputs\.node_version \}\}/);
   assert.match(runtime, /run-name: .*target=\$\{\{ inputs\.release_target \}\} dispatch=\$\{\{ inputs\.dispatch_id \}\}/);
   assert.equal(runtime.match(/ref: \$\{\{ inputs\.release_target \}\}/g)?.length, 2);
-  assert.match(prepare, /group: npm-release-prepare-\$\{\{ inputs\.source_sha \|\| github\.sha \}\}/);
-  assert.match(prepare, /cancel-in-progress: false/);
-  assert.match(prepare, /name: npm-release-prepared-\$\{\{ env\.NPM_RELEASE_SOURCE_SHA \}\}/);
-  assert.match(prepare, /uses: \.\/\.github\/workflows\/npm-runtime-update-release\.yml/);
-  assert.match(prepare, /publish: false/);
-  assert.match(prepare, /prepare-runtime:[\s\S]*permissions:[\s\S]*contents: write/);
   assert.match(runtime, /prepared_run_id:/);
   assert.match(runtime, /run-id: \$\{\{ inputs\.prepared_run_id \}\}/);
   assert.match(runtime, /Verify prepared Runtime identity and completeness/);
@@ -178,7 +184,8 @@ test("release workflows bind dispatch identity and immutable source commits", ()
   assert.match(release, /Automatic recovery requires existing structured release notes and a ready surface review/);
   assert.match(release, /node --input-type=module - "\$PREVIOUS_VERSION" "\$TARGET_VERSION"/);
   assert.doesNotMatch(release, /echo "content_ready=false"/);
-  assert.match(release, /git merge-base --is-ancestor "\$candidate_sha" "\$release_commit"/);
+  assert.match(release, /git merge-base --is-ancestor "\$release_commit" "\$candidate_sha"/);
+  assert.match(release, /--source-commit "\$compatibility_source_sha" --target-version "\$target_version"/);
   assert.match(release, /timeout-minutes: 45/);
   assert.match(release, /actions: write/);
   assert.match(beta, /`release_target=\$\{releaseTarget\}`/);
@@ -186,8 +193,17 @@ test("release workflows bind dispatch identity and immutable source commits", ()
   assert.match(beta, /displayTitle.*dispatch=\$\{dispatchId\}/);
 });
 
-test("Runtime preparation grants permissions required by the nested Pages deployment", () => {
+test("Runtime preparation preserves immutable recovery and nested deployment permissions", () => {
   const prepare = readFileSync(new URL("../../.github/workflows/npm-release-prepare.yml", import.meta.url), "utf8");
+  assert.match(prepare, /group: npm-release-prepare-\$\{\{ inputs\.source_sha \|\| github\.sha \}\}/);
+  assert.match(prepare, /cancel-in-progress: false/);
+  assert.match(prepare, /name: npm-release-prepared-\$\{\{ env\.NPM_RELEASE_SOURCE_SHA \}\}/);
+  assert.match(prepare, /Find an existing immutable NPM artifact[\s\S]*?name=npm-release-prepared-\$NPM_RELEASE_SOURCE_SHA/);
+  assert.match(prepare, /Verify and restore the immutable NPM tree[\s\S]*?importPreparedNpmReleaseArtifact/);
+  assert.match(prepare, /name: Prepare immutable release tree and tarballs\s+if: \$\{\{ steps\.release-batch\.outputs\.ready == 'true' && steps\.existing-artifact\.outputs\.run_id == '' \}\}/);
+  assert.match(prepare, /uses: \.\/\.github\/workflows\/npm-runtime-update-release\.yml/);
+  assert.match(prepare, /publish: false/);
+  assert.match(prepare, /prepare-runtime:[\s\S]*permissions:[\s\S]*contents: write/);
   assert.match(prepare, /prepare-runtime:[\s\S]*permissions:[\s\S]*pages: write[\s\S]*id-token: write/);
 });
 
@@ -278,4 +294,68 @@ test("all-platform Desktop calls pass frozen content separately from the product
       /--target "(?:\$DESKTOP_TARGET|\$\{\{ needs\.publish-npm\.outputs\.desktop_target \}\})"/,
     );
   }
+});
+
+
+test("desktop dispatch returns the exact queued run without title discovery", async () => {
+  const {dispatchDesktopWorkflowRun} = await import('./desktop-release-github.mjs');
+  const request = {repo: 'owner/repo', workflow:'desktop-release-preflight.yml',
+    branch:'master', inputs:{target_sha:'frozen',dispatch_id:'unknown-title'}};
+  const result = dispatchDesktopWorkflowRun(request, (args, options) => {
+    assert.equal(args.includes('--input'), true);
+    assert.equal(args[3], 'repos/owner/repo/actions/workflows/desktop-release-preflight.yml/dispatches');
+    assert.deepEqual(JSON.parse(options.input), {ref:'master',inputs:request.inputs,return_run_details:true});
+    return JSON.stringify({workflow_run_id:43884004514});
+  });
+  assert.deepEqual(result, {runId:43884004514});
+  for (const value of [{}, {workflow_run_id:0}, {workflow_run_id:'42'}]) {
+    assert.throws(() => dispatchDesktopWorkflowRun(request, () => JSON.stringify(value)), /do not redispatch/);
+  }
+});
+
+
+test("a dispatched queued run does not require the not-yet-created jobs endpoint", async () => {
+  const {readDesktopWorkflowRun} = await import('./desktop-release-github.mjs');
+  for (const status of ['queued','requested','waiting','pending']) {
+    let calls = 0;
+    const result = await readDesktopWorkflowRun('owner/repo',42,async (command,args) => {
+      calls++;
+      assert.equal(args.at(-1).includes('jobs'), false);
+      return {databaseId:42,status};
+    });
+    assert.equal(result.status,status);
+    assert.equal(calls,1);
+  }
+  let calls = 0;
+  const result = await readDesktopWorkflowRun('owner/repo',42,async (command,args) => {
+    calls++;
+    return {databaseId:42,status:'completed',conclusion:'failure',
+      ...(args.at(-1).includes('jobs') ? {jobs:[{conclusion:'failure'}]} : {})};
+  });
+  assert.equal(calls,2);
+  assert.equal(result.jobs[0].conclusion,'failure');
+});
+
+
+test("acknowledged workflow IDs tolerate read visibility lag without redispatch", async () => {
+  const {readDesktopWorkflowRun}=await import('./desktop-release-github.mjs');
+  let reads=0;
+  const result=await readDesktopWorkflowRun('owner/repo',43923039596,async()=>{
+    if(++reads<3) throw new Error('failed to get run: HTTP 404: Not Found');
+    return {databaseId:43923039596,status:'queued'};
+  });
+  assert.equal(result.databaseId,43923039596);assert.equal(reads,3);
+  reads=0;
+  await assert.rejects(readDesktopWorkflowRun('owner/repo',42,async()=>{reads++;throw new Error('HTTP 403: Forbidden');}),/403/);
+  assert.equal(reads,1);
+});
+
+test("a permanently unavailable acknowledged run fails after bounded reads", async () => {
+  const {readDesktopWorkflowRun}=await import('./desktop-release-github.mjs');
+  let reads=0;
+  await assert.rejects(readDesktopWorkflowRun('owner/repo',42,async()=>{
+    reads++;
+    throw new Error('HTTP 404: Not Found');
+  }),/404/);
+  assert.equal(reads,5);
 });

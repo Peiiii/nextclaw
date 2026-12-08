@@ -1,5 +1,19 @@
 # @nextclaw/mcp
 
+## 0.3.60
+
+### Patch Changes
+
+- Updated dependencies [ed1e434]
+  - @nextclaw/core@0.18.10
+
+## 0.3.59
+
+### Patch Changes
+
+- Updated dependencies [5d4c94c]
+  - @nextclaw/core@0.18.9
+
 ## 0.3.58
 
 ### Patch Changes

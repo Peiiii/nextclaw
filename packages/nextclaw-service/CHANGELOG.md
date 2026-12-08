@@ -1,5 +1,110 @@
 # @nextclaw/service
 
+## 0.7.18
+
+### Patch Changes
+
+- Updated dependencies [73135e3]
+  - @nextclaw/kernel@0.19.12
+  - @nextclaw/harness@0.2.38
+  - @nextclaw/remote@0.3.81
+  - @nextclaw/server@0.23.24
+  - @nextclaw/client-sdk@0.12.24
+
+## 0.7.17
+
+### Patch Changes
+
+- Updated dependencies [8e7849a]
+  - @nextclaw/kernel@0.19.11
+  - @nextclaw/harness@0.2.37
+  - @nextclaw/remote@0.3.80
+  - @nextclaw/server@0.23.23
+  - @nextclaw/client-sdk@0.12.23
+
+## 0.7.16
+
+### Patch Changes
+
+- Updated dependencies [a60572e]
+  - @nextclaw/kernel@0.19.10
+  - @nextclaw/ncp-agent-runtime@0.4.30
+  - @nextclaw/harness@0.2.36
+  - @nextclaw/remote@0.3.79
+  - @nextclaw/server@0.23.22
+  - @nextclaw/ncp-toolkit@0.6.28
+  - @nextclaw/client-sdk@0.12.22
+
+## 0.7.15
+
+### Patch Changes
+
+- Updated dependencies [7dfa9fa]
+  - @nextclaw/kernel@0.19.9
+  - @nextclaw/ncp-agent-runtime@0.4.29
+  - @nextclaw/harness@0.2.35
+  - @nextclaw/remote@0.3.78
+  - @nextclaw/server@0.23.21
+  - @nextclaw/ncp-toolkit@0.6.28
+  - @nextclaw/client-sdk@0.12.21
+
+## 0.7.14
+
+### Patch Changes
+
+- Updated dependencies [ed1e434]
+  - @nextclaw/core@0.18.10
+  - @nextclaw/kernel@0.19.8
+  - @nextclaw/channel-extension-dingtalk@0.2.59
+  - @nextclaw/channel-extension-discord@0.2.59
+  - @nextclaw/channel-extension-email@0.2.59
+  - @nextclaw/channel-extension-slack@0.2.59
+  - @nextclaw/channel-extension-telegram@0.2.59
+  - @nextclaw/channel-extension-wecom@0.2.59
+  - @nextclaw/channel-extension-whatsapp@0.2.59
+  - @nextclaw/mcp@0.3.60
+  - @nextclaw/nextclaw-ncp-runtime-stdio-client@0.3.60
+  - @nextclaw/remote@0.3.77
+  - @nextclaw/runtime@0.4.59
+  - @nextclaw/server@0.23.20
+  - @nextclaw/harness@0.2.34
+  - @nextclaw/ncp-mcp@0.2.60
+  - @nextclaw/client-sdk@0.12.20
+
+## 0.7.13
+
+### Patch Changes
+
+- Updated dependencies [02cc054]
+  - @nextclaw/kernel@0.19.7
+  - @nextclaw/harness@0.2.33
+  - @nextclaw/remote@0.3.76
+  - @nextclaw/server@0.23.19
+  - @nextclaw/client-sdk@0.12.19
+
+## 0.7.12
+
+### Patch Changes
+
+- Updated dependencies [5d4c94c]
+  - @nextclaw/core@0.18.9
+  - @nextclaw/kernel@0.19.6
+  - @nextclaw/channel-extension-dingtalk@0.2.58
+  - @nextclaw/channel-extension-discord@0.2.58
+  - @nextclaw/channel-extension-email@0.2.58
+  - @nextclaw/channel-extension-slack@0.2.58
+  - @nextclaw/channel-extension-telegram@0.2.58
+  - @nextclaw/channel-extension-wecom@0.2.58
+  - @nextclaw/channel-extension-whatsapp@0.2.58
+  - @nextclaw/mcp@0.3.59
+  - @nextclaw/nextclaw-ncp-runtime-stdio-client@0.3.59
+  - @nextclaw/remote@0.3.75
+  - @nextclaw/runtime@0.4.58
+  - @nextclaw/server@0.23.18
+  - @nextclaw/harness@0.2.32
+  - @nextclaw/ncp-mcp@0.2.59
+  - @nextclaw/client-sdk@0.12.18
+
 ## 0.7.11
 
 ### Patch Changes

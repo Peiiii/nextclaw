@@ -1,251 +1,21 @@
 export default {
-  "generatedAt": "2026-10-23T07:25:41.662Z",
+  "generatedAt": "2026-12-08T13:07:58.009Z",
   "hero": {
-    "currentLoc": 311755,
-    "testLoc": 134868,
-    "trackedFiles": 3345,
-    "recentCommitCount": 529,
-    "activeDays30": 29,
-    "recentReleaseCount": 43,
-    "latestReleaseDate": "2026-10-19",
-    "latestNoteDate": "2026-10-20",
+    "currentLoc": 312233,
+    "testLoc": 136100,
+    "trackedFiles": 3351,
+    "recentCommitCount": 104,
+    "activeDays30": 28,
+    "recentReleaseCount": 18,
+    "latestReleaseDate": "2026-11-18",
+    "latestNoteDate": "2026-11-18",
     "benchmarkName": "openclaw",
-    "benchmarkCodeLines": 3762542,
-    "basePercentOfBenchmark": 8.29,
-    "lighterByPercent": 91.71
+    "benchmarkCodeLines": 4227289,
+    "basePercentOfBenchmark": 7.39,
+    "lighterByPercent": 92.61
   },
   "trends": {
     "locDaily": [
-      {
-        "key": "2026-06-26",
-        "label": "06-26",
-        "value": 191258
-      },
-      {
-        "key": "2026-06-27",
-        "label": "06-27",
-        "value": 191258
-      },
-      {
-        "key": "2026-06-28",
-        "label": "06-28",
-        "value": 191258
-      },
-      {
-        "key": "2026-06-29",
-        "label": "06-29",
-        "value": 191258
-      },
-      {
-        "key": "2026-06-30",
-        "label": "06-30",
-        "value": 191258
-      },
-      {
-        "key": "2026-07-01",
-        "label": "07-01",
-        "value": 191258
-      },
-      {
-        "key": "2026-07-02",
-        "label": "07-02",
-        "value": 191258
-      },
-      {
-        "key": "2026-07-03",
-        "label": "07-03",
-        "value": 191504
-      },
-      {
-        "key": "2026-07-04",
-        "label": "07-04",
-        "value": 191504
-      },
-      {
-        "key": "2026-07-05",
-        "label": "07-05",
-        "value": 194185
-      },
-      {
-        "key": "2026-07-06",
-        "label": "07-06",
-        "value": 196093
-      },
-      {
-        "key": "2026-07-07",
-        "label": "07-07",
-        "value": 196093
-      },
-      {
-        "key": "2026-07-08",
-        "label": "07-08",
-        "value": 196093
-      },
-      {
-        "key": "2026-07-09",
-        "label": "07-09",
-        "value": 196093
-      },
-      {
-        "key": "2026-07-10",
-        "label": "07-10",
-        "value": 196093
-      },
-      {
-        "key": "2026-07-11",
-        "label": "07-11",
-        "value": 196093
-      },
-      {
-        "key": "2026-07-12",
-        "label": "07-12",
-        "value": 196093
-      },
-      {
-        "key": "2026-07-13",
-        "label": "07-13",
-        "value": 199874
-      },
-      {
-        "key": "2026-07-14",
-        "label": "07-14",
-        "value": 202430
-      },
-      {
-        "key": "2026-07-15",
-        "label": "07-15",
-        "value": 203165
-      },
-      {
-        "key": "2026-07-16",
-        "label": "07-16",
-        "value": 206804
-      },
-      {
-        "key": "2026-07-17",
-        "label": "07-17",
-        "value": 207543
-      },
-      {
-        "key": "2026-07-18",
-        "label": "07-18",
-        "value": 207320
-      },
-      {
-        "key": "2026-07-19",
-        "label": "07-19",
-        "value": 212627
-      },
-      {
-        "key": "2026-07-20",
-        "label": "07-20",
-        "value": 212622
-      },
-      {
-        "key": "2026-07-21",
-        "label": "07-21",
-        "value": 215172
-      },
-      {
-        "key": "2026-07-22",
-        "label": "07-22",
-        "value": 215168
-      },
-      {
-        "key": "2026-07-23",
-        "label": "07-23",
-        "value": 215671
-      },
-      {
-        "key": "2026-07-24",
-        "label": "07-24",
-        "value": 216702
-      },
-      {
-        "key": "2026-07-25",
-        "label": "07-25",
-        "value": 216702
-      },
-      {
-        "key": "2026-07-26",
-        "label": "07-26",
-        "value": 216702
-      },
-      {
-        "key": "2026-07-27",
-        "label": "07-27",
-        "value": 216702
-      },
-      {
-        "key": "2026-07-28",
-        "label": "07-28",
-        "value": 216739
-      },
-      {
-        "key": "2026-07-29",
-        "label": "07-29",
-        "value": 217389
-      },
-      {
-        "key": "2026-07-30",
-        "label": "07-30",
-        "value": 217702
-      },
-      {
-        "key": "2026-07-31",
-        "label": "07-31",
-        "value": 217702
-      },
-      {
-        "key": "2026-08-01",
-        "label": "08-01",
-        "value": 217676
-      },
-      {
-        "key": "2026-08-02",
-        "label": "08-02",
-        "value": 217676
-      },
-      {
-        "key": "2026-08-03",
-        "label": "08-03",
-        "value": 217676
-      },
-      {
-        "key": "2026-08-04",
-        "label": "08-04",
-        "value": 217676
-      },
-      {
-        "key": "2026-08-05",
-        "label": "08-05",
-        "value": 217676
-      },
-      {
-        "key": "2026-08-06",
-        "label": "08-06",
-        "value": 219694
-      },
-      {
-        "key": "2026-08-07",
-        "label": "08-07",
-        "value": 220029
-      },
-      {
-        "key": "2026-08-08",
-        "label": "08-08",
-        "value": 224341
-      },
-      {
-        "key": "2026-08-09",
-        "label": "08-09",
-        "value": 228199
-      },
-      {
-        "key": "2026-08-10",
-        "label": "08-10",
-        "value": 230210
-      },
       {
         "key": "2026-08-11",
         "label": "08-11",
@@ -615,6 +385,236 @@ export default {
         "key": "2026-10-23",
         "label": "10-23",
         "value": 311755
+      },
+      {
+        "key": "2026-10-24",
+        "label": "10-24",
+        "value": 311755
+      },
+      {
+        "key": "2026-10-25",
+        "label": "10-25",
+        "value": 311755
+      },
+      {
+        "key": "2026-10-26",
+        "label": "10-26",
+        "value": 311755
+      },
+      {
+        "key": "2026-10-27",
+        "label": "10-27",
+        "value": 311755
+      },
+      {
+        "key": "2026-10-28",
+        "label": "10-28",
+        "value": 311755
+      },
+      {
+        "key": "2026-10-29",
+        "label": "10-29",
+        "value": 311755
+      },
+      {
+        "key": "2026-10-30",
+        "label": "10-30",
+        "value": 311755
+      },
+      {
+        "key": "2026-10-31",
+        "label": "10-31",
+        "value": 311755
+      },
+      {
+        "key": "2026-11-01",
+        "label": "11-01",
+        "value": 311755
+      },
+      {
+        "key": "2026-11-02",
+        "label": "11-02",
+        "value": 311755
+      },
+      {
+        "key": "2026-11-03",
+        "label": "11-03",
+        "value": 311755
+      },
+      {
+        "key": "2026-11-04",
+        "label": "11-04",
+        "value": 311755
+      },
+      {
+        "key": "2026-11-05",
+        "label": "11-05",
+        "value": 311755
+      },
+      {
+        "key": "2026-11-06",
+        "label": "11-06",
+        "value": 311755
+      },
+      {
+        "key": "2026-11-07",
+        "label": "11-07",
+        "value": 311755
+      },
+      {
+        "key": "2026-11-08",
+        "label": "11-08",
+        "value": 311755
+      },
+      {
+        "key": "2026-11-09",
+        "label": "11-09",
+        "value": 311755
+      },
+      {
+        "key": "2026-11-10",
+        "label": "11-10",
+        "value": 311755
+      },
+      {
+        "key": "2026-11-11",
+        "label": "11-11",
+        "value": 311755
+      },
+      {
+        "key": "2026-11-12",
+        "label": "11-12",
+        "value": 311755
+      },
+      {
+        "key": "2026-11-13",
+        "label": "11-13",
+        "value": 311785
+      },
+      {
+        "key": "2026-11-14",
+        "label": "11-14",
+        "value": 311785
+      },
+      {
+        "key": "2026-11-15",
+        "label": "11-15",
+        "value": 312144
+      },
+      {
+        "key": "2026-11-16",
+        "label": "11-16",
+        "value": 312146
+      },
+      {
+        "key": "2026-11-17",
+        "label": "11-17",
+        "value": 312198
+      },
+      {
+        "key": "2026-11-18",
+        "label": "11-18",
+        "value": 312233
+      },
+      {
+        "key": "2026-11-19",
+        "label": "11-19",
+        "value": 312233
+      },
+      {
+        "key": "2026-11-20",
+        "label": "11-20",
+        "value": 312233
+      },
+      {
+        "key": "2026-11-21",
+        "label": "11-21",
+        "value": 312233
+      },
+      {
+        "key": "2026-11-22",
+        "label": "11-22",
+        "value": 312233
+      },
+      {
+        "key": "2026-11-23",
+        "label": "11-23",
+        "value": 312233
+      },
+      {
+        "key": "2026-11-24",
+        "label": "11-24",
+        "value": 312233
+      },
+      {
+        "key": "2026-11-25",
+        "label": "11-25",
+        "value": 312233
+      },
+      {
+        "key": "2026-11-26",
+        "label": "11-26",
+        "value": 312233
+      },
+      {
+        "key": "2026-11-27",
+        "label": "11-27",
+        "value": 312233
+      },
+      {
+        "key": "2026-11-28",
+        "label": "11-28",
+        "value": 312233
+      },
+      {
+        "key": "2026-11-29",
+        "label": "11-29",
+        "value": 312233
+      },
+      {
+        "key": "2026-11-30",
+        "label": "11-30",
+        "value": 312233
+      },
+      {
+        "key": "2026-12-01",
+        "label": "12-01",
+        "value": 312233
+      },
+      {
+        "key": "2026-12-02",
+        "label": "12-02",
+        "value": 312233
+      },
+      {
+        "key": "2026-12-03",
+        "label": "12-03",
+        "value": 312233
+      },
+      {
+        "key": "2026-12-04",
+        "label": "12-04",
+        "value": 312233
+      },
+      {
+        "key": "2026-12-05",
+        "label": "12-05",
+        "value": 312233
+      },
+      {
+        "key": "2026-12-06",
+        "label": "12-06",
+        "value": 312233
+      },
+      {
+        "key": "2026-12-07",
+        "label": "12-07",
+        "value": 312233
+      },
+      {
+        "key": "2026-12-08",
+        "label": "12-08",
+        "value": 312233
       }
     ],
     "testLocDaily": [
@@ -1447,196 +1447,386 @@ export default {
         "key": "2026-10-23",
         "label": "10-23",
         "value": 134868
+      },
+      {
+        "key": "2026-10-24",
+        "label": "10-24",
+        "value": 134868
+      },
+      {
+        "key": "2026-10-25",
+        "label": "10-25",
+        "value": 134868
+      },
+      {
+        "key": "2026-10-26",
+        "label": "10-26",
+        "value": 134868
+      },
+      {
+        "key": "2026-10-27",
+        "label": "10-27",
+        "value": 134868
+      },
+      {
+        "key": "2026-10-28",
+        "label": "10-28",
+        "value": 134868
+      },
+      {
+        "key": "2026-10-29",
+        "label": "10-29",
+        "value": 134868
+      },
+      {
+        "key": "2026-10-30",
+        "label": "10-30",
+        "value": 134868
+      },
+      {
+        "key": "2026-10-31",
+        "label": "10-31",
+        "value": 134868
+      },
+      {
+        "key": "2026-11-01",
+        "label": "11-01",
+        "value": 134868
+      },
+      {
+        "key": "2026-11-02",
+        "label": "11-02",
+        "value": 134868
+      },
+      {
+        "key": "2026-11-03",
+        "label": "11-03",
+        "value": 134868
+      },
+      {
+        "key": "2026-11-04",
+        "label": "11-04",
+        "value": 134868
+      },
+      {
+        "key": "2026-11-05",
+        "label": "11-05",
+        "value": 134868
+      },
+      {
+        "key": "2026-11-06",
+        "label": "11-06",
+        "value": 134868
+      },
+      {
+        "key": "2026-11-07",
+        "label": "11-07",
+        "value": 134868
+      },
+      {
+        "key": "2026-11-08",
+        "label": "11-08",
+        "value": 134868
+      },
+      {
+        "key": "2026-11-09",
+        "label": "11-09",
+        "value": 134868
+      },
+      {
+        "key": "2026-11-10",
+        "label": "11-10",
+        "value": 134868
+      },
+      {
+        "key": "2026-11-11",
+        "label": "11-11",
+        "value": 134868
+      },
+      {
+        "key": "2026-11-12",
+        "label": "11-12",
+        "value": 134868
+      },
+      {
+        "key": "2026-11-13",
+        "label": "11-13",
+        "value": 134955
+      },
+      {
+        "key": "2026-11-14",
+        "label": "11-14",
+        "value": 134955
+      },
+      {
+        "key": "2026-11-15",
+        "label": "11-15",
+        "value": 135689
+      },
+      {
+        "key": "2026-11-16",
+        "label": "11-16",
+        "value": 135838
+      },
+      {
+        "key": "2026-11-17",
+        "label": "11-17",
+        "value": 136063
+      },
+      {
+        "key": "2026-11-18",
+        "label": "11-18",
+        "value": 136100
+      },
+      {
+        "key": "2026-11-19",
+        "label": "11-19",
+        "value": 136100
+      },
+      {
+        "key": "2026-11-20",
+        "label": "11-20",
+        "value": 136100
+      },
+      {
+        "key": "2026-11-21",
+        "label": "11-21",
+        "value": 136100
+      },
+      {
+        "key": "2026-11-22",
+        "label": "11-22",
+        "value": 136100
+      },
+      {
+        "key": "2026-11-23",
+        "label": "11-23",
+        "value": 136100
+      },
+      {
+        "key": "2026-11-24",
+        "label": "11-24",
+        "value": 136100
+      },
+      {
+        "key": "2026-11-25",
+        "label": "11-25",
+        "value": 136100
+      },
+      {
+        "key": "2026-11-26",
+        "label": "11-26",
+        "value": 136100
+      },
+      {
+        "key": "2026-11-27",
+        "label": "11-27",
+        "value": 136100
+      },
+      {
+        "key": "2026-11-28",
+        "label": "11-28",
+        "value": 136100
+      },
+      {
+        "key": "2026-11-29",
+        "label": "11-29",
+        "value": 136100
+      },
+      {
+        "key": "2026-11-30",
+        "label": "11-30",
+        "value": 136100
+      },
+      {
+        "key": "2026-12-01",
+        "label": "12-01",
+        "value": 136100
+      },
+      {
+        "key": "2026-12-03",
+        "label": "12-03",
+        "value": 136100
+      },
+      {
+        "key": "2026-12-04",
+        "label": "12-04",
+        "value": 136100
+      },
+      {
+        "key": "2026-12-05",
+        "label": "12-05",
+        "value": 136100
+      },
+      {
+        "key": "2026-12-06",
+        "label": "12-06",
+        "value": 136100
+      },
+      {
+        "key": "2026-12-07",
+        "label": "12-07",
+        "value": 136100
+      },
+      {
+        "key": "2026-12-08",
+        "label": "12-08",
+        "value": 136100
       }
     ],
     "commitDaily": [
       {
-        "key": "2026-09-24",
-        "label": "09-24",
-        "value": 17
-      },
-      {
-        "key": "2026-09-25",
-        "label": "09-25",
-        "value": 51
-      },
-      {
-        "key": "2026-09-26",
-        "label": "09-26",
-        "value": 62
-      },
-      {
-        "key": "2026-09-27",
-        "label": "09-27",
-        "value": 91
-      },
-      {
-        "key": "2026-09-28",
-        "label": "09-28",
-        "value": 67
-      },
-      {
-        "key": "2026-09-29",
-        "label": "09-29",
-        "value": 72
-      },
-      {
-        "key": "2026-09-30",
-        "label": "09-30",
-        "value": 57
-      },
-      {
-        "key": "2026-10-01",
-        "label": "10-01",
-        "value": 13
-      },
-      {
-        "key": "2026-10-02",
-        "label": "10-02",
-        "value": 17
-      },
-      {
-        "key": "2026-10-03",
-        "label": "10-03",
-        "value": 9
-      },
-      {
-        "key": "2026-10-04",
-        "label": "10-04",
-        "value": 12
-      },
-      {
-        "key": "2026-10-05",
-        "label": "10-05",
+        "key": "2026-11-09",
+        "label": "11-09",
         "value": 2
       },
       {
-        "key": "2026-10-06",
-        "label": "10-06",
+        "key": "2026-11-10",
+        "label": "11-10",
         "value": 1
       },
       {
-        "key": "2026-10-07",
-        "label": "10-07",
+        "key": "2026-11-11",
+        "label": "11-11",
+        "value": 1
+      },
+      {
+        "key": "2026-11-12",
+        "label": "11-12",
+        "value": 2
+      },
+      {
+        "key": "2026-11-13",
+        "label": "11-13",
+        "value": 11
+      },
+      {
+        "key": "2026-11-14",
+        "label": "11-14",
+        "value": 10
+      },
+      {
+        "key": "2026-11-15",
+        "label": "11-15",
+        "value": 5
+      },
+      {
+        "key": "2026-11-16",
+        "label": "11-16",
+        "value": 31
+      },
+      {
+        "key": "2026-11-17",
+        "label": "11-17",
+        "value": 14
+      },
+      {
+        "key": "2026-11-18",
+        "label": "11-18",
         "value": 6
       },
       {
-        "key": "2026-10-08",
-        "label": "10-08",
-        "value": 3
-      },
-      {
-        "key": "2026-10-09",
-        "label": "10-09",
-        "value": 9
-      },
-      {
-        "key": "2026-10-10",
-        "label": "10-10",
+        "key": "2026-11-19",
+        "label": "11-19",
         "value": 1
       },
       {
-        "key": "2026-10-11",
-        "label": "10-11",
+        "key": "2026-11-20",
+        "label": "11-20",
         "value": 1
       },
       {
-        "key": "2026-10-12",
-        "label": "10-12",
+        "key": "2026-11-21",
+        "label": "11-21",
+        "value": 1
+      },
+      {
+        "key": "2026-11-22",
+        "label": "11-22",
+        "value": 1
+      },
+      {
+        "key": "2026-11-23",
+        "label": "11-23",
         "value": 2
       },
       {
-        "key": "2026-10-13",
-        "label": "10-13",
+        "key": "2026-11-24",
+        "label": "11-24",
         "value": 1
       },
       {
-        "key": "2026-10-14",
-        "label": "10-14",
+        "key": "2026-11-25",
+        "label": "11-25",
         "value": 1
       },
       {
-        "key": "2026-10-15",
-        "label": "10-15",
+        "key": "2026-11-26",
+        "label": "11-26",
         "value": 1
       },
       {
-        "key": "2026-10-16",
-        "label": "10-16",
+        "key": "2026-11-27",
+        "label": "11-27",
         "value": 1
       },
       {
-        "key": "2026-10-17",
-        "label": "10-17",
+        "key": "2026-11-28",
+        "label": "11-28",
         "value": 1
       },
       {
-        "key": "2026-10-18",
-        "label": "10-18",
+        "key": "2026-11-29",
+        "label": "11-29",
         "value": 1
       },
       {
-        "key": "2026-10-19",
-        "label": "10-19",
-        "value": 8
+        "key": "2026-11-30",
+        "label": "11-30",
+        "value": 2
       },
       {
-        "key": "2026-10-20",
-        "label": "10-20",
-        "value": 15
+        "key": "2026-12-01",
+        "label": "12-01",
+        "value": 1
       },
       {
-        "key": "2026-10-21",
-        "label": "10-21",
-        "value": 3
+        "key": "2026-12-02",
+        "label": "12-02",
+        "value": 0
       },
       {
-        "key": "2026-10-22",
-        "label": "10-22",
-        "value": 4
+        "key": "2026-12-03",
+        "label": "12-03",
+        "value": 1
       },
       {
-        "key": "2026-10-23",
-        "label": "10-23",
+        "key": "2026-12-04",
+        "label": "12-04",
+        "value": 1
+      },
+      {
+        "key": "2026-12-05",
+        "label": "12-05",
+        "value": 1
+      },
+      {
+        "key": "2026-12-06",
+        "label": "12-06",
+        "value": 1
+      },
+      {
+        "key": "2026-12-07",
+        "label": "12-07",
+        "value": 2
+      },
+      {
+        "key": "2026-12-08",
+        "label": "12-08",
         "value": 0
       }
     ],
     "commitWeekly": [
-      {
-        "key": "2026-08-03",
-        "label": "08-03",
-        "value": 88
-      },
-      {
-        "key": "2026-08-10",
-        "label": "08-10",
-        "value": 132
-      },
-      {
-        "key": "2026-08-17",
-        "label": "08-17",
-        "value": 105
-      },
-      {
-        "key": "2026-08-24",
-        "label": "08-24",
-        "value": 251
-      },
-      {
-        "key": "2026-08-31",
-        "label": "08-31",
-        "value": 127
-      },
-      {
-        "key": "2026-09-07",
-        "label": "09-07",
-        "value": 176
-      },
-      {
-        "key": "2026-09-14",
-        "label": "09-14",
-        "value": 113
-      },
       {
         "key": "2026-09-21",
         "label": "09-21",
@@ -1660,20 +1850,45 @@ export default {
       {
         "key": "2026-10-19",
         "label": "10-19",
-        "value": 30
+        "value": 33
+      },
+      {
+        "key": "2026-10-26",
+        "label": "10-26",
+        "value": 8
+      },
+      {
+        "key": "2026-11-02",
+        "label": "11-02",
+        "value": 8
+      },
+      {
+        "key": "2026-11-09",
+        "label": "11-09",
+        "value": 32
+      },
+      {
+        "key": "2026-11-16",
+        "label": "11-16",
+        "value": 55
+      },
+      {
+        "key": "2026-11-23",
+        "label": "11-23",
+        "value": 8
+      },
+      {
+        "key": "2026-11-30",
+        "label": "11-30",
+        "value": 7
+      },
+      {
+        "key": "2026-12-07",
+        "label": "12-07",
+        "value": 2
       }
     ],
     "releaseMonthly": [
-      {
-        "key": "2025-11",
-        "label": "11/25",
-        "value": 0
-      },
-      {
-        "key": "2025-12",
-        "label": "12/25",
-        "value": 0
-      },
       {
         "key": "2026-01",
         "label": "01/26",
@@ -1723,6 +1938,16 @@ export default {
         "key": "2026-10",
         "label": "10/26",
         "value": 4
+      },
+      {
+        "key": "2026-11",
+        "label": "11/26",
+        "value": 5
+      },
+      {
+        "key": "2026-12",
+        "label": "12/26",
+        "value": 0
       }
     ]
   },
@@ -1730,17 +1955,17 @@ export default {
     "topScopes": [
       {
         "name": "packages/nextclaw-ui",
-        "codeLines": 76806,
-        "testCodeLines": 42954,
+        "codeLines": 76808,
+        "testCodeLines": 42975,
         "files": 942,
         "sharePercent": 24.6
       },
       {
         "name": "packages/nextclaw-kernel",
-        "codeLines": 52061,
-        "testCodeLines": 27906,
-        "files": 518,
-        "sharePercent": 16.7
+        "codeLines": 52493,
+        "testCodeLines": 29012,
+        "files": 523,
+        "sharePercent": 16.8
       },
       {
         "name": "packages/nextclaw-service",
@@ -1751,9 +1976,9 @@ export default {
       },
       {
         "name": "packages/nextclaw-core",
-        "codeLines": 16883,
-        "testCodeLines": 6994,
-        "files": 186,
+        "codeLines": 16943,
+        "testCodeLines": 7078,
+        "files": 187,
         "sharePercent": 5.4
       },
       {
@@ -1773,7 +1998,7 @@ export default {
       {
         "name": "packages/nextclaw-server",
         "codeLines": 13729,
-        "testCodeLines": 11066,
+        "testCodeLines": 11067,
         "files": 162,
         "sharePercent": 4.4
       },
@@ -1787,11 +2012,56 @@ export default {
     ],
     "benchmark": {
       "name": "openclaw",
-      "benchmarkCodeLines": 3762542,
-      "basePercentOfBenchmark": 8.29,
-      "lighterByPercent": 91.71
+      "benchmarkCodeLines": 4227289,
+      "basePercentOfBenchmark": 7.39,
+      "lighterByPercent": 92.61
     },
     "recentReleaseBatches": [
+      {
+        "date": "2026-11-18",
+        "tagCount": 10,
+        "sampleTags": [
+          "@nextclaw/client-sdk@0.12.24",
+          "@nextclaw/companion@0.2.81",
+          "@nextclaw/harness@0.2.38"
+        ]
+      },
+      {
+        "date": "2026-11-16",
+        "tagCount": 36,
+        "sampleTags": [
+          "@nextclaw/client-sdk@0.12.21",
+          "@nextclaw/companion@0.2.78",
+          "@nextclaw/harness@0.2.35"
+        ]
+      },
+      {
+        "date": "2026-11-15",
+        "tagCount": 23,
+        "sampleTags": [
+          "@nextclaw/channel-extension-dingtalk@0.2.59",
+          "@nextclaw/channel-extension-discord@0.2.59",
+          "@nextclaw/channel-extension-email@0.2.59"
+        ]
+      },
+      {
+        "date": "2026-11-14",
+        "tagCount": 12,
+        "sampleTags": [
+          "v0.59.4-desktop.1",
+          "@nextclaw/client-sdk@0.12.19",
+          "@nextclaw/companion@0.2.76"
+        ]
+      },
+      {
+        "date": "2026-11-12",
+        "tagCount": 22,
+        "sampleTags": [
+          "@nextclaw/channel-extension-dingtalk@0.2.58",
+          "@nextclaw/channel-extension-discord@0.2.58",
+          "@nextclaw/channel-extension-email@0.2.58"
+        ]
+      },
       {
         "date": "2026-10-19",
         "tagCount": 32,
@@ -1800,56 +2070,131 @@ export default {
           "@nextclaw/channel-extension-discord@0.2.57",
           "@nextclaw/channel-extension-email@0.2.57"
         ]
-      },
-      {
-        "date": "2026-10-09",
-        "tagCount": 23,
-        "sampleTags": [
-          "@nextclaw/channel-extension-dingtalk@0.2.56",
-          "@nextclaw/channel-extension-discord@0.2.56",
-          "@nextclaw/channel-extension-email@0.2.56"
-        ]
-      },
-      {
-        "date": "2026-10-07",
-        "tagCount": 27,
-        "sampleTags": [
-          "@nextclaw/agent-chat-ui@0.12.4",
-          "@nextclaw/channel-extension-dingtalk@0.2.55",
-          "@nextclaw/channel-extension-discord@0.2.55"
-        ]
-      },
-      {
-        "date": "2026-10-02",
-        "tagCount": 22,
-        "sampleTags": [
-          "@nextclaw/channel-extension-dingtalk@0.2.55-beta.1",
-          "@nextclaw/channel-extension-discord@0.2.55-beta.1",
-          "@nextclaw/channel-extension-email@0.2.55-beta.1"
-        ]
-      },
-      {
-        "date": "2026-09-30",
-        "tagCount": 27,
-        "sampleTags": [
-          "@nextclaw/agent-chat-ui@0.12.4-beta.0",
-          "@nextclaw/channel-extension-dingtalk@0.2.55-beta.0",
-          "@nextclaw/channel-extension-discord@0.2.55-beta.0"
-        ]
-      },
-      {
-        "date": "2026-09-29",
-        "tagCount": 9,
-        "sampleTags": [
-          "@nextclaw/client-sdk@0.12.14-beta.0",
-          "@nextclaw/companion@0.2.71-beta.0",
-          "@nextclaw/harness@0.2.28-beta.0"
-        ]
       }
     ]
   },
   "timeline": {
     "notes": [
+      {
+        "slug": "2026-11-18-nextclaw-v0-59-11",
+        "date": "2026-11-18",
+        "tags": [],
+        "en": {
+          "title": "2026-11-18 · NextClaw v0.59.11",
+          "description": "Fix repeated manual compaction failures in long conversations and improve diagnostics.",
+          "href": "/en/notes/2026-11-18-nextclaw-v0-59-11"
+        },
+        "zh": {
+          "title": "2026-11-18 · NextClaw v0.59.11",
+          "description": "修复长会话手动压缩反复失败，补充压缩诊断。",
+          "href": "/zh/notes/2026-11-18-nextclaw-v0-59-11"
+        }
+      },
+      {
+        "slug": "2026-11-17-nextclaw-v0-59-10",
+        "date": "2026-11-17",
+        "tags": [],
+        "en": {
+          "title": "2026-11-17 · NextClaw v0.59.10",
+          "description": "Fix false part-boundary failures in older compacted sessions and summary failures locking durable conversations.",
+          "href": "/en/notes/2026-11-17-nextclaw-v0-59-10"
+        },
+        "zh": {
+          "title": "2026-11-17 · NextClaw v0.59.10",
+          "description": "修复旧压缩会话的分段边界误判，以及摘要计算错误导致会话停写的问题。",
+          "href": "/zh/notes/2026-11-17-nextclaw-v0-59-10"
+        }
+      },
+      {
+        "slug": "2026-11-16-nextclaw-v0-59-9",
+        "date": "2026-11-16",
+        "tags": [],
+        "en": {
+          "title": "2026-11-16 · NextClaw v0.59.9",
+          "description": "Fix unreadable tool results and conversations unable to continue after context cropping.",
+          "href": "/en/notes/2026-11-16-nextclaw-v0-59-9"
+        },
+        "zh": {
+          "title": "2026-11-16 · NextClaw v0.59.9",
+          "description": "修复工具执行后读不到结果，以及上下文裁剪后无法继续发消息的问题。",
+          "href": "/zh/notes/2026-11-16-nextclaw-v0-59-9"
+        }
+      },
+      {
+        "slug": "2026-11-16-nextclaw-v0-59-8",
+        "date": "2026-11-16",
+        "tags": [],
+        "en": {
+          "title": "2026-11-16 · NextClaw v0.59.8",
+          "description": "Restore tool calls in existing conversations and fix crashes after large tool results.",
+          "href": "/en/notes/2026-11-16-nextclaw-v0-59-8"
+        },
+        "zh": {
+          "title": "2026-11-16 · NextClaw v0.59.8",
+          "description": "恢复旧会话工具调用，修复新会话大工具结果导致的崩溃。",
+          "href": "/zh/notes/2026-11-16-nextclaw-v0-59-8"
+        }
+      },
+      {
+        "slug": "2026-11-15-nextclaw-v0-59-7",
+        "date": "2026-11-15",
+        "tags": [],
+        "en": {
+          "title": "2026-11-15 · NextClaw v0.59.7",
+          "description": "Fix incorrectly locked conversations, resume after storage recovers without restarting, and retain underlying diagnostics.",
+          "href": "/en/notes/2026-11-15-nextclaw-v0-59-7"
+        },
+        "zh": {
+          "title": "2026-11-15 · NextClaw v0.59.7",
+          "description": "修复会话误锁死，恢复存储访问后无需重启即可继续聊天，并补全故障诊断。",
+          "href": "/zh/notes/2026-11-15-nextclaw-v0-59-7"
+        }
+      },
+      {
+        "slug": "2026-11-14-nextclaw-v0-59-6",
+        "date": "2026-11-14",
+        "tags": [],
+        "en": {
+          "title": "2026-11-14 · NextClaw v0.59.6",
+          "description": "Stop affected runs when history cannot be saved and include history resources for older Desktop hosts.",
+          "href": "/en/notes/2026-11-14-nextclaw-v0-59-6"
+        },
+        "zh": {
+          "title": "2026-11-14 · NextClaw v0.59.6",
+          "description": "会话保存失败时明确停止，并补齐旧桌面宿主读取历史所需的运行资源。",
+          "href": "/zh/notes/2026-11-14-nextclaw-v0-59-6"
+        }
+      },
+      {
+        "slug": "2026-11-14-nextclaw-v0-59-5",
+        "date": "2026-11-14",
+        "tags": [],
+        "en": {
+          "title": "2026-11-14 · NextClaw v0.59.5",
+          "description": "Stop affected runs and report the cause when conversation history cannot be saved.",
+          "href": "/en/notes/2026-11-14-nextclaw-v0-59-5"
+        },
+        "zh": {
+          "title": "2026-11-14 · NextClaw v0.59.5",
+          "description": "会话记录无法保存时停止运行并报告原因，避免只在内存中继续回复。",
+          "href": "/zh/notes/2026-11-14-nextclaw-v0-59-5"
+        }
+      },
+      {
+        "slug": "2026-11-13-nextclaw-v0-59-4",
+        "date": "2026-11-13",
+        "tags": [],
+        "en": {
+          "title": "2026-11-13 · NextClaw v0.59.4",
+          "description": "Report and retain compaction failures, and keep long-conversation recovery moving forward.",
+          "href": "/en/notes/2026-11-13-nextclaw-v0-59-4"
+        },
+        "zh": {
+          "title": "2026-11-13 · NextClaw v0.59.4",
+          "description": "如实显示压缩失败原因，保留失败记录，让长会话的恢复继续推进。",
+          "href": "/zh/notes/2026-11-13-nextclaw-v0-59-4"
+        }
+      },
       {
         "slug": "2026-10-20-nextclaw-v0-59-3",
         "date": "2026-10-20",
@@ -3369,9 +3714,9 @@ export default {
   },
   "meta": {
     "locProfile": "source",
-    "locGeneratedAt": "2026-10-23T07:25:40.128Z",
+    "locGeneratedAt": "2026-12-08T13:07:55.799Z",
     "sourceCount": {
-      "notes": 78,
+      "notes": 86,
       "scopes": 8
     }
   }

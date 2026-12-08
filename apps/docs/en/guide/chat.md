@@ -154,9 +154,19 @@ Native Agents automatically compact earlier content when a long task approaches 
 
 A failed compaction preserves the last successful checkpoint. If summary generation falls back to recent records, the Agent receives an explicit warning that earlier execution status is incomplete and should recover operation results before repeating side effects.
 
+Recent tool results are handled separately from history-list previews. Within the working-window and model-input budgets, the Agent receives actual file content, stdout and checksums instead of an early archived placeholder. Populated tool cards can be expanded; outputs exceeding the model budget require bounded reads as indicated. The system maintains round positions after compaction and cropping without manual edits to conversation records.
+
+If manual `/compact` cannot install a checkpoint, it reports the failure and its cause; the failure record remains available after a refresh. Retry after fixing the provider connection. Under soft token pressure, an unusable summary is deferred to avoid repeated requests on every turn. When message count, content structure, or the hard input budget requires compaction, a verifiable recovery checkpoint preserves access to original history. Archived or incomplete context does not block tools or require blanket reconfirmation: the Agent can continue the current explicit request, checking history or asking a specific question only when a necessary earlier condition or action outcome is missing. Older recovery checkpoints use this behavior after upgrading; there is no need to delete the session.
+
 The context-window indicator separates system and tools, conversation content, output reserve, and the automatic compaction threshold. Its percentage estimates the complete model input, not only the visible chat messages.
 
 You can also use `/compact` to compact earlier context on demand. For both automatic and manual compaction, keep critical paths, final criteria, and non-editable boundaries explicit near the work that depends on them.
+
+## When conversation history cannot be saved
+
+If conversation history cannot be written, the affected run stops and reports a storage error instead of continuing to produce replies that exist only in memory. Accepted inputs that have not executed remain queued in the current process; other healthy sessions remain usable. Diagnostics retain the first underlying error, failure stage, and rollback result without repeatedly flooding the log. Catalog or preview failures after the source was saved are reported separately and do not lock the session.
+
+Check disk space, session-directory permissions, or file access. After fixing the cause, send again in the same conversation without restarting. NextClaw waits for the old run to exit, checks saved history, and confirms a recovery write before processing queued and new input. It does not automatically replay a failed request that already started executing. If storage remains unavailable, the retry reports that failure and keeps the queue. Queued input survives only while the current process stays open; content never confirmed saved cannot be guaranteed recoverable. Keep the original session files. If an existing session cannot be read because of permissions or an I/O error, NextClaw reports that failure instead of treating the session as missing.
 
 ## Math formulas
 

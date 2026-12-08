@@ -1,5 +1,17 @@
 # @nextclaw/nextclaw-narp-runtime-opencode
 
+## 0.2.60
+
+### Patch Changes
+
+- @nextclaw/nextclaw-ncp-runtime-stdio-client@0.3.60
+
+## 0.2.59
+
+### Patch Changes
+
+- @nextclaw/nextclaw-ncp-runtime-stdio-client@0.3.59
+
 ## 0.2.58
 
 ### Patch Changes

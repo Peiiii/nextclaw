@@ -1,5 +1,17 @@
 # nextclaw-core
 
+## 0.18.10
+
+### Patch Changes
+
+- ed1e434: Keep conversations usable when a catalog or preview update fails after history was saved. Retain unexecuted queued input during storage faults and recover the same session on the next send after storage access is restored, without restarting or replaying an already executed request. Preserve the underlying storage error and failure stage in diagnostic logs, and keep log-file failures from interrupting conversations.
+
+## 0.18.9
+
+### Patch Changes
+
+- 5d4c94c: Manual context compaction now reports failures accurately and retains their causes in session history before returning an error. Conversations under message-count or part-count pressure can install verifiable recovery checkpoints when a summary is unavailable, avoiding repeated unsuccessful summary calls while preserving original history and recovery safeguards.
+
 ## 0.18.8
 
 ### Patch Changes

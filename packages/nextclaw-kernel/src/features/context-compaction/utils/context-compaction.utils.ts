@@ -5,7 +5,7 @@ import {
 } from "@nextclaw/ncp";
 import { readCompressedContextCompactionCheckpoint, type ContextCompactionCheckpoint } from "@nextclaw/core/context-compaction-checkpoint";
 import { MODEL_ROUND_PART_OFFSETS } from "@nextclaw/ncp-agent-runtime";
-import { COMPACTION_RECOVERY_NOTICE } from "../services/context-compaction-summary-generation.service.js";
+import { COMPACTION_RECOVERY_NOTICE, isCompactionRecoveryNotice } from "@kernel/features/context-compaction/services/context-compaction-summary-generation.service.js";
 
 export const NEXTCLAW_TIMELINE_KIND_METADATA_KEY = "nextclaw_timeline_kind";
 export const CONTEXT_COMPACTION_TIMELINE_KIND = "context_compaction";
@@ -17,7 +17,7 @@ export const CONTEXT_COMPACTION_SYSTEM_PREAMBLE = [
   "Compressed working context for this session. Original messages and recorded tool outcomes remain authoritative; verify uncertain constraints and effects using session history.",
   "Continue from this context and any following messages. Do not restart onboarding or treat missing profile fields as a new-session trigger unless the compressed context says onboarding is the active user task.",
 ].join("\n");
-export const CONTEXT_COMPACTION_RECOVERY_PREAMBLE = "Unresolved archived history: read original session history to verify old constraints and action outcomes. Only read-only recovery is permitted; ask a specific business clarification if required facts remain unknown.";
+export const CONTEXT_COMPACTION_RECOVERY_PREAMBLE = "Some earlier history is archived or incomplete. Continue the user's current request with the available tools and confirmed conditions. Read original session history when an older constraint or action outcome matters; do not repeat an old operation solely because its result is missing here. Ask a specific clarification only if a necessary fact cannot be verified. Archived history does not revoke existing authorization or require blanket reconfirmation.";
 
 export type ContextCompactionTimelineCheckpoint = ContextCompactionCheckpoint;
 
@@ -25,17 +25,18 @@ function readCheckpointTimelineText(checkpoint: ContextCompactionTimelineCheckpo
   if (checkpoint.status === "compressing") {
     return "Compressing earlier context";
   }
-  return checkpoint.status === "compressed"
-    ? "Earlier context was auto-compacted"
-    : "Context compaction failed";
+  if (checkpoint.status === "compressed") return "Earlier context was auto-compacted";
+  const failure = checkpoint.failure ?? checkpoint.summaryDiagnostics?.failure;
+  return failure ? `Context compaction failed: ${failure}` : "Context compaction failed";
 }
 
 function buildCompressedContextSystemText(checkpoint: ContextCompactionCheckpoint): string {
   return [
     CONTEXT_COMPACTION_SYSTEM_PREAMBLE,
     "",
-    !checkpoint.recovery && checkpoint.summary === COMPACTION_RECOVERY_NOTICE
-      ? "Earlier conversation remains archived. Follow the latest human-confirmed task conditions and read original history for any older facts needed."
+    isCompactionRecoveryNotice(checkpoint.summary)
+      ? checkpoint.recovery ? COMPACTION_RECOVERY_NOTICE
+        : "Earlier conversation remains archived. Follow the latest human-confirmed task conditions and read original history for any older facts needed."
       : checkpoint.summary,
     ...(checkpoint.recovery ? [
       CONTEXT_COMPACTION_RECOVERY_PREAMBLE,
@@ -107,18 +108,25 @@ function buildMidRunContinuationMessage(params: {
   };
 }
 
-function sliceMessageParts(message: NcpMessage, start: number, end?: number): NcpMessage {
+function sliceMessageParts(message: NcpMessage, start: number, requestedEnd?: number): NcpMessage {
   const base = Number(message.metadata?.[CONTEXT_COMPACTION_PART_START] ?? 0);
   const physicalEnd = base + message.parts.length;
-  end ??= physicalEnd;
-  if (!Number.isInteger(start) || start < 0 || start > end || !Number.isInteger(end)) {
-    throw new Error("Invalid compacted message part boundary");
+  const end = requestedEnd ?? physicalEnd;
+  const partial = message.metadata?.nextclaw_partial_projection === true;
+  const sourcePartCount = (message.metadata?.nextclaw_source as { partCount?: number } | undefined)?.partCount;
+  const sourceEnd = Number.isSafeInteger(sourcePartCount) ? Math.max(physicalEnd, sourcePartCount!) : physicalEnd;
+  if (!Number.isSafeInteger(base) || base < 0 || !Number.isSafeInteger(start) || start < 0 || start > end || !Number.isSafeInteger(end)
+    || (!partial && (start < base || end > physicalEnd)) || (partial && Number.isSafeInteger(sourcePartCount) && end > sourceEnd)) {
+    throw Object.assign(new Error(`Invalid compacted message part boundary (start=${typeof start === "number" ? start : "invalid"}, end=${typeof end === "number" ? end : "invalid"}, base=${base}, parts=${message.parts.length}, partial=${partial}, role=${message.role})`),
+      { code: "INVALID_COMPACTED_MESSAGE_PART_BOUNDARY" });
   }
-  if (!message.metadata?.nextclaw_partial_projection && (start < base || end > physicalEnd)) throw new Error("Invalid compacted message part boundary");
   const localStart = Math.max(0, start - base);
   const localEnd = Math.min(message.parts.length, end - base);
   const projected = { ...message, parts: message.parts.slice(localStart, Math.max(localStart, localEnd)).map(part => structuredClone(part)), metadata: structuredClone(message.metadata ?? {}) };
-  projected.metadata = { ...projected.metadata, [CONTEXT_COMPACTION_PART_START]: start };
+  projected.metadata = { ...projected.metadata, [CONTEXT_COMPACTION_PART_START]: base + localStart };
+  const source = projected.metadata.nextclaw_source as { partIndices?: number[] } | undefined;
+  if (Array.isArray(source?.partIndices)) projected.metadata.nextclaw_source = { ...source,
+    partIndices: source.partIndices.slice(localStart, Math.max(localStart, localEnd)) };
   const offsets = projected.metadata?.[MODEL_ROUND_PART_OFFSETS];
   if (Array.isArray(offsets)) {
     projected.metadata = { ...projected.metadata, [MODEL_ROUND_PART_OFFSETS]:
