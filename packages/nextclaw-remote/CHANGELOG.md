@@ -1,5 +1,14 @@
 # @nextclaw/remote
 
+## 0.3.82
+
+### Patch Changes
+
+- Updated dependencies [b2cf6f9]
+  - @nextclaw/core@0.18.11
+  - @nextclaw/kernel@0.19.13
+  - @nextclaw/server@0.23.25
+
 ## 0.3.81
 
 ### Patch Changes

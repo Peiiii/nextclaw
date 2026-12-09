@@ -1,5 +1,12 @@
 # @nextclaw/client-sdk
 
+## 0.12.25
+
+### Patch Changes
+
+- Updated dependencies [b2cf6f9]
+  - @nextclaw/server@0.23.25
+
 ## 0.12.24
 
 ### Patch Changes

@@ -1,5 +1,11 @@
 # @nextclaw/companion
 
+## 0.2.82
+
+### Patch Changes
+
+- @nextclaw/client-sdk@0.12.25
+
 ## 0.2.81
 
 ### Patch Changes

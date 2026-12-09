@@ -1,5 +1,12 @@
 # @nextclaw/feedback-workflow-tools
 
+## 0.0.29
+
+### Patch Changes
+
+- Updated dependencies [b2cf6f9]
+  - nextclaw@0.60.0
+
 ## 0.0.28
 
 ### Patch Changes

@@ -1,5 +1,29 @@
 # @nextclaw/service
 
+## 0.7.19
+
+### Patch Changes
+
+- b2cf6f9: Add persistent Native context compaction settings for slow model providers and longer conversations. The default summary deadline is now 300 seconds, recent raw context and automatic summary budgets scale with the configured context window, and users can choose a larger summary limit. Global and per-session additional instructions are available in the UI and through `nextclaw context-compaction settings`, including restoring defaults or session inheritance.
+- Updated dependencies [b2cf6f9]
+  - @nextclaw/core@0.18.11
+  - @nextclaw/kernel@0.19.13
+  - @nextclaw/server@0.23.25
+  - @nextclaw/channel-extension-dingtalk@0.2.60
+  - @nextclaw/channel-extension-discord@0.2.60
+  - @nextclaw/channel-extension-email@0.2.60
+  - @nextclaw/channel-extension-slack@0.2.60
+  - @nextclaw/channel-extension-telegram@0.2.60
+  - @nextclaw/channel-extension-wecom@0.2.60
+  - @nextclaw/channel-extension-whatsapp@0.2.60
+  - @nextclaw/mcp@0.3.61
+  - @nextclaw/nextclaw-ncp-runtime-stdio-client@0.3.61
+  - @nextclaw/remote@0.3.82
+  - @nextclaw/runtime@0.4.60
+  - @nextclaw/harness@0.2.39
+  - @nextclaw/client-sdk@0.12.25
+  - @nextclaw/ncp-mcp@0.2.61
+
 ## 0.7.18
 
 ### Patch Changes

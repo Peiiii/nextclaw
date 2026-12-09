@@ -1,5 +1,12 @@
 # @nextclaw/channel-extension-discord
 
+## 0.2.60
+
+### Patch Changes
+
+- Updated dependencies [b2cf6f9]
+  - @nextclaw/core@0.18.11
+
 ## 0.2.59
 
 ### Patch Changes

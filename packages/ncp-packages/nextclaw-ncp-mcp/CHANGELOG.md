@@ -1,5 +1,11 @@
 # @nextclaw/ncp-mcp
 
+## 0.2.61
+
+### Patch Changes
+
+- @nextclaw/mcp@0.3.61
+
 ## 0.2.60
 
 ### Patch Changes

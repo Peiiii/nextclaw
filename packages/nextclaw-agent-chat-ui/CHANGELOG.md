@@ -1,5 +1,14 @@
 # @nextclaw/agent-chat-ui
 
+## 0.12.5
+
+### Patch Changes
+
+- Auto-generated full public release batch.
+
+  Packages:
+  - @nextclaw/agent-chat-ui
+
 ## 0.12.4
 
 ### Patch Changes
