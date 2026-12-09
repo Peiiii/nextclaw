@@ -8,7 +8,7 @@
 
 ## 迭代完成说明
 
-开始于 Asia/Shanghai 2026-12-09 23:22，12-10 完成实现和 AI 验收，正式发布进行中。[执行入口](../../work/2026-12-09-context-compaction-settings/current-state.md)、[active contract](../../work/2026-12-09-context-compaction-settings/acceptance-contract.md)。
+开始于 Asia/Shanghai 2026-12-09 23:22，12-10 完成实现和 AI 验收，正式发布受 NPM 凭据阻塞。[执行入口](../../work/2026-12-09-context-compaction-settings/current-state.md)、[active contract](../../work/2026-12-09-context-compaction-settings/acceptance-contract.md)。
 
 交付全局超时、最近原文比例、摘要 token 上限和附加要求；会话只覆盖附加要求；UI/API/CLI 共享原 SessionContextCompactionManager。默认超时 300 秒，按有效运行预算动态保留原文和计算自动摘要目标。设置存用户数据，下一次压缩生效，原 checkpoint/journal/恢复链路保持唯一 owner。
 
@@ -36,6 +36,10 @@ CCS-01 至 CCS-07 已通过，覆盖：
 插件 CLI 全局写入后，使用正式 service 文件监听组件的运行中 API 自动读回 602 秒，证明同一配置 reload owner 可生效；未加宿主监听的裸 kernel 实例不承担外部文件自动监听。
 
 中英文版本笔记、结构化 JSON、索引已准备，文档构建与 182 对页面 i18n 检查通过。官网定位、下载与价格无变化，无须改首页；X 在 00:00–06:00 静默期不发布，内容面显式 CONTENT_PENDING，不阻断核心 NPM/Runtime。
+
+发布终态：有效 parent 在 2026-12-10 00:29:49 CST 失败；NPM stage 在 preflight 运行 npm whoami 返回 401（75.33 秒），尚未 publish，后续 runtime/compatibility/install 全跳过。已核对 workflow 的 NODE_AUTH_TOKEN 来自 npm-production/NPM_TOKEN，条目存在；本机明确指定项目 .npmrc 后 whoami 也 401，不能误判为缺少 worktree 配置。凭据更新时间仅是事实，不推断具体失效原因。已向用户请求在 GitHub 环境更新有效发布凭据，未读取、回显、复制或提交凭据。
+
+恢复沿同一 parent failed jobs、source SHA、版本身份；无新发布身份、无 raw npm publish、无绕过 auth。NPM_READY 与 NEXTCLAW_STABLE_READY 均尚未成立，CCS-08 保持 blocked。当前发布墙钟约 3 分 15 秒至失败，瓶颈是 auth preflight；没有可报告的 NPM_READY 耗时。记录 1 次错误 SHA 请求修正，认证阻塞本身未以重试掩盖。
 
 ## 用户/产品视角的验收步骤
 

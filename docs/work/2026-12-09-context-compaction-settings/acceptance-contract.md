@@ -15,6 +15,6 @@
 | CCS-05 | true | 对象级 CLI 查询、修改、重置全局/会话设置；插件可复用，不需要独立官方插件 | passed | 构建后真实 CLI 全局 set/get/reset 及会话 set/API 交叉读回；新进程保持配置；三叶命令中英文全集测试通过 |
 | CCS-06 | true | 手动与自动压缩使用相同设置；不支持的 runtime 明确披露并拒绝伪生效 | passed | settings snapshot manual/automatic 两分支；manager/HTTP 非 Native 拒绝写入，视图 supported=false；UI 按该标志禁用 |
 | CCS-07 | true | 类型检查、定向回归、UI 渲染和交互验收、实现 Review 当前有效且通过 | passed | core/kernel/server/service/nextclaw/UI/agent-chat-ui tsc；UI 12、HTTP 7、命令文档 2 tests；实际浏览器零 pageerror、手机无溢出、焦点恢复；维护性 0 error；Review 无未关闭 finding |
-| CCS-08 | true | 文档、命令全集和资源同步，主线集成，NPM/runtime 正式发布及安装后冒烟闭合 | not-run | — |
+| CCS-08 | true | 文档、命令全集和资源同步，主线集成，NPM/runtime 正式发布及安装后冒烟闭合 | blocked | 实现/命令/资源已集成 master，文档构建通过；parent 48349070289 在 NPM auth preflight 401，未上传；项目 .npmrc 同配置复验 401。需更新 npm-production/NPM_TOKEN 后 failed-job 恢复；runtime/install 尚未运行 |
 
 不变量：配置、预算、journal 与安装复用原 owner；不增加摘要引擎接管、后台预压缩、Agent/供应商继承或独立插件。不能用 fake timer 代替 CCS-02 的实际等待。
