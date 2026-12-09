@@ -3,11 +3,11 @@
   "platform": "darwin",
   "arch": "x64",
   "hostKind": "npm-runtime-bundle",
-  "latestVersion": "0.59.11",
+  "latestVersion": "0.60.0",
   "minimumLauncherVersion": "0.18.11",
-  "bundleUrl": "https://github.com/Peiiii/nextclaw/releases/download/nextclaw@0.59.11/nextclaw-runtime-darwin-x64-0.59.11.zip",
-  "bundleSha256": "768e1c69fc1191087acbe50d145a691914e8da486aa20876e0b2a21c496b5d72",
-  "bundleSignature": "jfHGnwIM8veO/43sF9uQy6+f5abBuTmjLkccd0WSWOh+V24fxAB9U7jWdA4htpAxLHb/djdaLuKFPTy3Ms29Cg==",
-  "releaseNotesUrl": "https://docs.nextclaw.io/en/notes/2026-11-18-nextclaw-v0-59-11",
-  "manifestSignature": "x+yagN09Oz46v0nwv4Jb8mI6tz3Uwgy7NGXPbKINMdx59mNwNH8XXr90l0VHYMCjchk9YEdjfxi/w41j6dhGDA=="
+  "bundleUrl": "https://github.com/Peiiii/nextclaw/releases/download/nextclaw@0.60.0/nextclaw-runtime-darwin-x64-0.60.0.zip",
+  "bundleSha256": "70260eaa2bc30ff2413b60fc57ec537d2991bff86ae61ee53cfb38c6d9e742a5",
+  "bundleSignature": "QtjpWX1gH1VdpcyzE+xArJ5I1o8TD1VkqL2w5n1L4I8bpGzwRswot30B+b4y3dBwnItvOg37+X2gp56XLxEwAQ==",
+  "releaseNotesUrl": "https://github.com/Peiiii/nextclaw/releases/tag/nextclaw@0.60.0",
+  "manifestSignature": "I7VQYwQ7ZmbNiUGFAqvgX2eotAlOCdH11k5QLQuf1X7Zv58LpI/s3oSVWtkbDrx76gdmiNeTRPQ4XrTTIEzQAg=="
 }
