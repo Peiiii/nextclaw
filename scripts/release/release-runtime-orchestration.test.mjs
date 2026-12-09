@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { delimiter, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
+import { runInNewContext } from "node:vm";
 
 import {
   assertPublishedDesktopRuntimeIdentity,
@@ -15,6 +16,55 @@ import {
   selectRuntimeWorkflowRun,
 } from "./release-beta-runtime.mjs";
 import { verifyPublicRuntimeManifests } from "./release-runtime-manifest-verify.mjs";
+
+async function runRuntimeRecoveryFixture(dependencyStates, { source = "frozen", failedStep = "Publish and verify stable Runtime channel", failedRun = 2 } = {}) {
+  const workflow = readFileSync(new URL("../../.github/workflows/release-recovery.yml", import.meta.url), "utf8");
+  const script = workflow.split("          script: |\n")[1].replace(/^ {12}/gm, "");
+  const parent = { id: 1, head_repository: { full_name: "owner/repo" }, head_branch: "master", event: "workflow_dispatch",
+    path: ".github/workflows/release.yml", head_sha: "frozen", status: "completed", conclusion: "failure", run_attempt: 2 };
+  const dependency = { id: 2, head_sha: source, head_branch: "master", updated_at: "2026-12-10T01:33:16Z", run_attempt: 3, ...dependencyStates[0] };
+  const reruns = [];
+  const waits = [];
+  let reads = 1;
+  const actions = {
+    getWorkflowRun: async ({ run_id }) => ({ data: run_id === 1 ? parent : { ...dependency, ...dependencyStates[Math.min(reads++, dependencyStates.length - 1)] } }),
+    listJobsForWorkflowRunAttempt: async () => [{ name: "publish stable Runtime channel", conclusion: "failure", started_at: "2026-12-10T01:32:00Z",
+      steps: [{ name: failedStep, conclusion: "failure" }] }],
+    listWorkflowRuns: async () => ({ data: { workflow_runs: [dependency] } }),
+    downloadJobLogsForWorkflowRun: async () => ({ data: `Command failed: gh run watch ${failedRun} --repo owner/repo --exit-status` }),
+    reRunWorkflowFailedJobs: async ({ run_id }) => { reruns.push(run_id); parent.run_attempt++; parent.conclusion = "success"; },
+  };
+  const github = { rest: { actions, checks: {} }, paginate: async (fn, args) => fn(args) };
+  await runInNewContext(`(async () => { ${script}\n })()`, { github,
+    context: { repo: { owner: "owner", repo: "repo" }, payload: { workflow_run: { ...parent } } },
+    core: { notice() {} }, setTimeout: (callback, ms) => { waits.push(ms); callback(); } });
+  return { reruns, waits };
+}
+
+test("CI waits for exact-source preparation recovery and resumes only the failed parent stages", async () => {
+  const result = await runRuntimeRecoveryFixture([
+    { status: "completed", conclusion: "failure", run_attempt: 3 },
+    { status: "queued", conclusion: null, run_attempt: 4 },
+    { status: "completed", conclusion: "success", run_attempt: 4 },
+  ]);
+  assert.deepEqual(result.reruns, [1]);
+  assert(result.waits.length >= 3);
+  assert(result.waits.every(ms => ms === 45_000));
+});
+
+test("CI does not resume a parent after an unrecovered preparation failure", async () => {
+  const result = await runRuntimeRecoveryFixture([{ status: "completed", conclusion: "failure" }]);
+  assert.deepEqual(result.reruns, []);
+  assert.equal(result.waits.length, 1);
+});
+
+test("CI rejects unrelated source runs and failures outside Runtime publication", async () => {
+  for (const options of [{ source: "other-source" }, { failedStep: "Verify upgrade from previous stable" }, { failedRun: 99 }]) {
+    const result = await runRuntimeRecoveryFixture([{ status: "completed", conclusion: "success" }], options);
+    assert.deepEqual(result.reruns, []);
+    assert.equal(result.waits.length, 0);
+  }
+});
 
 test("beta release plans keep publication branches separate from protected Pages dispatch", { skip: process.platform === "win32" }, () => {
   const fixture = mkdtempSync(join(tmpdir(), "nextclaw-beta-dispatch-"));
