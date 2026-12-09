@@ -41,6 +41,8 @@ CCS-01 至 CCS-07 已通过，覆盖：
 
 恢复沿同一 parent failed jobs、source SHA、版本身份；无新发布身份、无 raw npm publish、无绕过 auth。NPM_READY 与 NEXTCLAW_STABLE_READY 均尚未成立，CCS-08 保持 blocked。当前发布墙钟约 3 分 15 秒至失败，瓶颈是 auth preflight；没有可报告的 NPM_READY 耗时。记录 1 次错误 SHA 请求修正，认证阻塞本身未以重试掩盖。
 
+00:40 CST 全球文档回读：待发布页面与结构化 JSON 均 HTTP 200；页面明确“待发布”，JSON identity=0.60.0，链接指向本次中英文笔记，CORS 为 *。Docs Deploy 48351537149 整体终态尚待核对。源区复核没有本任务遗漏；远程 master 含完整源码与文档，任务 worktree 干净。mainline reconcile 为 LOCAL_WORKTREE_RETRYING（原用户 tracked WIP），单例 worker 41129 已接管，保留用户改动。
+
 ## 用户/产品视角的验收步骤
 
 设置 → 上下文压缩 → 保存；会话更多 → 压缩要求 → 保存/恢复全局；继续任务并压缩，核对等待、结果和刷新后设置；插件使用对象级 CLI。

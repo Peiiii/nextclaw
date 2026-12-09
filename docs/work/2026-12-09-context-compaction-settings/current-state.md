@@ -11,4 +11,6 @@
 - parent 48349070289 已失败，唯一失败根因为正式 userconfig 下 npm whoami 返回 401；本机指定 `/Users/peiwang/Projects/nextbot/.npmrc` 的同类复验也 401。npm-production 中 NPM_TOKEN 存在，更新时间 2026-08-25；不能单凭更新时间断言失效原因。已请用户在 GitHub 环境更新凭据，禁止发到聊天。
 - 恢复：凭据更新后 `gh run rerun 48349070289 --failed --repo Peiiii/nextclaw`，保持冻结 source SHA 与 0.60.0 身份；不要另 dispatch 或 raw publish。只读终态，失败精确恢复；NPM_READY 后继续 runtime/真实旧版本升级、registry、文档与 mainline reconcile。X 静默期不写入，CONTENT_PENDING 独立披露。
 - 中英文笔记与 JSON 为待发布说明，发布成功后移除待发布提示；不得把已实现、文档部署或 prepare 成功称为 NPM/runtime 发布。
+- 文档部署 48351537149：全球站待发布说明和版本 JSON 均返回 200，JSON 版本及中英文链接正确，Access-Control-Allow-Origin 为 *；该 workflow 整体终态仍待核对。隔离预览 `http://127.0.0.1:19173/context-compaction` 可操作，使用测试数据和受控供应商。
+- 主线 reconcile 已执行：远程 master 完整包含实现与说明；主工作区有原用户 tracked WIP，状态 LOCAL_WORKTREE_RETRYING，单例 worker PID 41129 接管，未 stash/reset/rebase 或覆盖用户改动。任务 worktree 无未提交修改，保留用于凭据恢复后的发布收尾。
 - 发布范围：常规 stable（NPM + runtime/product closure +适用文档），不含 Desktop 安装包。
