@@ -10,7 +10,8 @@ const mocks = vi.hoisted(() => ({
   onToggleWorkspace: vi.fn(),
 }));
 
-vi.mock('@nextclaw/agent-chat-ui', () => ({
+vi.mock('@nextclaw/agent-chat-ui', async (importOriginal) => ({
+  ...await importOriginal<Record<string, unknown>>(),
   copyText: mocks.copyText,
 }));
 

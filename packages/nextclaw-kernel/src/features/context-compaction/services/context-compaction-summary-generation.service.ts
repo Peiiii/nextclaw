@@ -1,3 +1,4 @@
+import { ContextCompactionSettingsSchema } from "@nextclaw/core";
 import { estimateInputTokens } from "@nextclaw/core/model-input-budget";
 import type { ContextCompactionCheckpoint } from "@nextclaw/core/context-compaction";
 import {
@@ -32,10 +33,12 @@ type SummaryGenerationRequest = {
   sessionId: string;
   signal?: AbortSignal;
   targetSummaryTokens: number;
+  timeoutSeconds?: number;
+  instructions?: string;
 };
 
 const NATURAL_FINISH_REASONS = new Set(["completed", "end_turn", "stop"]);
-const SUMMARY_TIMEOUT_MS = 60_000;
+const SUMMARY_TIMEOUT_MS = ContextCompactionSettingsSchema.parse({}).timeoutSeconds * 1000;
 class UnusableCompactionSummary extends Error {}
 // Code owns this notice. It never claims that omitted history was summarized.
 export const COMPACTION_RECOVERY_NOTICE = [
@@ -56,8 +59,9 @@ export function isCompactionRecoveryNotice(summary: string): boolean {
 export class ContextCompactionSummaryGenerationService {
   constructor(private readonly providerManager?: CompactionSummaryProvider) {}
 
-  generate = async (params: SummaryGenerationRequest): Promise<GeneratedCompactionSummary> => {
-    params.signal?.throwIfAborted();
+  generate = async ({ signal, maxInputTokens, messages: sourceMessages, targetSummaryTokens, maxTokens, maxInstallableSummaryTokens,
+    model, requestId, sessionId, timeoutSeconds, instructions }: SummaryGenerationRequest): Promise<GeneratedCompactionSummary> => {
+    signal?.throwIfAborted();
     let inputTokens = 0;
     let attemptCount = 0;
     let finishReason = "not-called";
@@ -67,16 +71,17 @@ export class ContextCompactionSummaryGenerationService {
     let failure: string | undefined;
     let sourceTruncated = false;
     const controller = new AbortController();
-    const abort = () => controller.abort(params.signal?.reason);
-    params.signal?.addEventListener("abort", abort, { once: true });
+    const abort = () => controller.abort(signal?.reason);
+    signal?.addEventListener("abort", abort, { once: true });
     let timer: ReturnType<typeof setTimeout> | undefined;
     try {
       if (!this.providerManager) throw new Error("Summary provider unavailable");
       let messages: Record<string, unknown>[];
       try { const fitted = fitContextCompactionSummaryInput({
-        maxInputTokens: params.maxInputTokens, messages: params.messages,
-        sourceMaxChars: Math.min(512 * 1024, params.maxInputTokens * 3),
-        targetSummaryTokens: params.targetSummaryTokens,
+        maxInputTokens: maxInputTokens, messages: sourceMessages,
+        sourceMaxChars: Math.min(512 * 1024, maxInputTokens * 3),
+        targetSummaryTokens: targetSummaryTokens,
+        instructions: instructions,
       }); messages = fitted.messages; sourceTruncated = fitted.sourceTruncated;
       } catch (error) { throw new UnusableCompactionSummary(error instanceof Error ? error.message : String(error)); }
       inputTokens = estimateInputTokens(messages);
@@ -86,15 +91,15 @@ export class ContextCompactionSummaryGenerationService {
           const error = new UnusableCompactionSummary("Compaction summary deadline exceeded");
           controller.abort(error);
           reject(error);
-        }, SUMMARY_TIMEOUT_MS);
+        }, timeoutSeconds === undefined ? SUMMARY_TIMEOUT_MS : timeoutSeconds * 1000);
       });
       const cancelled = new Promise<never>((_, reject) => {
         controller.signal.addEventListener("abort", () => reject(controller.signal.reason), { once: true });
       });
       const response = await Promise.race([
         this.providerManager.chat({
-          model: params.model, maxTokens: params.maxTokens, messages,
-          requestId: params.requestId, sessionId: params.sessionId,
+          model: model, maxTokens: maxTokens, messages,
+          requestId: requestId, sessionId: sessionId,
           signal: controller.signal, thinkingLevel: "off",
         }), timeout, cancelled,
       ]);
@@ -107,28 +112,28 @@ export class ContextCompactionSummaryGenerationService {
         throw new UnusableCompactionSummary(`Incomplete summary: finishReason=${finishReason}`);
       }
       if (!summary) throw new UnusableCompactionSummary("Empty visible summary");
-      if (rawSummaryTokens > Math.min(params.targetSummaryTokens, params.maxInstallableSummaryTokens)) {
+      if (rawSummaryTokens > Math.min(targetSummaryTokens, maxInstallableSummaryTokens)) {
         throw new UnusableCompactionSummary("Summary exceeds the installable budget");
       }
     } catch (error) {
-      params.signal?.throwIfAborted();
+      signal?.throwIfAborted();
       if (!(error instanceof UnusableCompactionSummary)) throw error;
       failure = error instanceof Error ? error.message : String(error);
       summary = COMPACTION_RECOVERY_NOTICE;
-      if (estimateInputTokens(summary) > params.maxInstallableSummaryTokens) {
+      if (estimateInputTokens(summary) > maxInstallableSummaryTokens) {
         throw new Error(`Recovery notice cannot fit the model input budget: ${failure}`);
       }
     } finally {
       if (timer) clearTimeout(timer);
-      params.signal?.removeEventListener("abort", abort);
+      signal?.removeEventListener("abort", abort);
     }
-    params.signal?.throwIfAborted();
+    signal?.throwIfAborted();
     return { summary, diagnostics: {
       attemptCount, degraded: failure !== undefined || sourceTruncated, finishReason, sourceTruncated,
       installedSummaryTokens: estimateInputTokens(summary), providerInputTokens: inputTokens,
-      providerMaxOutputTokens: params.maxTokens, providerUsage, rawSummaryTokens,
+      providerMaxOutputTokens: maxTokens, providerUsage, rawSummaryTokens,
       recovery: failure ? "deterministic-recent-context" : "provider-summary",
-      targetSummaryTokens: params.targetSummaryTokens, sourceBatchCount: 1,
+      targetSummaryTokens: targetSummaryTokens, sourceBatchCount: 1,
       ...(failure ? { failure } : {}),
     } };
   };

@@ -26,6 +26,7 @@ type ReloadRule = {
 };
 
 const RELOAD_RULES: ReloadRule[] = [
+  { prefix: "contextCompaction", kind: "none" },
   { prefix: "channels", kind: "restart-channels" },
   { prefix: "providers", kind: "reload-providers" },
   { prefix: "mcp", kind: "reload-mcp" },

@@ -1,7 +1,7 @@
 import { PageResourceActionItems } from '@/features/right-panel-resources';
 import { pageResourceFromTarget } from '@/features/right-panel-resources';
 import { buildSessionPanelUrl } from '@/features/chat/features/session/utils/chat-session-route.utils';
-import { Children, isValidElement, useState, type ReactNode } from 'react';
+import { Children, isValidElement, useState, type ReactNode, type Ref } from 'react';
 import { copyText } from '@nextclaw/agent-chat-ui';
 import { Copy, MoreVertical } from 'lucide-react';
 import { toast } from 'sonner';
@@ -24,6 +24,7 @@ type ChatSessionMoreActionsMenuProps = {
   triggerTone?: IconActionButtonTone;
   triggerTooltipSide?: 'top' | 'bottom';
   className?: string;
+  triggerRef?: Ref<HTMLButtonElement>;
 };
 
 export async function copySessionId(sessionKey: string) {
@@ -42,6 +43,7 @@ export function ChatSessionMoreActionsMenu({
   triggerTone = 'default',
   triggerTooltipSide = 'bottom',
   className,
+  triggerRef,
 }: ChatSessionMoreActionsMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
   const menuItems = Children.toArray(children);
@@ -57,6 +59,7 @@ export function ChatSessionMoreActionsMenu({
     <Popover open={isOpen} onOpenChange={setIsOpen}>
       <PopoverTrigger asChild>
         <IconActionButton
+          ref={triggerRef}
           icon={<MoreVertical className="h-4 w-4" />}
           label={t('chatSessionMoreActions')}
           size={triggerSize}

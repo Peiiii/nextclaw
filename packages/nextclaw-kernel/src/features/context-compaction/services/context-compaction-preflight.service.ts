@@ -12,6 +12,7 @@ import {
   type ContextWindowSnapshot,
 } from "@nextclaw/core/context-compaction";
 import { estimateInputTokens } from "@nextclaw/core/model-input-budget";
+import { ContextCompactionSettingsSchema, CONTEXT_COMPACTION_INSTRUCTIONS_KEY, type ContextCompactionSettings } from "@nextclaw/core";
 import { type NcpMessage, type NcpTool } from "@nextclaw/ncp";
 import {
   ncpMessageToOpenAiMessageGroups,
@@ -28,7 +29,7 @@ export type CompactionProfileResolver = {
   resolveAgentProfileForRun(input: {
     requestMetadata: Record<string, unknown>;
     storedAgentId?: string;
-  }): { contextTokens: number; reservedContextTokens: number };
+  }): { contextTokens: number; reservedContextTokens: number; contextCompaction?: ContextCompactionSettings };
 };
 export type { CompactionSummaryProvider } from "./context-compaction-summary-generation.service.js";
 import {
@@ -82,11 +83,13 @@ type ContextCompactionPendingWork = {
   snapshotFixedInputTokens: number;
   sessionId: string;
   sessionMessages: NcpMessage[];
+  settings: ContextCompactionSettings;
 };
 
 type ResolvedCompactionProfile = {
   contextTokens: number;
   reservedContextTokens: number;
+  contextCompaction?: ContextCompactionSettings;
 };
 
 function toCompactionModelMessages(
@@ -312,6 +315,9 @@ export class ContextCompactionPreflightService {
       storedAgentId,
     });
     const contextTokens = profile.contextTokens;
+    const settings = ContextCompactionSettingsSchema.parse(profile.contextCompaction ?? {});
+    const sessionInstructions = storedMetadata[CONTEXT_COMPACTION_INSTRUCTIONS_KEY];
+    if (typeof sessionInstructions === "string") settings.instructions = sessionInstructions;
     const reservedContextTokens = Math.max(profile.reservedContextTokens, maxOutputTokens ?? 0);
     const ncpMessages = mergeInputMessages({
       inputMessages,
@@ -368,7 +374,7 @@ export class ContextCompactionPreflightService {
             estimateCompactionProjectionOverhead(phase)
           )),
           retainLatestMessage: phase === "pre-run",
-          retainRecentTokens: 20_000,
+          retainRecentRatio: settings.retainRecentRatio,
         });
     const coveredSessionMessageCount = plan
       ? (existingCheckpoint?.coveredSessionMessageCount ?? 0) + plan.coveredMessages.length - (existingCheckpoint ? 1 : 0)
@@ -420,6 +426,7 @@ export class ContextCompactionPreflightService {
             snapshotFixedInputTokens,
             sessionId,
             sessionMessages: ncpMessages,
+            settings,
           }
         : null,
     };
@@ -433,6 +440,7 @@ export class ContextCompactionPreflightService {
     const compacted = await this.compactionService.compactPreparedForModelInput({
       contextTokens: pending.contextTokens,
       plan: pending.plan,
+      summaryMaxTokens: pending.settings.summaryMaxTokens,
       generateSummary: async ({
         maxInputTokens,
         maxInstallableSummaryTokens,
@@ -450,6 +458,8 @@ export class ContextCompactionPreflightService {
           sessionId: pending.sessionId,
           signal,
           targetSummaryTokens,
+          timeoutSeconds: pending.settings.timeoutSeconds,
+          instructions: pending.settings.instructions,
         });
         summaryDiagnostics = generated.diagnostics;
         return generated.summary;
@@ -557,6 +567,7 @@ export class ContextCompactionPreflightService {
     return {
       contextTokens: profile.contextTokens,
       reservedContextTokens: profile.reservedContextTokens,
+      contextCompaction: profile.contextCompaction,
     };
   };
 }

@@ -13,6 +13,7 @@ import { registerHostServiceControls } from "./service-command-registration.util
 import { registerAppCommands } from "./register-app-commands.js";
 import { registerProjectCommands } from "./register-project-commands.js";
 import { registerSessionCommands } from "./register-session-commands.js";
+import { registerContextCompactionCommands } from "./commands/context-compaction/context-compaction-command-registration.utils.js";
 import { registerExecCommand } from "./exec-command-registration.utils.js";
 import { registerProviderCommands } from "./commands/provider-command-registration.utils.js";
 import { registerModelSearchCommands } from "./commands/model-search-command-registration.utils.js";
@@ -153,6 +154,7 @@ registerProjectCommands(program, runtime);
 registerResourceCommands(program);
 
 registerSessionCommands(program, runtime);
+registerContextCompactionCommands(program, runtime);
 
 registerExecCommand(program, runtime);
 

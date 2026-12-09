@@ -1,0 +1,48 @@
+# 上下文压缩设置交付
+
+## 原始输入与约束
+
+2026-12-09，客户反馈第三方模型响应慢，压缩超时；手改 300 秒成功但升级丢失。要求范围随窗口变化、摘要保留更多细节、插件可改默认或单会话提示词。用户要求对照 Codex、DeepSeek Harness、Pi、OpenCode，再审计过度设计并由 AI 决定方案；最终授权“按这个方案设定目标，落地验证并发布，前提验收通过”，并要求决策依据。
+
+选择：内置四项设置，会话仅覆盖附加要求；插件复用对象级入口，不建设独立官方插件或摘要引擎接管。完整模板替换不在选定方案中。[最终设计](../../designs/2026-12-09-context-compaction-settings.design.md)。
+
+## 迭代完成说明
+
+开始于 Asia/Shanghai 2026-12-09 23:22，12-10 完成实现和 AI 验收，正式发布进行中。[执行入口](../../work/2026-12-09-context-compaction-settings/current-state.md)、[active contract](../../work/2026-12-09-context-compaction-settings/acceptance-contract.md)。
+
+交付全局超时、最近原文比例、摘要 token 上限和附加要求；会话只覆盖附加要求；UI/API/CLI 共享原 SessionContextCompactionManager。默认超时 300 秒，按有效运行预算动态保留原文和计算自动摘要目标。设置存用户数据，下一次压缩生效，原 checkpoint/journal/恢复链路保持唯一 owner。
+
+## 测试/验证/验收方式
+
+CCS-01 至 CCS-07 已通过，覆盖：
+
+- core 定向 20 tests；kernel 7 files /59 tests（含正式 LlmProviderManager/OpenAI adapter 接本地 HTTP 服务，实际 90 秒后返回，整组 92.09 秒）；配置版本校验修复后 settings/budget 7 tests 通过。
+- 组装 HTTP 边界 7 tests；UI 12 tests；三条 CLI 命令中英文全集 2 tests。会话空字符串、null 继承、不支持 runtime、错误保留草稿、恢复默认均有对应断言。
+- core/kernel/server/service/nextclaw/UI/agent-chat-ui 匹配 tsc 通过；生产 UI 与 CLI 构建通过；targeted ESLint 无 error。UI 与 agent-chat-ui 原本已使用 findLast 等 ES2023 API，补齐 tsconfig lib，使标准类型检查与现有代码一致，未改变运行 target。
+- 实际独立运行 compiled kernel + Hono + UI，使用隔离用户目录及受控 HTTP 供应商。浏览器完成全局保存/刷新、两会话隔离、会话要求保存、真实手动压缩；正式 journal 的 checkpoint 为 compressed、摘要内容匹配、degraded=false、targetSummaryTokens=12000；供应商实际收到会话附加要求。
+- 隔离服务重启后仍读回 600 秒/20%/12000 token 和全局要求；真实 CLI 全局 set/get/reset 各自新进程生效，session set 可由运行中 API 读回。该目录位于安装包之外；schema roundtrip 证明旧用户缺键会获得新默认。
+- 桌面与 390px 手机页面检查：无横向溢出，保存按钮可达；对话框 Escape 后恢复焦点至“更多操作”；浏览器 pageerror 为零。
+
+可重跑的核心测试为 core 的 context-compaction.service.test.ts、config-schema.context-compaction.config.test.ts，kernel 的 context-compaction-summary-generation.service.test.ts、context-compaction-summary-budget.service.test.ts 和 session-context-compaction-settings.manager.test.ts，server 的 router-context-compaction-settings.test.ts，UI 的 context-compaction-settings-page.test.tsx。
+
+局限：受控供应商验证等待、请求、预算与安装行为；未对商业模型做摘要语义质量横评，也不承诺无损摘要。保留比例 16% 借鉴 DeepSeek Harness；300 秒来自客户成功用法；自动摘要 5%/16000 是本项目初始工程选择，可覆盖且受容量限制。
+
+## 发布/部署方式
+
+验收和 Review 通过后按正式发布 owner 闭合主线、NPM/runtime 及适用文档，当前未发布。
+
+## 用户/产品视角的验收步骤
+
+设置 → 上下文压缩 → 保存；会话更多 → 压缩要求 → 保存/恢复全局；继续任务并压缩，核对等待、结果和刷新后设置；插件使用对象级 CLI。
+
+## 可维护性总结汇总
+
+复用配置、压缩预算、metadata 和安装 owner。源区其它 WIP 未迁移。新增/移动路径 preflight、new-code governance 和 backlog ratchet 通过。diff-only maintainability：0 error、9 warning，主要为既有装配文件接近预算、既有目录预算及 generate 46 statements（未增加）。主观 Review 检查持久化、手动/自动传播、快照、取消、容量、会话隔离与 UI 失败状态，无未关闭 finding；未为告警扩大无关拆分。
+
+验收发现并修复两处实际问题：全局 mutation 需传 ConfigManager 当前 baseHash（由 owner 取得，测试明确断言）；无 DialogTrigger 的菜单入口关闭后需明确恢复触发按钮焦点（实际浏览器验收）。开发中重建 UI 后隔离服务器缓存了旧资源清单，重启该测试实例后验收，未触碰用户日常实例。
+
+复盘决定：上述回归已归入原 owner 和现有验收证据；既有流程与过度设计原则足够，不增加全局规则、Skill 或专项治理脚本。
+
+## NPM 包发布记录
+
+用户可见功能需要发布；精确包集合由 changeset 和发布 owner 判断，目前未发布。

@@ -27,6 +27,7 @@ import type { ManagedServiceManager } from "@nextclaw-service/managers/managed-s
 import type { ServiceRestartManager } from "@nextclaw-service/managers/service-restart.manager.js";
 import type { ServiceWorkspaceManager } from "@nextclaw-service/managers/service-workspace.manager.js";
 import { NextclawDistributionService } from "@nextclaw-service/services/runtime/nextclaw-distribution.service.js";
+import { ContextCompactionCommands } from "@nextclaw-service/controllers/commands/context-compaction-command.controller.js";
 
 const FORCED_PUBLIC_UI_HOST = "0.0.0.0";
 
@@ -53,6 +54,7 @@ export type NextclawServiceCommands = {
   usage: LlmUsageCommandService;
   projects: ProjectCommands;
   sessions: SessionCommands;
+  contextCompaction: ContextCompactionCommands;
 };
 
 type ServiceCommandManagerDeps = {
@@ -143,6 +145,7 @@ export class ServiceCommandManager {
       usage: new LlmUsageCommandService(),
       projects: new ProjectCommands(createKernel),
       sessions: new SessionCommands(createKernel),
+      contextCompaction: new ContextCompactionCommands(createKernel),
     };
   }
 }

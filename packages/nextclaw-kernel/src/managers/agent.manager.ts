@@ -4,6 +4,7 @@ import {
   normalizeAgentProfileId,
   resolveConfiguredAgentProfiles,
   type Config,
+  type ContextCompactionSettings,
   type CreateAgentProfileInput,
   type EffectiveAgentProfile,
   type UpdateAgentProfileInput,
@@ -13,6 +14,7 @@ export type ResolvedAgentProfile = EffectiveAgentProfile & {
   contextTokens: number;
   model: string;
   reservedContextTokens: number;
+  contextCompaction: ContextCompactionSettings;
 };
 
 export interface AgentProfilePersistence {
@@ -104,6 +106,7 @@ export class AgentManager {
     return {
       ...profile,
       contextTokens,
+      contextCompaction: config.contextCompaction,
       model: profile.model ?? config.agents.defaults.model,
       reservedContextTokens: ContextWindowBudgetService.resolveReservedContextTokens({
         contextTokens,

@@ -5,12 +5,16 @@ import { NcpEventType } from "@nextclaw/ncp";
 import type { AgentRuntimeManager } from "@kernel/managers/agent-runtime.manager.js";
 import type { SessionRunManager } from "@kernel/managers/session-run.manager.js";
 import type { SessionManager } from "@kernel/managers/session.manager.js";
+import { ContextCompactionSettingsSchema, CONTEXT_COMPACTION_INSTRUCTIONS_KEY, type ContextCompactionSettings } from "@nextclaw/core";
+import type { ConfigManager } from "./config.manager.js";
+import { DEFAULT_AGENT_RUNTIME_ENTRY_ID } from "@kernel/configs/agent-runtime.config.js";
 
 export type SessionContextCompactionErrorCode =
   | "CONTEXT_COMPACTION_UNSUPPORTED"
   | "CONTEXT_COMPACTION_FAILED"
   | "NOTHING_TO_COMPACT"
   | "SESSION_BUSY"
+  | "INVALID_COMPACTION_SETTINGS"
   | "SESSION_NOT_FOUND";
 
 export class SessionContextCompactionError extends Error {
@@ -34,13 +38,84 @@ export type SessionContextCompactionResult = {
   sessionId: string;
 };
 
+export type ContextCompactionSettingsView = {
+  settings: ContextCompactionSettings;
+  instructionsSource: "global" | "session";
+  supported: boolean;
+  sessionId?: string;
+};
+
 export class SessionContextCompactionManager {
   constructor(
     private readonly agentRuntimeManager: AgentRuntimeManager,
     private readonly eventBus: EventBus,
     private readonly sessionManager: SessionManager,
     private readonly sessionRunManager: SessionRunManager,
+    private readonly configManager?: Pick<ConfigManager, "config" | "getConfigSnapshot" | "patchRawConfig">,
   ) {}
+
+  getSettings = async (sessionId?: string): Promise<ContextCompactionSettingsView> => {
+    const settings = ContextCompactionSettingsSchema.parse(this.configManager?.config.contextCompaction ?? {});
+    if (sessionId === undefined) return { settings, instructionsSource: "global", supported: true };
+    const session = await this.sessionManager.getSession(sessionId);
+    if (!session) throw new SessionContextCompactionError("SESSION_NOT_FOUND", `Session not found: ${sessionId}`);
+    const instructions = session.metadata?.[CONTEXT_COMPACTION_INSTRUCTIONS_KEY];
+    return {
+      settings: { ...settings, ...(typeof instructions === "string" ? { instructions } : {}) },
+      instructionsSource: typeof instructions === "string" ? "session" : "global",
+      supported: (session.metadata?.agentRuntimeId ?? DEFAULT_AGENT_RUNTIME_ENTRY_ID) === DEFAULT_AGENT_RUNTIME_ENTRY_ID,
+      sessionId,
+    };
+  };
+
+  setSettings = async (input: unknown, sessionId?: string): Promise<ContextCompactionSettingsView> => {
+    const schema = sessionId === undefined
+      ? ContextCompactionSettingsSchema.partial()
+      : ContextCompactionSettingsSchema.pick({ instructions: true }).partial();
+    const parsed = schema.safeParse(input);
+    if (!parsed.success) throw new SessionContextCompactionError("INVALID_COMPACTION_SETTINGS", parsed.error.message);
+    if (sessionId !== undefined) {
+      await this.assertSettingsSupported(sessionId);
+      if (parsed.data.instructions !== undefined) {
+        const updated = await this.sessionManager.updateSessionMetadata(sessionId, {
+          [CONTEXT_COMPACTION_INSTRUCTIONS_KEY]: parsed.data.instructions,
+        });
+        if (!updated) throw new SessionContextCompactionError("SESSION_NOT_FOUND", `Session not found: ${sessionId}`);
+      }
+    } else {
+      await this.persistGlobalSettings(parsed.data);
+    }
+    return this.getSettings(sessionId);
+  };
+
+  resetSettings = async (sessionId?: string): Promise<ContextCompactionSettingsView> => {
+    if (sessionId === undefined) {
+      await this.persistGlobalSettings(ContextCompactionSettingsSchema.parse({}));
+    } else {
+      await this.assertSettingsSupported(sessionId);
+      const updated = await this.sessionManager.updateSessionMetadata(sessionId, {
+        [CONTEXT_COMPACTION_INSTRUCTIONS_KEY]: null,
+      });
+      if (!updated) throw new SessionContextCompactionError("SESSION_NOT_FOUND", `Session not found: ${sessionId}`);
+    }
+    return this.getSettings(sessionId);
+  };
+
+  private assertSettingsSupported = async (sessionId: string): Promise<void> => {
+    if (!(await this.getSettings(sessionId)).supported) {
+      throw new SessionContextCompactionError("CONTEXT_COMPACTION_UNSUPPORTED", "This runtime manages its own compaction settings.");
+    }
+  };
+
+  private persistGlobalSettings = async (settings: Partial<ContextCompactionSettings>): Promise<void> => {
+    if (!this.configManager) throw new Error("Compaction configuration persistence is unavailable.");
+    const { hash } = this.configManager.getConfigSnapshot();
+    const result = await this.configManager.patchRawConfig({
+      raw: JSON.stringify({ contextCompaction: settings }),
+      baseHash: typeof hash === "string" ? hash : undefined,
+    });
+    if (!result.ok) throw new Error(result.error ?? "Could not save compaction settings.");
+  };
 
   compact = async (
     requestedSessionId: string,

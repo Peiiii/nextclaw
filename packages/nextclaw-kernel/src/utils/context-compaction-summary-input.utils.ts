@@ -31,6 +31,7 @@ function buildSummaryProviderMessages(params: {
   messages: readonly Record<string, unknown>[];
   sourceMaxChars: number;
   targetSummaryTokens: number;
+  instructions?: string;
 }): { messages: Record<string, unknown>[]; sourceTruncated: boolean } {
   const { essentialOnly, messages, sourceMaxChars, targetSummaryTokens } = params;
   let sourceTruncated = false;
@@ -40,7 +41,7 @@ function buildSummaryProviderMessages(params: {
       role: "system",
       content: essentialOnly
         ? `${SUMMARY_SYSTEM_PROMPT}\nThis is the final recovery attempt. Stop immediately after the essential completion marker and do not output optional sections.`
-        : SUMMARY_SYSTEM_PROMPT,
+        : [SUMMARY_SYSTEM_PROMPT, params.instructions ? `Additional focus:\n${params.instructions}` : ""].filter(Boolean).join("\n\n"),
     },
     {
       role: "user",
@@ -64,6 +65,7 @@ export function fitContextCompactionSummaryInput(params: {
   messages: readonly Record<string, unknown>[];
   targetSummaryTokens: number;
   sourceMaxChars?: number;
+  instructions?: string;
 }): { messages: Record<string, unknown>[]; sourceTruncated: boolean } {
   const {
     essentialOnly = false,
@@ -71,12 +73,14 @@ export function fitContextCompactionSummaryInput(params: {
     messages,
     sourceMaxChars = SUMMARY_SOURCE_MAX_CHARS,
     targetSummaryTokens,
+    instructions,
   } = params;
   const empty = buildSummaryProviderMessages({
     essentialOnly,
     messages: [],
     sourceMaxChars: 0,
     targetSummaryTokens,
+    instructions,
   });
   const fixedTokens = estimateInputTokens(empty.messages);
   if (fixedTokens > maxInputTokens) {
@@ -86,7 +90,7 @@ export function fitContextCompactionSummaryInput(params: {
   }
   // Allocate conservatively once. The source owner already fits strings; a second
   // binary search around it repeatedly serialized the same working window.
-  const fitted = buildSummaryProviderMessages({ essentialOnly, messages, targetSummaryTokens,
+  const fitted = buildSummaryProviderMessages({ essentialOnly, messages, targetSummaryTokens, instructions,
     sourceMaxChars: Math.min(sourceMaxChars, Math.max(0, (maxInputTokens - fixedTokens - 8) * 3)) });
   if (estimateInputTokens(fitted.messages) > maxInputTokens) throw new Error("Compaction source cannot fit without dropping message identities.");
   return fitted;

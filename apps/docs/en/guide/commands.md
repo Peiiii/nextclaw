@@ -356,6 +356,24 @@ For Apps that declare Secret slots, use `app secrets inspect <app-id>` to see re
 
 Installing an App never grants its declared directory scopes automatically. Use `app permissions inspect <app-id>` to inspect them, `app permissions document grant <app-id> --scope <scope-id> --path <directory> --mode read|read-write` to grant or replace a runtime-host directory, and `app permissions document revoke <app-id> --scope <scope-id>` to revoke it. The effective mode cannot exceed the App's declaration, and every grant change immediately retires the previous runtime mount.
 
+## Context compaction settings
+
+The built-in Native runtime supports these object-level commands. Settings → Context compaction uses the same management owner. Third-party plugins can call the commands; no separate official compaction plugin is required.
+
+| Command | Capability |
+| --- | --- |
+| `nextclaw context-compaction settings get` | Read global settings; use `--session <id>` for effective session instructions and their source |
+| `nextclaw context-compaction settings set` | Persist `--timeout-seconds`, `--retain-recent-ratio`, `--summary-max-tokens <tokens\|auto>`, or `--instructions`; a session scope only accepts instructions |
+| `nextclaw context-compaction settings reset` | Restore global defaults, or session inheritance with `--session <id>` |
+
+```bash
+nextclaw context-compaction settings set --timeout-seconds 600 --retain-recent-ratio 0.2 --summary-max-tokens 12000 --json
+nextclaw context-compaction settings set --session <id> --instructions "Keep experiment parameters, failure causes, and unfinished work" --json
+nextclaw context-compaction settings reset --session <id> --json
+```
+
+Defaults: a 300-second summary deadline and a 16% recent raw-context budget. Automatic summaries target 5% of the available conversation budget, up to 16,000 tokens. An explicit limit replaces that target but remains bounded by available space. Window capacity is estimated from the current model configuration. Settings survive upgrades and apply to the next compaction. The session menu's Compaction instructions overrides only that session; empty text adds no extra focus, while restoring global instructions resumes inheritance. Additional instructions do not replace the built-in template or regenerate earlier summaries. Other runtimes manage their own compaction.
+
 ## Automation guidance
 
 - When a query or management command supports `--json`, scripts and Agents should prefer the machine-readable output.

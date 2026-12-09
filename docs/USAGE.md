@@ -403,6 +403,20 @@ For internal AI operations (same as other built-in capabilities):
 
 ---
 
+## Context compaction settings
+
+Native runtime preferences are available in **Settings → Context compaction** and through `nextclaw context-compaction settings get|set|reset --json`. They persist in user data across upgrades and apply to the next compaction; running operations retain their starting settings.
+
+```bash
+nextclaw context-compaction settings get --json
+nextclaw context-compaction settings set --timeout-seconds 600 --retain-recent-ratio 0.2 --summary-max-tokens 12000 --json
+nextclaw context-compaction settings set --summary-max-tokens auto --json
+nextclaw context-compaction settings set --session <id> --instructions "Keep experiment parameters and failed trials" --json
+nextclaw context-compaction settings reset --session <id> --json
+```
+
+The default summary deadline is 300 seconds, including request retries. Recent raw context receives 16% of the available conversation budget (configurable from 0 to 0.35). Automatic summaries target 5% of that budget, capped at 16,000 tokens; an explicit maximum replaces the automatic target but remains bounded by actual space. Context capacity is estimated from the model's configured budget. The session menu's **Compaction instructions** edits additional focus for only that session: empty text disables extra focus, and reset restores global inheritance. These instructions supplement the built-in template and do not regenerate existing summaries. Third-party plugins may use the same commands; other runtimes keep their own compaction behavior.
+
 ## Session management (UI)
 
 NextClaw UI now provides an OpenClaw-aligned session operations panel (**Sessions** tab) with additional runtime controls:
