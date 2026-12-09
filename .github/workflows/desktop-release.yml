@@ -992,6 +992,7 @@ jobs:
     needs: [publish-desktop-update-channels, publish-linux-apt-repo]
     if: ${{ always() && ((contains(inputs.release_tag, 'desktop-beta') && needs.publish-desktop-update-channels.result == 'success') || (!contains(inputs.release_tag, 'desktop-beta') && needs.publish-linux-apt-repo.result == 'success')) }}
     permissions:
+      actions: read
       contents: read
       pages: write
       id-token: write

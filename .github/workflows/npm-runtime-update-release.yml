@@ -418,6 +418,7 @@ jobs:
     needs: [publish-npm-runtime-update-channel]
     if: ${{ always() && needs.publish-npm-runtime-update-channel.result == 'success' }}
     permissions:
+      actions: read
       contents: read
       pages: write
       id-token: write
