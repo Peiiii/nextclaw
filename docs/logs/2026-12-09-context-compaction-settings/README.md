@@ -49,6 +49,10 @@ CCS-01 至 CCS-07 已通过，覆盖：
 
 Docs Deploy 48351537149 最终 success，证明中英文文档构建、全球/国内部署和同产物检查均通过。当前同类 NPM direct-publish token 会被平台于 2027-01 撤销；这是后续认证路线迁移约束，未在本次未经 canary 验证地切换 Trusted Publishing。
 
+后续验收：NPM 已发布 0.60.0，22 包校验、受支持 Node 与不受支持 Node 的 CI 检查成功；空缓存安装后的对象级 CLI get/set/reset 均通过。真实供应商 `nextclaw-gateway/gpt-6.1-sol` 用时约 10.4 秒完成压缩，checkpoint 为 compressed、degraded=false；摘要保留“42°C 因水分过多失败”和“40°C 下一次实验尚未执行”的区别。用户原配置哈希未变化。正式安装包提供的设置页及该真实会话渲染通过，pageerror=0。预览改为 `http://127.0.0.1:19175/context-compaction`，会话数据隔离，模型与全局设置共用正常配置；旧受控供应商预览已停止。
+
+低 token 自动化纠偏：GitHub macOS arm64 容量不足由原 prepare 恢复 owner 自动续跑至 attempt 4 成功；此前父发布先于子恢复终态失败，AI 查询过多。修复原 Release Recovery：仅在日志确认失败的是同 SHA prepare run 时有界等待，成功后只续跑父失败阶段；其它失败不自动归类。21 项实际 workflow-script 行为测试与 actionlint 通过，维护性 0 error/0 warning。随后 Pages 首次上传后接口暂不可见，重跑又读到两个同名产物；原 Pages owner 改为 run/attempt 唯一名称，等待上传 ID 可见最多 20 次、间隔 3 秒，超时明确失败。10 项 Pages 测试包括执行真实 shell 验证可见、不可见及错误 ID，actionlint 与维护性检查通过。由 CI 承担等待，AI 只看终态和未分类失败；未增加独立发布系统。修复已提交主线，原 parent attempt 4 继续验收，仍不提前宣称 Runtime ready。
+
 ## 用户/产品视角的验收步骤
 
 设置 → 上下文压缩 → 保存；会话更多 → 压缩要求 → 保存/恢复全局；继续任务并压缩，核对等待、结果和刷新后设置；插件使用对象级 CLI。
@@ -63,4 +67,4 @@ Docs Deploy 48351537149 最终 success，证明中英文文档构建、全球/�
 
 ## NPM 包发布记录
 
-用户可见功能需要发布；精确包集合由 changeset 和发布 owner 判断，目前未发布。
+用户可见功能已按 changeset 正式发布：root `nextclaw@0.60.0` 为 minor，其余关联包由同一批次 owner 发布和核对，共 22 包。原 parent `48349070289` attempt 4 于 2026-12-10 02:03 CST 最终 success，NPM_READY、四平台 Node 兼容与不支持版本错误提示、稳定 Runtime 与旧稳定版升级均通过。Desktop 安装包不在 target=product 范围；CONTENT_PENDING 为静默期社交内容，独立于核心发布。正式 NPM 标准 launcher 已实际读取新压缩设置，返回默认 300 秒、0.16、自动摘要和 supported=true。双语 GitHub Release 已更新，文档移除待发布提示后正在完成最终部署。
