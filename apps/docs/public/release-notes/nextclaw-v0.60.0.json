@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "product": "NextClaw",
+  "version": "0.60.0",
+  "channel": "stable",
+  "releaseType": "minor",
+  "publishedAt": "2026-12-10",
+  "title": { "zh-CN": "NextClaw v0.60.0", "en-US": "NextClaw v0.60.0" },
+  "summary": {
+    "zh-CN": "保存压缩超时、动态上下文预算和全局或单会话保留重点。",
+    "en-US": "Persist compaction deadlines, dynamic context budgets, and global or session priorities."
+  },
+  "links": { "html": {
+    "zh-CN": "https://docs.nextclaw.io/zh/notes/2026-12-10-nextclaw-v0-60-0",
+    "en-US": "https://docs.nextclaw.io/en/notes/2026-12-10-nextclaw-v0-60-0"
+  } },
+  "sections": [{
+    "kind": "feature",
+    "title": { "zh-CN": "上下文压缩设置", "en-US": "Context compaction settings" },
+    "items": [{
+      "title": { "zh-CN": "慢速模型和长会话可以自行调整", "en-US": "Tune compaction for slow providers and long sessions" },
+      "body": {
+        "zh-CN": "Native 压缩默认等待 300 秒；最近原文与自动摘要预算随配置窗口变化。可指定摘要 token 上限，并保存全局或单会话附加要求。设置页与 CLI 使用同一管理入口，升级后仍保留设置；下一次压缩生效。实际预算仍受容量约束，压缩仍可能丢失细节。",
+        "en-US": "Native compaction waits up to 300 seconds by default. Recent raw context and automatic summary budgets scale with the configured window. Set a summary token limit and persist global or session instructions through the UI or CLI. Choices survive upgrades and apply to the next compaction. Capacity limits still apply, and summaries can lose detail."
+      }
+    }]
+  }]
+}

@@ -8,7 +8,9 @@
 
 ## 迭代完成说明
 
-开始于 Asia/Shanghai 2026-12-09 23:22，12-10 完成实现和 AI 验收，正式发布进行中。[执行入口](../../work/2026-12-09-context-compaction-settings/current-state.md)、[active contract](../../work/2026-12-09-context-compaction-settings/acceptance-contract.md)。
+开始于 Asia/Shanghai 2026-12-09 23:22，12-10 完成实现和 AI 验收，正式发布受 NPM 凭据阻塞。[执行入口](../../work/2026-12-09-context-compaction-settings/current-state.md)、[active contract](../../work/2026-12-09-context-compaction-settings/acceptance-contract.md)。
+
+更新：2026-12-10 01:06 NPM 认证阻塞已解除，01:07 已重跑原正式 parent 的 failed jobs，尚待发布与安装终态。
 
 交付全局超时、最近原文比例、摘要 token 上限和附加要求；会话只覆盖附加要求；UI/API/CLI 共享原 SessionContextCompactionManager。默认超时 300 秒，按有效运行预算动态保留原文和计算自动摘要目标。设置存用户数据，下一次压缩生效，原 checkpoint/journal/恢复链路保持唯一 owner。
 
@@ -29,7 +31,23 @@ CCS-01 至 CCS-07 已通过，覆盖：
 
 ## 发布/部署方式
 
-验收和 Review 通过后按正式发布 owner 闭合主线、NPM/runtime 及适用文档，当前未发布。
+验收和 Review 通过后，功能提交 `b2cf6f9d3c988a073a83a044c2b6e44190801fe9` 已推送远程 master。干净工作区 dry-run、release health、README 同步检查通过；目标 nextclaw 0.60.0，22 个 NPM 发布包、41 个 workspace 验证闭包（19 个仅支撑包），Desktop 排除。
+
+官方执行：[release 48349070289](https://github.com/Peiiii/nextclaw/actions/runs/48349070289)，`target=product`，冻结上述 SHA，prepare 48348796352 已接管相同 SHA。首次误填 expected_head 的运行 48348928575 在任何 checkout/publish 前失败，NPM/Runtime job 全跳过；从 Git 直接读取正确 SHA 后发起有效运行。此处算 1 次人工干预，不重发发布 identity。
+
+插件 CLI 全局写入后，使用正式 service 文件监听组件的运行中 API 自动读回 602 秒，证明同一配置 reload owner 可生效；未加宿主监听的裸 kernel 实例不承担外部文件自动监听。
+
+中英文版本笔记、结构化 JSON、索引已准备，文档构建与 182 对页面 i18n 检查通过。官网定位、下载与价格无变化，无须改首页；X 在 00:00–06:00 静默期不发布，内容面显式 CONTENT_PENDING，不阻断核心 NPM/Runtime。
+
+发布终态：有效 parent 在 2026-12-10 00:29:49 CST 失败；NPM stage 在 preflight 运行 npm whoami 返回 401（75.33 秒），尚未 publish，后续 runtime/compatibility/install 全跳过。已核对 workflow 的 NODE_AUTH_TOKEN 来自 npm-production/NPM_TOKEN，条目存在；本机明确指定项目 .npmrc 后 whoami 也 401，不能误判为缺少 worktree 配置。凭据更新时间仅是事实，不推断具体失效原因。已向用户请求在 GitHub 环境更新有效发布凭据，未读取、回显、复制或提交凭据。
+
+恢复沿同一 parent failed jobs、source SHA、版本身份；无新发布身份、无 raw npm publish、无绕过 auth。NPM_READY 与 NEXTCLAW_STABLE_READY 均尚未成立，CCS-08 保持 blocked。当前发布墙钟约 3 分 15 秒至失败，瓶颈是 auth preflight；没有可报告的 NPM_READY 耗时。记录 1 次错误 SHA 请求修正，认证阻塞本身未以重试掩盖。
+
+00:40 CST 全球文档回读：待发布页面与结构化 JSON 均 HTTP 200；页面明确“待发布”，JSON identity=0.60.0，链接指向本次中英文笔记，CORS 为 *。Docs Deploy 48351537149 整体终态尚待核对。源区复核没有本任务遗漏；远程 master 含完整源码与文档，任务 worktree 干净。mainline reconcile 为 LOCAL_WORKTREE_RETRYING（原用户 tracked WIP），单例 worker 41129 已接管，保留用户改动。
+
+认证恢复：用户明确授权 AI 登录 NPM、自行更新凭据。官方 npm login 经 Chrome 既有通行密钥完成，whoami=peiiii。网站中的旧 nextclaw token 已过期；替换 token 沿用同一产品包、scope、写入/自动发布权限和 90 天有效期，不增加组织权限。新 token 通过独立 whoami 后，以 stdin 写入 Peiiii/nextclaw 的 npm-production/NPM_TOKEN（更新时间 2026-12-09T17:06:34Z），无凭据回显、复制到临时文件或提交。01:07 恢复 parent 48349070289 的 failed jobs，冻结 source/0.60.0 身份不变。Chrome 曾出现连接超时和页面空白，改用桌面原生控制后完成；未把可自行完成的操作再次交给用户。
+
+Docs Deploy 48351537149 最终 success，证明中英文文档构建、全球/国内部署和同产物检查均通过。当前同类 NPM direct-publish token 会被平台于 2027-01 撤销；这是后续认证路线迁移约束，未在本次未经 canary 验证地切换 Trusted Publishing。
 
 ## 用户/产品视角的验收步骤
 
