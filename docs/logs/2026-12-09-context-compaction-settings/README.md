@@ -8,7 +8,7 @@
 
 ## 迭代完成说明
 
-开始于 Asia/Shanghai 2026-12-09 23:22，12-10 完成实现和 AI 验收，正式发布受 NPM 凭据阻塞。[执行入口](../../work/2026-12-09-context-compaction-settings/current-state.md)、[active contract](../../work/2026-12-09-context-compaction-settings/acceptance-contract.md)。
+开始于 Asia/Shanghai 2026-12-09 23:22，12-10 完成实现、AI 验收和正式发布；NPM 认证、runner 容量及 Pages 恢复问题均已闭合。[执行入口](../../work/2026-12-09-context-compaction-settings/current-state.md)、[验收契约](../../work/2026-12-09-context-compaction-settings/acceptance-contract.md)。
 
 更新：2026-12-10 01:06 NPM 认证阻塞已解除，01:07 已重跑原正式 parent 的 failed jobs，尚待发布与安装终态。
 
@@ -68,3 +68,5 @@ Docs Deploy 48351537149 最终 success，证明中英文文档构建、全球/�
 ## NPM 包发布记录
 
 用户可见功能已按 changeset 正式发布：root `nextclaw@0.60.0` 为 minor，其余关联包由同一批次 owner 发布和核对，共 22 包。原 parent `48349070289` attempt 4 于 2026-12-10 02:03 CST 最终 success，NPM_READY、四平台 Node 兼容与不支持版本错误提示、稳定 Runtime 与旧稳定版升级均通过。Desktop 安装包不在 target=product 范围；CONTENT_PENDING 为静默期社交内容，独立于核心发布。正式 NPM 标准 launcher 已实际读取新压缩设置，返回默认 300 秒、0.16、自动摘要和 supported=true。双语 GitHub Release 已更新，文档移除待发布提示后正在完成最终部署。
+
+最终闭环：Docs Deploy `48369457973` success，含全球/国内两站与同产物验证；全球中英文笔记和结构化 JSON 实际回读通过，待发布提示已移除，版本 0.60.0 与 CORS 正确。GitHub Release 非 draft/非 prerelease、双语正文及四平台 bundle 齐全；公开稳定 manifest 的 0.60.0、hostKind、launcher floor、签名字段及 release notes 链接符合合同。CCS-01 至 CCS-08 全部 passed。主线已普通 push；本地主工作区原 WIP 保留，reconcile 的 LOCAL_WORKTREE_RETRYING 由 worker 41129 自动负责，未转交用户；工作区保留供 worker 使用。retrospective_decision=updated-existing-owners：修复原自动恢复/部署 owner 并补回归，不增加规则框架。仍未执行的仅为范围外 Desktop 安装包及静默期 CONTENT_PENDING，不扩大成功声明。

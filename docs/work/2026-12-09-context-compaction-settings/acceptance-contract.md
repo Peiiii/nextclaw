@@ -15,6 +15,6 @@
 | CCS-05 | true | 对象级 CLI 查询、修改、重置全局/会话设置；插件可复用，不需要独立官方插件 | passed | 构建后真实 CLI 全局 set/get/reset 及会话 set/API 交叉读回；新进程保持配置；三叶命令中英文全集测试通过 |
 | CCS-06 | true | 手动与自动压缩使用相同设置；不支持的 runtime 明确披露并拒绝伪生效 | passed | settings snapshot manual/automatic 两分支；manager/HTTP 非 Native 拒绝写入，视图 supported=false；UI 按该标志禁用 |
 | CCS-07 | true | 类型检查、定向回归、UI 渲染和交互验收、实现 Review 当前有效且通过 | passed | core/kernel/server/service/nextclaw/UI/agent-chat-ui tsc；UI 12、HTTP 7、命令文档 2 tests；实际浏览器零 pageerror、手机无溢出、焦点恢复；维护性 0 error；Review 无未关闭 finding |
-| CCS-08 | true | 文档、命令全集和资源同步，主线集成，NPM/runtime 正式发布及安装后冒烟闭合 | in-progress | 实现/命令/资源已集成 master；Docs Deploy 48351537149 success。01:06 完成 NPM 登录及等权限凭据轮换，新 token whoami=peiiii，GitHub 环境 secret 更新成功；01:07 恢复原 parent 48349070289 的 failed jobs，NPM/runtime/install 结果待核对 |
+| CCS-08 | true | 文档、命令全集和资源同步，主线集成，NPM/runtime 正式发布及安装后冒烟闭合 | passed | 远程 master 完整集成；NPM 登录/原环境凭据轮换由 AI 完成，0.60.0 的 parent 48349070289 attempt 4 success（四平台 Node、稳定 Runtime、旧版升级）。空缓存正式安装 CLI/UI 与标准 launcher 冒烟通过；GitHub Release 双语与四平台资产正确；最终 Docs Deploy 48369457973 success，线上双语笔记无待发布提示、JSON/CORS 正确。主工作区既有 WIP 由 reconcile 单例 worker 自动接管；静默期社交 CONTENT_PENDING 不阻塞 target=product |
 
 不变量：配置、预算、journal 与安装复用原 owner；不增加摘要引擎接管、后台预压缩、Agent/供应商继承或独立插件。不能用 fake timer 代替 CCS-02 的实际等待。
