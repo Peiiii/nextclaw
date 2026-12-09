@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "product": "nextclaw",
+  "version": "0.60.0",
+  "releaseType": "minor",
+  "surfaces": {
+    "docsSite": {
+      "decision": "updated",
+      "paths": [
+        "apps/docs/zh/notes/2026-12-10-nextclaw-v0-60-0.md",
+        "apps/docs/en/notes/2026-12-10-nextclaw-v0-60-0.md",
+        "apps/docs/public/release-notes/nextclaw-v0.60.0.json",
+        "apps/docs/zh/notes/index.md",
+        "apps/docs/en/notes/index.md"
+      ]
+    },
+    "website": {
+      "decision": "not-needed",
+      "reason": "This release adds Native session settings; existing positioning, pricing and download entry points remain valid."
+    },
+    "socialPost": {
+      "decision": "pending",
+      "reason": "X writes are paused during Asia/Shanghai 00:00–06:00 quiet hours. CONTENT_PENDING remains explicit; core NPM/runtime and documentation delivery proceed."
+    }
+  }
+}

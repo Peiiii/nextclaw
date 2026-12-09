@@ -29,7 +29,13 @@ CCS-01 至 CCS-07 已通过，覆盖：
 
 ## 发布/部署方式
 
-验收和 Review 通过后按正式发布 owner 闭合主线、NPM/runtime 及适用文档，当前未发布。
+验收和 Review 通过后，功能提交 `b2cf6f9d3c988a073a83a044c2b6e44190801fe9` 已推送远程 master。干净工作区 dry-run、release health、README 同步检查通过；目标 nextclaw 0.60.0，22 个 NPM 发布包、41 个 workspace 验证闭包（19 个仅支撑包），Desktop 排除。
+
+官方执行：[release 48349070289](https://github.com/Peiiii/nextclaw/actions/runs/48349070289)，`target=product`，冻结上述 SHA，prepare 48348796352 已接管相同 SHA。首次误填 expected_head 的运行 48348928575 在任何 checkout/publish 前失败，NPM/Runtime job 全跳过；从 Git 直接读取正确 SHA 后发起有效运行。此处算 1 次人工干预，不重发发布 identity。
+
+插件 CLI 全局写入后，使用正式 service 文件监听组件的运行中 API 自动读回 602 秒，证明同一配置 reload owner 可生效；未加宿主监听的裸 kernel 实例不承担外部文件自动监听。
+
+中英文版本笔记、结构化 JSON、索引已准备，文档构建与 182 对页面 i18n 检查通过。官网定位、下载与价格无变化，无须改首页；X 在 00:00–06:00 静默期不发布，内容面显式 CONTENT_PENDING，不阻断核心 NPM/Runtime。
 
 ## 用户/产品视角的验收步骤
 
