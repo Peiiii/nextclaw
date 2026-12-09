@@ -1,26 +1,21 @@
 export default {
-  "generatedAt": "2026-12-08T13:07:58.009Z",
+  "generatedAt": "2026-12-09T14:44:46.293Z",
   "hero": {
     "currentLoc": 312233,
     "testLoc": 136100,
     "trackedFiles": 3351,
-    "recentCommitCount": 104,
+    "recentCommitCount": 103,
     "activeDays30": 28,
-    "recentReleaseCount": 18,
+    "recentReleaseCount": 17,
     "latestReleaseDate": "2026-11-18",
     "latestNoteDate": "2026-11-18",
     "benchmarkName": "openclaw",
-    "benchmarkCodeLines": 4227289,
-    "basePercentOfBenchmark": 7.39,
-    "lighterByPercent": 92.61
+    "benchmarkCodeLines": 4234128,
+    "basePercentOfBenchmark": 7.37,
+    "lighterByPercent": 92.63
   },
   "trends": {
     "locDaily": [
-      {
-        "key": "2026-08-11",
-        "label": "08-11",
-        "value": 232581
-      },
       {
         "key": "2026-08-12",
         "label": "08-12",
@@ -614,6 +609,11 @@ export default {
       {
         "key": "2026-12-08",
         "label": "12-08",
+        "value": 312233
+      },
+      {
+        "key": "2026-12-09",
+        "label": "12-09",
         "value": 312233
       }
     ],
@@ -1672,14 +1672,14 @@ export default {
         "key": "2026-12-08",
         "label": "12-08",
         "value": 136100
+      },
+      {
+        "key": "2026-12-09",
+        "label": "12-09",
+        "value": 136100
       }
     ],
     "commitDaily": [
-      {
-        "key": "2026-11-09",
-        "label": "11-09",
-        "value": 2
-      },
       {
         "key": "2026-11-10",
         "label": "11-10",
@@ -1823,6 +1823,11 @@ export default {
       {
         "key": "2026-12-08",
         "label": "12-08",
+        "value": 1
+      },
+      {
+        "key": "2026-12-09",
+        "label": "12-09",
         "value": 0
       }
     ],
@@ -1885,7 +1890,7 @@ export default {
       {
         "key": "2026-12-07",
         "label": "12-07",
-        "value": 2
+        "value": 3
       }
     ],
     "releaseMonthly": [
@@ -2012,9 +2017,9 @@ export default {
     ],
     "benchmark": {
       "name": "openclaw",
-      "benchmarkCodeLines": 4227289,
-      "basePercentOfBenchmark": 7.39,
-      "lighterByPercent": 92.61
+      "benchmarkCodeLines": 4234128,
+      "basePercentOfBenchmark": 7.37,
+      "lighterByPercent": 92.63
     },
     "recentReleaseBatches": [
       {
@@ -3714,7 +3719,7 @@ export default {
   },
   "meta": {
     "locProfile": "source",
-    "locGeneratedAt": "2026-12-08T13:07:55.799Z",
+    "locGeneratedAt": "2026-12-09T14:44:44.101Z",
     "sourceCount": {
       "notes": 86,
       "scopes": 8
