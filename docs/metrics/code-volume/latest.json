@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-09T14:44:44.101Z",
+  "generatedAt": "2026-12-10T16:47:23.355Z",
   "projectRoot": "/home/runner/work/nextclaw/nextclaw",
   "git": {
-    "sha": "e4b49552c6f0f7c5225c2cc6d10ae1395e6a1c50",
+    "sha": "0f67d261f1fe37f68898d56aafc8884b9b2356c0",
     "ref": "master"
   },
   "scope": {
@@ -102,31 +102,31 @@
     "codeLineSemantics": "production-code-with-tests-separated"
   },
   "totals": {
-    "files": 3351,
-    "totalLines": 490898,
-    "blankLines": 41346,
+    "files": 3363,
+    "totalLines": 491572,
+    "blankLines": 41395,
     "commentLines": 1219,
-    "codeLines": 312233,
-    "testCodeLines": 136100
+    "codeLines": 312587,
+    "testCodeLines": 136371
   },
   "byLanguage": [
     {
       "name": "TypeScript",
-      "files": 2656,
-      "totalLines": 383562,
-      "blankLines": 33187,
+      "files": 2664,
+      "totalLines": 384063,
+      "blankLines": 33225,
       "commentLines": 1105,
-      "codeLines": 249506,
-      "testCodeLines": 99764
+      "codeLines": 249756,
+      "testCodeLines": 99977
     },
     {
       "name": "TSX",
-      "files": 672,
-      "totalLines": 105376,
-      "blankLines": 8001,
+      "files": 676,
+      "totalLines": 105549,
+      "blankLines": 8012,
       "commentLines": 104,
-      "codeLines": 61145,
-      "testCodeLines": 36126
+      "codeLines": 61249,
+      "testCodeLines": 36184
     },
     {
       "name": "MJS",
@@ -141,39 +141,39 @@
   "byScope": [
     {
       "name": "packages/nextclaw-ui",
-      "files": 942,
-      "totalLines": 130656,
-      "blankLines": 10727,
+      "files": 948,
+      "totalLines": 130889,
+      "blankLines": 10744,
       "commentLines": 146,
-      "codeLines": 76808,
-      "testCodeLines": 42975
+      "codeLines": 76966,
+      "testCodeLines": 43033
     },
     {
       "name": "packages/nextclaw-kernel",
-      "files": 523,
-      "totalLines": 88600,
-      "blankLines": 6749,
+      "files": 524,
+      "totalLines": 88822,
+      "blankLines": 6761,
       "commentLines": 346,
-      "codeLines": 52493,
-      "testCodeLines": 29012
+      "codeLines": 52586,
+      "testCodeLines": 29129
     },
     {
       "name": "packages/nextclaw-service",
-      "files": 175,
-      "totalLines": 28962,
-      "blankLines": 2688,
+      "files": 176,
+      "totalLines": 29001,
+      "blankLines": 2692,
       "commentLines": 19,
-      "codeLines": 17127,
+      "codeLines": 17162,
       "testCodeLines": 9128
     },
     {
       "name": "packages/nextclaw-core",
-      "files": 187,
-      "totalLines": 26775,
-      "blankLines": 2733,
+      "files": 188,
+      "totalLines": 26846,
+      "blankLines": 2739,
       "commentLines": 21,
-      "codeLines": 16943,
-      "testCodeLines": 7078
+      "codeLines": 16960,
+      "testCodeLines": 7126
     },
     {
       "name": "workers/nextclaw-provider-gateway-api",
@@ -195,12 +195,12 @@
     },
     {
       "name": "packages/nextclaw-server",
-      "files": 162,
-      "totalLines": 27220,
-      "blankLines": 2411,
+      "files": 164,
+      "totalLines": 27307,
+      "blankLines": 2419,
       "commentLines": 13,
-      "codeLines": 13729,
-      "testCodeLines": 11067
+      "codeLines": 13760,
+      "testCodeLines": 11115
     },
     {
       "name": "packages/nextclaw-app-runtime",
@@ -222,11 +222,11 @@
     },
     {
       "name": "packages/nextclaw",
-      "files": 85,
-      "totalLines": 10417,
-      "blankLines": 927,
+      "files": 86,
+      "totalLines": 10439,
+      "blankLines": 929,
       "commentLines": 53,
-      "codeLines": 7649,
+      "codeLines": 7669,
       "testCodeLines": 1788
     },
     {
@@ -946,6 +946,16 @@
       "codeLines": 553
     },
     {
+      "path": "packages/nextclaw-kernel/src/features/context-compaction/services/context-compaction-preflight.service.ts",
+      "scope": "packages/nextclaw-kernel",
+      "language": "TypeScript",
+      "files": 1,
+      "totalLines": 574,
+      "blankLines": 21,
+      "commentLines": 1,
+      "codeLines": 552
+    },
+    {
       "path": "workers/nextclaw-provider-gateway-api/src/controllers/remote-relay-durable-object.controller.ts",
       "scope": "workers/nextclaw-provider-gateway-api",
       "language": "TypeScript",
@@ -994,16 +1004,6 @@
       "blankLines": 56,
       "commentLines": 1,
       "codeLines": 542
-    },
-    {
-      "path": "packages/nextclaw-kernel/src/features/context-compaction/services/context-compaction-preflight.service.ts",
-      "scope": "packages/nextclaw-kernel",
-      "language": "TypeScript",
-      "files": 1,
-      "totalLines": 563,
-      "blankLines": 21,
-      "commentLines": 1,
-      "codeLines": 541
     },
     {
       "path": "packages/nextclaw-kernel/src/managers/session-run.manager.ts",
@@ -1116,6 +1116,16 @@
       "codeLines": 518
     },
     {
+      "path": "packages/nextclaw-core/src/features/config/configs/config-value-schema.config.ts",
+      "scope": "packages/nextclaw-core",
+      "language": "TypeScript",
+      "files": 1,
+      "totalLines": 587,
+      "blankLines": 74,
+      "commentLines": 0,
+      "codeLines": 513
+    },
+    {
       "path": "packages/nextclaw-collaboration/src/controllers/cli.controller.ts",
       "scope": "packages/nextclaw-collaboration",
       "language": "TypeScript",
@@ -1136,16 +1146,6 @@
       "codeLines": 508
     },
     {
-      "path": "packages/nextclaw-core/src/features/config/configs/config-value-schema.config.ts",
-      "scope": "packages/nextclaw-core",
-      "language": "TypeScript",
-      "files": 1,
-      "totalLines": 576,
-      "blankLines": 72,
-      "commentLines": 0,
-      "codeLines": 504
-    },
-    {
       "path": "packages/extensions/nextclaw-channel-extension-weixin/src/services/weixin-channel-adapter.service.ts",
       "scope": "packages/extensions/nextclaw-channel-extension-weixin",
       "language": "TypeScript",
@@ -1164,6 +1164,16 @@
       "blankLines": 39,
       "commentLines": 0,
       "codeLines": 498
+    },
+    {
+      "path": "packages/nextclaw-server/src/app/router.ts",
+      "scope": "packages/nextclaw-server",
+      "language": "TypeScript",
+      "files": 1,
+      "totalLines": 516,
+      "blankLines": 21,
+      "commentLines": 0,
+      "codeLines": 495
     },
     {
       "path": "workers/marketplace-api/src/infrastructure/apps/marketplace-app-payload.service.ts",
@@ -1194,16 +1204,6 @@
       "blankLines": 16,
       "commentLines": 0,
       "codeLines": 493
-    },
-    {
-      "path": "packages/nextclaw-server/src/app/router.ts",
-      "scope": "packages/nextclaw-server",
-      "language": "TypeScript",
-      "files": 1,
-      "totalLines": 512,
-      "blankLines": 21,
-      "commentLines": 0,
-      "codeLines": 491
     },
     {
       "path": "packages/nextclaw-core/src/features/agent/services/input-budget-pruner.service.ts",
@@ -2306,6 +2306,16 @@
       "codeLines": 376
     },
     {
+      "path": "packages/nextclaw-core/src/features/runtime-context/services/context-compaction.service.ts",
+      "scope": "packages/nextclaw-core",
+      "language": "TypeScript",
+      "files": 1,
+      "totalLines": 400,
+      "blankLines": 22,
+      "commentLines": 2,
+      "codeLines": 376
+    },
+    {
       "path": "packages/nextclaw-core/src/features/agent/tools/web.tools.ts",
       "scope": "packages/nextclaw-core",
       "language": "TypeScript",
@@ -2394,16 +2404,6 @@
       "blankLines": 41,
       "commentLines": 0,
       "codeLines": 370
-    },
-    {
-      "path": "packages/nextclaw-core/src/features/runtime-context/services/context-compaction.service.ts",
-      "scope": "packages/nextclaw-core",
-      "language": "TypeScript",
-      "files": 1,
-      "totalLines": 393,
-      "blankLines": 22,
-      "commentLines": 2,
-      "codeLines": 369
     },
     {
       "path": "workers/nextclaw-provider-gateway-api/src/controllers/auth-browser-route.controller.ts",
@@ -3016,6 +3016,16 @@
       "codeLines": 328
     },
     {
+      "path": "packages/nextclaw-ui/src/app/index.tsx",
+      "scope": "packages/nextclaw-ui",
+      "language": "TSX",
+      "files": 1,
+      "totalLines": 347,
+      "blankLines": 23,
+      "commentLines": 0,
+      "codeLines": 324
+    },
+    {
       "path": "packages/nextclaw-kernel/src/stores/session-journal-maintenance.store.ts",
       "scope": "packages/nextclaw-kernel",
       "language": "TypeScript",
@@ -3076,12 +3086,12 @@
       "codeLines": 322
     },
     {
-      "path": "packages/nextclaw-ui/src/app/index.tsx",
-      "scope": "packages/nextclaw-ui",
-      "language": "TSX",
+      "path": "packages/nextclaw/src/cli/app/nextclaw-cli-app.ts",
+      "scope": "packages/nextclaw",
+      "language": "TypeScript",
       "files": 1,
-      "totalLines": 343,
-      "blankLines": 23,
+      "totalLines": 378,
+      "blankLines": 58,
       "commentLines": 0,
       "codeLines": 320
     },
@@ -3144,16 +3154,6 @@
       "blankLines": 15,
       "commentLines": 0,
       "codeLines": 319
-    },
-    {
-      "path": "packages/nextclaw/src/cli/app/nextclaw-cli-app.ts",
-      "scope": "packages/nextclaw",
-      "language": "TypeScript",
-      "files": 1,
-      "totalLines": 376,
-      "blankLines": 58,
-      "commentLines": 0,
-      "codeLines": 318
     },
     {
       "path": "packages/extensions/nextclaw-ncp-runtime-claude-code-sdk/src/utils/claude-code-capability-probe.utils.ts",
@@ -3316,6 +3316,16 @@
       "codeLines": 311
     },
     {
+      "path": "packages/nextclaw-kernel/src/app/nextclaw-kernel.ts",
+      "scope": "packages/nextclaw-kernel",
+      "language": "TypeScript",
+      "files": 1,
+      "totalLines": 328,
+      "blankLines": 15,
+      "commentLines": 2,
+      "codeLines": 311
+    },
+    {
       "path": "packages/nextclaw-ui/src/features/chat/features/message/utils/file-operation/diff.utils.ts",
       "scope": "packages/nextclaw-ui",
       "language": "TypeScript",
@@ -3333,16 +3343,6 @@
       "totalLines": 341,
       "blankLines": 28,
       "commentLines": 3,
-      "codeLines": 310
-    },
-    {
-      "path": "packages/nextclaw-kernel/src/app/nextclaw-kernel.ts",
-      "scope": "packages/nextclaw-kernel",
-      "language": "TypeScript",
-      "files": 1,
-      "totalLines": 327,
-      "blankLines": 15,
-      "commentLines": 2,
       "codeLines": 310
     },
     {
@@ -3926,6 +3926,16 @@
       "codeLines": 283
     },
     {
+      "path": "packages/nextclaw-ui/src/app/configs/app-navigation.config.ts",
+      "scope": "packages/nextclaw-ui",
+      "language": "TypeScript",
+      "files": 1,
+      "totalLines": 309,
+      "blankLines": 26,
+      "commentLines": 0,
+      "codeLines": 283
+    },
+    {
       "path": "packages/nextclaw-ui/src/features/chat/features/input/utils/chat-input-bar.utils.ts",
       "scope": "packages/nextclaw-ui",
       "language": "TypeScript",
@@ -3944,16 +3954,6 @@
       "blankLines": 15,
       "commentLines": 0,
       "codeLines": 283
-    },
-    {
-      "path": "packages/nextclaw-ui/src/app/configs/app-navigation.config.ts",
-      "scope": "packages/nextclaw-ui",
-      "language": "TypeScript",
-      "files": 1,
-      "totalLines": 308,
-      "blankLines": 26,
-      "commentLines": 0,
-      "codeLines": 282
     },
     {
       "path": "packages/nextclaw-ui/src/features/projects/hooks/use-project-work.ts",
@@ -4116,6 +4116,16 @@
       "codeLines": 274
     },
     {
+      "path": "packages/nextclaw-kernel/src/utils/context-compaction-summary-input.utils.ts",
+      "scope": "packages/nextclaw-kernel",
+      "language": "TypeScript",
+      "files": 1,
+      "totalLines": 304,
+      "blankLines": 15,
+      "commentLines": 15,
+      "codeLines": 274
+    },
+    {
       "path": "packages/nextclaw-service/src/services/remote/remote-service-control.service.ts",
       "scope": "packages/nextclaw-service",
       "language": "TypeScript",
@@ -4174,16 +4184,6 @@
       "blankLines": 23,
       "commentLines": 2,
       "codeLines": 271
-    },
-    {
-      "path": "packages/nextclaw-kernel/src/utils/context-compaction-summary-input.utils.ts",
-      "scope": "packages/nextclaw-kernel",
-      "language": "TypeScript",
-      "files": 1,
-      "totalLines": 300,
-      "blankLines": 15,
-      "commentLines": 15,
-      "codeLines": 270
     },
     {
       "path": "packages/nextclaw-kernel/src/utils/ncp-message-bridge.utils.ts",
@@ -6856,6 +6856,16 @@
       "codeLines": 177
     },
     {
+      "path": "packages/nextclaw-kernel/src/managers/session-context-compaction.manager.ts",
+      "scope": "packages/nextclaw-kernel",
+      "language": "TypeScript",
+      "files": 1,
+      "totalLines": 190,
+      "blankLines": 13,
+      "commentLines": 0,
+      "codeLines": 177
+    },
+    {
       "path": "packages/nextclaw-kernel/src/managers/agent-run-context-compaction.manager.ts",
       "scope": "packages/nextclaw-kernel",
       "language": "TypeScript",
@@ -8246,6 +8256,16 @@
       "codeLines": 145
     },
     {
+      "path": "packages/nextclaw-service/src/managers/service-command.manager.ts",
+      "scope": "packages/nextclaw-service",
+      "language": "TypeScript",
+      "files": 1,
+      "totalLines": 152,
+      "blankLines": 7,
+      "commentLines": 0,
+      "codeLines": 145
+    },
+    {
       "path": "packages/nextclaw-mcp/src/types.ts",
       "scope": "packages/nextclaw-mcp",
       "language": "TypeScript",
@@ -8386,16 +8406,6 @@
       "codeLines": 142
     },
     {
-      "path": "packages/nextclaw-service/src/managers/service-command.manager.ts",
-      "scope": "packages/nextclaw-service",
-      "language": "TypeScript",
-      "files": 1,
-      "totalLines": 149,
-      "blankLines": 7,
-      "commentLines": 0,
-      "codeLines": 142
-    },
-    {
       "path": "packages/nextclaw-ui/src/features/chat/features/message/components/chat-inline-panel-app-card.tsx",
       "scope": "packages/nextclaw-ui",
       "language": "TSX",
@@ -8432,6 +8442,16 @@
       "files": 1,
       "totalLines": 157,
       "blankLines": 16,
+      "commentLines": 0,
+      "codeLines": 141
+    },
+    {
+      "path": "packages/nextclaw-core/src/features/config/utils/config-reload.utils.ts",
+      "scope": "packages/nextclaw-core",
+      "language": "TypeScript",
+      "files": 1,
+      "totalLines": 153,
+      "blankLines": 12,
       "commentLines": 0,
       "codeLines": 141
     },
@@ -8492,16 +8512,6 @@
       "files": 1,
       "totalLines": 153,
       "blankLines": 13,
-      "commentLines": 0,
-      "codeLines": 140
-    },
-    {
-      "path": "packages/nextclaw-core/src/features/config/utils/config-reload.utils.ts",
-      "scope": "packages/nextclaw-core",
-      "language": "TypeScript",
-      "files": 1,
-      "totalLines": 152,
-      "blankLines": 12,
       "commentLines": 0,
       "codeLines": 140
     },
@@ -9076,6 +9086,16 @@
       "codeLines": 131
     },
     {
+      "path": "packages/nextclaw-kernel/src/features/context-compaction/services/context-compaction-summary-generation.service.ts",
+      "scope": "packages/nextclaw-kernel",
+      "language": "TypeScript",
+      "files": 1,
+      "totalLines": 141,
+      "blankLines": 8,
+      "commentLines": 2,
+      "codeLines": 131
+    },
+    {
       "path": "packages/nextclaw-kernel/src/utils/session-journal-stream.utils.ts",
       "scope": "packages/nextclaw-kernel",
       "language": "TypeScript",
@@ -9326,6 +9346,16 @@
       "codeLines": 127
     },
     {
+      "path": "packages/nextclaw-ui/src/features/chat/features/session/components/session-header/chat-session-header-actions.tsx",
+      "scope": "packages/nextclaw-ui",
+      "language": "TSX",
+      "files": 1,
+      "totalLines": 133,
+      "blankLines": 6,
+      "commentLines": 0,
+      "codeLines": 127
+    },
+    {
       "path": "packages/nextclaw-ui/src/features/marketplace/components/mcp/mcp-marketplace-card.tsx",
       "scope": "packages/nextclaw-ui",
       "language": "TSX",
@@ -9383,16 +9413,6 @@
       "totalLines": 137,
       "blankLines": 11,
       "commentLines": 0,
-      "codeLines": 126
-    },
-    {
-      "path": "packages/nextclaw-kernel/src/features/context-compaction/services/context-compaction-summary-generation.service.ts",
-      "scope": "packages/nextclaw-kernel",
-      "language": "TypeScript",
-      "files": 1,
-      "totalLines": 136,
-      "blankLines": 8,
-      "commentLines": 2,
       "codeLines": 126
     },
     {
@@ -9812,16 +9832,6 @@
       "files": 1,
       "totalLines": 128,
       "blankLines": 7,
-      "commentLines": 0,
-      "codeLines": 121
-    },
-    {
-      "path": "packages/nextclaw-ui/src/features/chat/features/session/components/session-header/chat-session-header-actions.tsx",
-      "scope": "packages/nextclaw-ui",
-      "language": "TSX",
-      "files": 1,
-      "totalLines": 127,
-      "blankLines": 6,
       "commentLines": 0,
       "codeLines": 121
     },
@@ -10716,6 +10726,16 @@
       "codeLines": 109
     },
     {
+      "path": "packages/nextclaw-kernel/src/managers/agent.manager.ts",
+      "scope": "packages/nextclaw-kernel",
+      "language": "TypeScript",
+      "files": 1,
+      "totalLines": 127,
+      "blankLines": 19,
+      "commentLines": 0,
+      "codeLines": 108
+    },
+    {
       "path": "packages/nextclaw-agent-chat/src/types/agent-event.ts",
       "scope": "packages/nextclaw-agent-chat",
       "language": "TypeScript",
@@ -10812,16 +10832,6 @@
       "files": 1,
       "totalLines": 116,
       "blankLines": 8,
-      "commentLines": 0,
-      "codeLines": 108
-    },
-    {
-      "path": "packages/nextclaw-kernel/src/managers/session-context-compaction.manager.ts",
-      "scope": "packages/nextclaw-kernel",
-      "language": "TypeScript",
-      "files": 1,
-      "totalLines": 115,
-      "blankLines": 7,
       "commentLines": 0,
       "codeLines": 108
     },
@@ -10962,16 +10972,6 @@
       "files": 1,
       "totalLines": 126,
       "blankLines": 21,
-      "commentLines": 0,
-      "codeLines": 105
-    },
-    {
-      "path": "packages/nextclaw-kernel/src/managers/agent.manager.ts",
-      "scope": "packages/nextclaw-kernel",
-      "language": "TypeScript",
-      "files": 1,
-      "totalLines": 124,
-      "blankLines": 19,
       "commentLines": 0,
       "codeLines": 105
     },
@@ -12476,6 +12476,16 @@
       "codeLines": 87
     },
     {
+      "path": "packages/nextclaw-ui/src/features/chat/features/session/components/session-header/chat-session-more-actions-menu.tsx",
+      "scope": "packages/nextclaw-ui",
+      "language": "TSX",
+      "files": 1,
+      "totalLines": 93,
+      "blankLines": 6,
+      "commentLines": 0,
+      "codeLines": 87
+    },
+    {
       "path": "packages/nextclaw-server/src/features/config/providers/server-builtin-provider.provider.ts",
       "scope": "packages/nextclaw-server",
       "language": "TypeScript",
@@ -12672,16 +12682,6 @@
       "files": 1,
       "totalLines": 91,
       "blankLines": 7,
-      "commentLines": 0,
-      "codeLines": 84
-    },
-    {
-      "path": "packages/nextclaw-ui/src/features/chat/features/session/components/session-header/chat-session-more-actions-menu.tsx",
-      "scope": "packages/nextclaw-ui",
-      "language": "TSX",
-      "files": 1,
-      "totalLines": 90,
-      "blankLines": 6,
       "commentLines": 0,
       "codeLines": 84
     },
@@ -16306,6 +16306,16 @@
       "codeLines": 54
     },
     {
+      "path": "packages/nextclaw-ui/src/features/settings/components/config/context-compaction-settings-form.tsx",
+      "scope": "packages/nextclaw-ui",
+      "language": "TSX",
+      "files": 1,
+      "totalLines": 56,
+      "blankLines": 2,
+      "commentLines": 0,
+      "codeLines": 54
+    },
+    {
       "path": "packages/nextclaw-server/src/features/runtime-update/controllers/runtime-update.controller.ts",
       "scope": "packages/nextclaw-server",
       "language": "TypeScript",
@@ -18066,6 +18076,16 @@
       "codeLines": 41
     },
     {
+      "path": "packages/nextclaw-ui/src/features/chat/index.ts",
+      "scope": "packages/nextclaw-ui",
+      "language": "TypeScript",
+      "files": 1,
+      "totalLines": 44,
+      "blankLines": 3,
+      "commentLines": 0,
+      "codeLines": 41
+    },
+    {
       "path": "packages/nextclaw-ui/src/shared/lib/config-hints/index.ts",
       "scope": "packages/nextclaw-ui",
       "language": "TypeScript",
@@ -18208,16 +18228,6 @@
     {
       "path": "packages/nextclaw-kernel/src/services/app-package-runtime-activation.service.ts",
       "scope": "packages/nextclaw-kernel",
-      "language": "TypeScript",
-      "files": 1,
-      "totalLines": 43,
-      "blankLines": 3,
-      "commentLines": 0,
-      "codeLines": 40
-    },
-    {
-      "path": "packages/nextclaw-ui/src/features/chat/index.ts",
-      "scope": "packages/nextclaw-ui",
       "language": "TypeScript",
       "files": 1,
       "totalLines": 43,
@@ -19416,6 +19426,16 @@
       "codeLines": 32
     },
     {
+      "path": "packages/nextclaw-service/src/controllers/commands/context-compaction-command.controller.ts",
+      "scope": "packages/nextclaw-service",
+      "language": "TypeScript",
+      "files": 1,
+      "totalLines": 36,
+      "blankLines": 4,
+      "commentLines": 0,
+      "codeLines": 32
+    },
+    {
       "path": "packages/nextclaw-ui/src/features/chat/components/conversation/chat-conversation-track.tsx",
       "scope": "packages/nextclaw-ui",
       "language": "TSX",
@@ -20186,6 +20206,16 @@
       "codeLines": 28
     },
     {
+      "path": "packages/nextclaw-ui/src/shared/lib/api/index.ts",
+      "scope": "packages/nextclaw-ui",
+      "language": "TypeScript",
+      "files": 1,
+      "totalLines": 29,
+      "blankLines": 1,
+      "commentLines": 0,
+      "codeLines": 28
+    },
+    {
       "path": "packages/ncp-packages/nextclaw-ncp-http-agent-server/src/types.ts",
       "scope": "packages/ncp-packages/nextclaw-ncp-http-agent-server",
       "language": "TypeScript",
@@ -20406,16 +20436,6 @@
       "codeLines": 27
     },
     {
-      "path": "packages/nextclaw-ui/src/shared/lib/api/index.ts",
-      "scope": "packages/nextclaw-ui",
-      "language": "TypeScript",
-      "files": 1,
-      "totalLines": 28,
-      "blankLines": 1,
-      "commentLines": 0,
-      "codeLines": 27
-    },
-    {
       "path": "packages/nextclaw-agent-chat-ui/src/components/chat/hooks/use-element-width.ts",
       "scope": "packages/nextclaw-agent-chat-ui",
       "language": "TypeScript",
@@ -20456,6 +20476,16 @@
       "codeLines": 26
     },
     {
+      "path": "packages/nextclaw-server/src/features/sessions/controllers/context-compaction-settings.controller.ts",
+      "scope": "packages/nextclaw-server",
+      "language": "TypeScript",
+      "files": 1,
+      "totalLines": 30,
+      "blankLines": 4,
+      "commentLines": 0,
+      "codeLines": 26
+    },
+    {
       "path": "packages/nextclaw-ui/src/features/panel-apps/pages/panel-app-standalone-page.tsx",
       "scope": "packages/nextclaw-ui",
       "language": "TSX",
@@ -20469,6 +20499,16 @@
       "path": "packages/nextclaw-ui/src/shared/components/ui/skeleton.tsx",
       "scope": "packages/nextclaw-ui",
       "language": "TSX",
+      "files": 1,
+      "totalLines": 30,
+      "blankLines": 4,
+      "commentLines": 0,
+      "codeLines": 26
+    },
+    {
+      "path": "packages/nextclaw-ui/src/shared/lib/api/context-compaction-settings.utils.ts",
+      "scope": "packages/nextclaw-ui",
+      "language": "TypeScript",
       "files": 1,
       "totalLines": 30,
       "blankLines": 4,
@@ -20937,6 +20977,16 @@
     },
     {
       "path": "packages/nextclaw-ui/src/features/chat/features/session/utils/chat-session-deletion.utils.ts",
+      "scope": "packages/nextclaw-ui",
+      "language": "TypeScript",
+      "files": 1,
+      "totalLines": 26,
+      "blankLines": 2,
+      "commentLines": 0,
+      "codeLines": 24
+    },
+    {
+      "path": "packages/nextclaw-ui/src/shared/hooks/use-context-compaction-settings.ts",
       "scope": "packages/nextclaw-ui",
       "language": "TypeScript",
       "files": 1,
@@ -21469,6 +21519,16 @@
       "path": "packages/nextclaw-kernel/src/utils/service-app-capability-provider.utils.ts",
       "scope": "packages/nextclaw-kernel",
       "language": "TypeScript",
+      "files": 1,
+      "totalLines": 23,
+      "blankLines": 2,
+      "commentLines": 0,
+      "codeLines": 21
+    },
+    {
+      "path": "packages/nextclaw-ui/src/features/chat/features/session/components/session-header/chat-session-compaction-dialog.tsx",
+      "scope": "packages/nextclaw-ui",
+      "language": "TSX",
       "files": 1,
       "totalLines": 23,
       "blankLines": 2,
@@ -22026,6 +22086,16 @@
       "codeLines": 18
     },
     {
+      "path": "packages/nextclaw/src/cli/app/commands/context-compaction/context-compaction-command-registration.utils.ts",
+      "scope": "packages/nextclaw",
+      "language": "TypeScript",
+      "files": 1,
+      "totalLines": 20,
+      "blankLines": 2,
+      "commentLines": 0,
+      "codeLines": 18
+    },
+    {
       "path": "packages/nextclaw-client-sdk/src/services/runtime-control.service.ts",
       "scope": "packages/nextclaw-client-sdk",
       "language": "TypeScript",
@@ -22399,6 +22469,16 @@
       "path": "packages/nextclaw-kernel/src/features/harness/utils/nextclaw-task.utils.ts",
       "scope": "packages/nextclaw-kernel",
       "language": "TypeScript",
+      "files": 1,
+      "totalLines": 18,
+      "blankLines": 2,
+      "commentLines": 0,
+      "codeLines": 16
+    },
+    {
+      "path": "packages/nextclaw-ui/src/features/settings/pages/context-compaction-settings-page.tsx",
+      "scope": "packages/nextclaw-ui",
+      "language": "TSX",
       "files": 1,
       "totalLines": 18,
       "blankLines": 2,
@@ -25036,6 +25116,16 @@
       "codeLines": 3
     },
     {
+      "path": "packages/nextclaw-server/src/features/sessions/index.ts",
+      "scope": "packages/nextclaw-server",
+      "language": "TypeScript",
+      "files": 1,
+      "totalLines": 4,
+      "blankLines": 1,
+      "commentLines": 0,
+      "codeLines": 3
+    },
+    {
       "path": "packages/nextclaw-ui/src/features/service-apps/index.ts",
       "scope": "packages/nextclaw-ui",
       "language": "TypeScript",
@@ -25306,16 +25396,6 @@
       "codeLines": 2
     },
     {
-      "path": "packages/nextclaw-server/src/features/sessions/index.ts",
-      "scope": "packages/nextclaw-server",
-      "language": "TypeScript",
-      "files": 1,
-      "totalLines": 3,
-      "blankLines": 1,
-      "commentLines": 0,
-      "codeLines": 2
-    },
-    {
       "path": "packages/nextclaw-service/src/controllers/commands/agent-command.controller.ts",
       "scope": "packages/nextclaw-service",
       "language": "TypeScript",
@@ -25337,6 +25417,16 @@
     },
     {
       "path": "packages/nextclaw-ui/src/features/desktop-capabilities/index.ts",
+      "scope": "packages/nextclaw-ui",
+      "language": "TypeScript",
+      "files": 1,
+      "totalLines": 3,
+      "blankLines": 1,
+      "commentLines": 0,
+      "codeLines": 2
+    },
+    {
+      "path": "packages/nextclaw-ui/src/features/settings/index.ts",
       "scope": "packages/nextclaw-ui",
       "language": "TypeScript",
       "files": 1,
@@ -25887,16 +25977,6 @@
     },
     {
       "path": "packages/nextclaw-ui/src/features/extensions/index.ts",
-      "scope": "packages/nextclaw-ui",
-      "language": "TypeScript",
-      "files": 1,
-      "totalLines": 2,
-      "blankLines": 1,
-      "commentLines": 0,
-      "codeLines": 1
-    },
-    {
-      "path": "packages/nextclaw-ui/src/features/settings/index.ts",
       "scope": "packages/nextclaw-ui",
       "language": "TypeScript",
       "files": 1,
@@ -26806,6 +26886,16 @@
       "codeLines": 0
     },
     {
+      "path": "packages/nextclaw-core/src/features/runtime-context/services/context-compaction.service.test.ts",
+      "scope": "packages/nextclaw-core",
+      "language": "TypeScript",
+      "files": 1,
+      "totalLines": 379,
+      "blankLines": 35,
+      "commentLines": 0,
+      "codeLines": 0
+    },
+    {
       "path": "packages/nextclaw-service/src/services/runtime/service-managed-startup.service.test.ts",
       "scope": "packages/nextclaw-service",
       "language": "TypeScript",
@@ -26982,16 +27072,6 @@
       "files": 1,
       "totalLines": 352,
       "blankLines": 50,
-      "commentLines": 0,
-      "codeLines": 0
-    },
-    {
-      "path": "packages/nextclaw-core/src/features/runtime-context/services/context-compaction.service.test.ts",
-      "scope": "packages/nextclaw-core",
-      "language": "TypeScript",
-      "files": 1,
-      "totalLines": 351,
-      "blankLines": 34,
       "commentLines": 0,
       "codeLines": 0
     },
@@ -27636,6 +27716,16 @@
       "codeLines": 0
     },
     {
+      "path": "packages/nextclaw-ui/src/features/chat/features/session/components/session-header/__tests__/chat-session-header-actions.test.tsx",
+      "scope": "packages/nextclaw-ui",
+      "language": "TSX",
+      "files": 1,
+      "totalLines": 249,
+      "blankLines": 40,
+      "commentLines": 0,
+      "codeLines": 0
+    },
+    {
       "path": "packages/nextclaw/src/cli/app/services/service-app-dev.service.test.ts",
       "scope": "packages/nextclaw",
       "language": "TypeScript",
@@ -27652,16 +27742,6 @@
       "files": 1,
       "totalLines": 248,
       "blankLines": 39,
-      "commentLines": 0,
-      "codeLines": 0
-    },
-    {
-      "path": "packages/nextclaw-ui/src/features/chat/features/session/components/session-header/__tests__/chat-session-header-actions.test.tsx",
-      "scope": "packages/nextclaw-ui",
-      "language": "TSX",
-      "files": 1,
-      "totalLines": 248,
-      "blankLines": 40,
       "commentLines": 0,
       "codeLines": 0
     },
@@ -28556,6 +28636,16 @@
       "codeLines": 0
     },
     {
+      "path": "packages/nextclaw-kernel/src/features/context-compaction/services/context-compaction-summary-budget.service.test.ts",
+      "scope": "packages/nextclaw-kernel",
+      "language": "TypeScript",
+      "files": 1,
+      "totalLines": 175,
+      "blankLines": 14,
+      "commentLines": 0,
+      "codeLines": 0
+    },
+    {
       "path": "packages/nextclaw-server/src/features/sessions/controllers/__tests__/session-message-pagination.controller.test.ts",
       "scope": "packages/nextclaw-server",
       "language": "TypeScript",
@@ -29042,16 +29132,6 @@
       "files": 1,
       "totalLines": 154,
       "blankLines": 22,
-      "commentLines": 0,
-      "codeLines": 0
-    },
-    {
-      "path": "packages/nextclaw-kernel/src/features/context-compaction/services/context-compaction-summary-budget.service.test.ts",
-      "scope": "packages/nextclaw-kernel",
-      "language": "TypeScript",
-      "files": 1,
-      "totalLines": 154,
-      "blankLines": 14,
       "commentLines": 0,
       "codeLines": 0
     },
@@ -29942,6 +30022,16 @@
       "files": 1,
       "totalLines": 118,
       "blankLines": 7,
+      "commentLines": 0,
+      "codeLines": 0
+    },
+    {
+      "path": "packages/nextclaw-kernel/src/features/context-compaction/services/context-compaction-summary-generation.service.test.ts",
+      "scope": "packages/nextclaw-kernel",
+      "language": "TypeScript",
+      "files": 1,
+      "totalLines": 117,
+      "blankLines": 10,
       "commentLines": 0,
       "codeLines": 0
     },
@@ -31786,16 +31876,6 @@
       "codeLines": 0
     },
     {
-      "path": "packages/nextclaw-kernel/src/features/context-compaction/services/context-compaction-summary-generation.service.test.ts",
-      "scope": "packages/nextclaw-kernel",
-      "language": "TypeScript",
-      "files": 1,
-      "totalLines": 71,
-      "blankLines": 8,
-      "commentLines": 0,
-      "codeLines": 0
-    },
-    {
       "path": "packages/nextclaw-ui/src/features/chat/components/conversation/__tests__/chat-conversation-header.test.tsx",
       "scope": "packages/nextclaw-ui",
       "language": "TSX",
@@ -32276,6 +32356,16 @@
       "codeLines": 0
     },
     {
+      "path": "packages/nextclaw-ui/src/features/settings/pages/__tests__/context-compaction-settings-page.test.tsx",
+      "scope": "packages/nextclaw-ui",
+      "language": "TSX",
+      "files": 1,
+      "totalLines": 62,
+      "blankLines": 5,
+      "commentLines": 0,
+      "codeLines": 0
+    },
+    {
       "path": "packages/nextclaw-ui/src/shared/components/__tests__/file-type-icon.test.tsx",
       "scope": "packages/nextclaw-ui",
       "language": "TSX",
@@ -32566,6 +32656,16 @@
       "codeLines": 0
     },
     {
+      "path": "packages/nextclaw-kernel/src/managers/__tests__/session-context-compaction-settings.manager.test.ts",
+      "scope": "packages/nextclaw-kernel",
+      "language": "TypeScript",
+      "files": 1,
+      "totalLines": 56,
+      "blankLines": 4,
+      "commentLines": 0,
+      "codeLines": 0
+    },
+    {
       "path": "packages/nextclaw-kernel/src/tools/workspace-byte.tools.test.ts",
       "scope": "packages/nextclaw-kernel",
       "language": "TypeScript",
@@ -32752,6 +32852,16 @@
       "files": 1,
       "totalLines": 52,
       "blankLines": 7,
+      "commentLines": 0,
+      "codeLines": 0
+    },
+    {
+      "path": "packages/nextclaw-server/src/app/__tests__/router-context-compaction-settings.test.ts",
+      "scope": "packages/nextclaw-server",
+      "language": "TypeScript",
+      "files": 1,
+      "totalLines": 52,
+      "blankLines": 4,
       "commentLines": 0,
       "codeLines": 0
     },
@@ -33976,6 +34086,16 @@
       "codeLines": 0
     },
     {
+      "path": "packages/nextclaw-core/src/features/config/configs/config-schema.context-compaction.config.test.ts",
+      "scope": "packages/nextclaw-core",
+      "language": "TypeScript",
+      "files": 1,
+      "totalLines": 24,
+      "blankLines": 3,
+      "commentLines": 0,
+      "codeLines": 0
+    },
+    {
       "path": "packages/nextclaw-ui/src/features/marketplace/components/mcp/__tests__/mcp-connection-dialog.test.tsx",
       "scope": "packages/nextclaw-ui",
       "language": "TSX",
@@ -34248,7 +34368,7 @@
   ],
   "delta": {
     "previousCodeLines": 312233,
-    "codeLines": 0,
-    "percent": 0
+    "codeLines": 354,
+    "percent": 0.11
   }
 }

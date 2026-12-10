@@ -1,26 +1,21 @@
 export default {
-  "generatedAt": "2026-12-09T14:44:46.293Z",
+  "generatedAt": "2026-12-10T16:47:25.881Z",
   "hero": {
-    "currentLoc": 312233,
-    "testLoc": 136100,
-    "trackedFiles": 3351,
-    "recentCommitCount": 103,
-    "activeDays30": 28,
-    "recentReleaseCount": 17,
-    "latestReleaseDate": "2026-11-18",
-    "latestNoteDate": "2026-11-18",
+    "currentLoc": 312587,
+    "testLoc": 136371,
+    "trackedFiles": 3363,
+    "recentCommitCount": 114,
+    "activeDays30": 29,
+    "recentReleaseCount": 18,
+    "latestReleaseDate": "2026-12-09",
+    "latestNoteDate": "2026-12-10",
     "benchmarkName": "openclaw",
-    "benchmarkCodeLines": 4234128,
+    "benchmarkCodeLines": 4242853,
     "basePercentOfBenchmark": 7.37,
     "lighterByPercent": 92.63
   },
   "trends": {
     "locDaily": [
-      {
-        "key": "2026-08-12",
-        "label": "08-12",
-        "value": 237050
-      },
       {
         "key": "2026-08-13",
         "label": "08-13",
@@ -615,6 +610,11 @@ export default {
         "key": "2026-12-09",
         "label": "12-09",
         "value": 312233
+      },
+      {
+        "key": "2026-12-10",
+        "label": "12-10",
+        "value": 312587
       }
     ],
     "testLocDaily": [
@@ -1677,14 +1677,14 @@ export default {
         "key": "2026-12-09",
         "label": "12-09",
         "value": 136100
+      },
+      {
+        "key": "2026-12-10",
+        "label": "12-10",
+        "value": 136371
       }
     ],
     "commitDaily": [
-      {
-        "key": "2026-11-10",
-        "label": "11-10",
-        "value": 1
-      },
       {
         "key": "2026-11-11",
         "label": "11-11",
@@ -1828,7 +1828,12 @@ export default {
       {
         "key": "2026-12-09",
         "label": "12-09",
-        "value": 0
+        "value": 3
+      },
+      {
+        "key": "2026-12-10",
+        "label": "12-10",
+        "value": 9
       }
     ],
     "commitWeekly": [
@@ -1890,7 +1895,7 @@ export default {
       {
         "key": "2026-12-07",
         "label": "12-07",
-        "value": 3
+        "value": 15
       }
     ],
     "releaseMonthly": [
@@ -1952,7 +1957,7 @@ export default {
       {
         "key": "2026-12",
         "label": "12/26",
-        "value": 0
+        "value": 1
       }
     ]
   },
@@ -1960,30 +1965,30 @@ export default {
     "topScopes": [
       {
         "name": "packages/nextclaw-ui",
-        "codeLines": 76808,
-        "testCodeLines": 42975,
-        "files": 942,
+        "codeLines": 76966,
+        "testCodeLines": 43033,
+        "files": 948,
         "sharePercent": 24.6
       },
       {
         "name": "packages/nextclaw-kernel",
-        "codeLines": 52493,
-        "testCodeLines": 29012,
-        "files": 523,
+        "codeLines": 52586,
+        "testCodeLines": 29129,
+        "files": 524,
         "sharePercent": 16.8
       },
       {
         "name": "packages/nextclaw-service",
-        "codeLines": 17127,
+        "codeLines": 17162,
         "testCodeLines": 9128,
-        "files": 175,
+        "files": 176,
         "sharePercent": 5.5
       },
       {
         "name": "packages/nextclaw-core",
-        "codeLines": 16943,
-        "testCodeLines": 7078,
-        "files": 187,
+        "codeLines": 16960,
+        "testCodeLines": 7126,
+        "files": 188,
         "sharePercent": 5.4
       },
       {
@@ -1998,13 +2003,13 @@ export default {
         "codeLines": 14221,
         "testCodeLines": 9636,
         "files": 150,
-        "sharePercent": 4.6
+        "sharePercent": 4.5
       },
       {
         "name": "packages/nextclaw-server",
-        "codeLines": 13729,
-        "testCodeLines": 11067,
-        "files": 162,
+        "codeLines": 13760,
+        "testCodeLines": 11115,
+        "files": 164,
         "sharePercent": 4.4
       },
       {
@@ -2017,11 +2022,20 @@ export default {
     ],
     "benchmark": {
       "name": "openclaw",
-      "benchmarkCodeLines": 4234128,
+      "benchmarkCodeLines": 4242853,
       "basePercentOfBenchmark": 7.37,
       "lighterByPercent": 92.63
     },
     "recentReleaseBatches": [
+      {
+        "date": "2026-12-09",
+        "tagCount": 23,
+        "sampleTags": [
+          "@nextclaw/agent-chat-ui@0.12.5",
+          "@nextclaw/channel-extension-dingtalk@0.2.60",
+          "@nextclaw/channel-extension-discord@0.2.60"
+        ]
+      },
       {
         "date": "2026-11-18",
         "tagCount": 10,
@@ -2066,20 +2080,26 @@ export default {
           "@nextclaw/channel-extension-discord@0.2.58",
           "@nextclaw/channel-extension-email@0.2.58"
         ]
-      },
-      {
-        "date": "2026-10-19",
-        "tagCount": 32,
-        "sampleTags": [
-          "@nextclaw/channel-extension-dingtalk@0.2.57",
-          "@nextclaw/channel-extension-discord@0.2.57",
-          "@nextclaw/channel-extension-email@0.2.57"
-        ]
       }
     ]
   },
   "timeline": {
     "notes": [
+      {
+        "slug": "2026-12-10-nextclaw-v0-60-0",
+        "date": "2026-12-10",
+        "tags": [],
+        "en": {
+          "title": "2026-12-10 · NextClaw v0.60.0",
+          "description": "Persist compaction deadlines, dynamic context budgets, and global or session priorities.",
+          "href": "/en/notes/2026-12-10-nextclaw-v0-60-0"
+        },
+        "zh": {
+          "title": "2026-12-10 · NextClaw v0.60.0",
+          "description": "保存压缩超时、动态上下文预算和全局或单会话保留重点。",
+          "href": "/zh/notes/2026-12-10-nextclaw-v0-60-0"
+        }
+      },
       {
         "slug": "2026-11-18-nextclaw-v0-59-11",
         "date": "2026-11-18",
@@ -3719,9 +3739,9 @@ export default {
   },
   "meta": {
     "locProfile": "source",
-    "locGeneratedAt": "2026-12-09T14:44:44.101Z",
+    "locGeneratedAt": "2026-12-10T16:47:23.355Z",
     "sourceCount": {
-      "notes": 86,
+      "notes": 87,
       "scopes": 8
     }
   }
