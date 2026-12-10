@@ -14,7 +14,7 @@ const response = (content: string | null, finishReason = "stop") => ({ content, 
 afterEach(() => vi.useRealTimers());
 
 describe("optional incremental compaction summary", () => {
-  it("accepts a real HTTP provider response after 90 seconds with the default deadline", async () => {
+  it("slow: accepts a real HTTP provider response after 90 seconds with the default deadline", async () => {
     vi.useRealTimers();
     let calls = 0;
     const server = createServer((request, reply) => {

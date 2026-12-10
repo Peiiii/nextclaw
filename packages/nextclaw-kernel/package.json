@@ -35,6 +35,7 @@
     "prepack": "pnpm run build",
     "lint": "eslint .",
     "test": "vitest run",
+    "test:context-compaction": "vitest run src/features/context-compaction/services/context-compaction-summary-generation.service.test.ts src/features/context-compaction/services/context-compaction-continuity.service.test.ts src/features/context-compaction/services/context-compaction-preflight.service.test.ts src/features/native-runtime/services/native-agent-runtime.service.test.ts src/managers/__tests__/session-context-compaction.manager.test.ts src/managers/__tests__/session-run.manager.test.ts --testNamePattern=\"^(?!.*slow:)\"",
     "tsc": "tsc -p tsconfig.json",
     "prepublishOnly": "node ../../scripts/release/ensure-pnpm-publish.mjs"
   },
