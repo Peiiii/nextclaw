@@ -276,20 +276,20 @@ export class SessionManager implements NcpSessionApi {
   setSessionMetadata = async (sessionId: string, metadata: Record<string, unknown>): Promise<boolean> =>
     this.writeSessionMetadata(sessionId, metadata, "set");
 
-  updateSessionMetadata = async (sessionId: string, metadata: Record<string, unknown>): Promise<boolean> =>
+  updateSessionMetadata = async (sessionId: string, metadata: Record<string, unknown>, expectedMetadata?: Record<string, unknown>): Promise<boolean> =>
     this.writeSessionMetadata(sessionId, {
       ...metadata,
       ...(Object.prototype.hasOwnProperty.call(metadata, 'label') ? { label_source: 'manual' } : {}),
-    }, "update");
+    }, "update", expectedMetadata);
 
   private writeSessionMetadata = async (
-    sessionId: string, metadata: Record<string, unknown>, mode: "set" | "update",
+    sessionId: string, metadata: Record<string, unknown>, mode: "set" | "update", expectedMetadata?: Record<string, unknown>,
   ): Promise<boolean> => {
     const normalizedSessionId = normalizeSessionId(sessionId);
     if (!normalizedSessionId) return false;
     const store = this.options.journalStore;
     const write = mode === "set" ? store.setSessionMetadata : store.updateSessionMetadata;
-    const updated = await write({ sessionId: normalizedSessionId, metadata: structuredClone(metadata) });
+    const updated = await write({ sessionId: normalizedSessionId, metadata: structuredClone(metadata), ...(expectedMetadata ? { expectedMetadata } : {}) });
     if (!updated) return false;
     publishSessionMetadataChanged(this.options.eventBus, normalizedSessionId, metadata, mode);
     await this.publishSessionChange(normalizedSessionId);

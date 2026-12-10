@@ -29,12 +29,19 @@ function createApp(compact: (sessionId: string) => Promise<unknown>) {
     appEventBus: new EventBus(),
     configPath: createConfigPath(),
     kernel: createRouterTestKernel({
-      sessionContextCompactionManager: { compact } as never,
+      sessionContextCompactionManager: { compact, request: compact } as never,
     }),
   });
 }
 
 describe("POST /api/ncp/sessions/:sessionId/context/compact", () => {
+  it("acknowledges an asynchronous request without reporting completed compaction", async () => {
+    const app = createApp(async sessionId => ({ compacted: false, sessionId, requestId: "request-1", status: "queued" }));
+    const response = await app.request("http://localhost/api/ncp/sessions/session-1/context/compact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode: "async" }) });
+    expect(response.status).toBe(202);
+    expect(await response.json()).toMatchObject({ ok: true, data: { compacted: false, requestId: "request-1", status: "queued" } });
+  });
+
   it("returns the assembled success envelope", async () => {
     const app = createApp(async (sessionId) => ({ compacted: true, sessionId }));
 

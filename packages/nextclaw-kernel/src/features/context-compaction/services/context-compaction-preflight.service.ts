@@ -470,8 +470,7 @@ export class ContextCompactionPreflightService {
       throw new Error("context compaction pending work did not produce a checkpoint");
     }
     signal?.throwIfAborted();
-    if ((summaryDiagnostics?.recovery === "deterministic-recent-context"
-      || (pending.trigger === "automatic" && summaryDiagnostics?.sourceTruncated))
+    if (summaryDiagnostics?.recovery === "deterministic-recent-context"
       && !pending.overflow && !pending.structuralPressure
       && pending.originalBudget.estimatedTokens <= pending.contextTokens - pending.reservedContextTokens) {
       // Discard the candidate; nothing from an unsuccessful summary replaces the old view.
@@ -488,7 +487,7 @@ export class ContextCompactionPreflightService {
         timelineMessage: buildContextCompactionTimelineNcpMessage({
           messageId: pending.serviceMessageId, sessionId: pending.sessionId,
           checkpoint: { ...pending.checkpoint, status: "failed", summaryDiagnostics,
-            failure: summaryDiagnostics?.failure ?? "Compaction source exceeded the complete summary input budget. The previous checkpoint was kept unchanged.",
+            failure: summaryDiagnostics?.failure ?? "Compaction did not produce a usable summary. The previous checkpoint was kept unchanged.",
             updatedAt: new Date().toISOString() },
         }),
       };

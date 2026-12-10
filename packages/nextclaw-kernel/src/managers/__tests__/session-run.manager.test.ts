@@ -18,6 +18,35 @@ function message(id: string, role: NcpMessage["role"], timestamp: string): NcpMe
   };
 }
 
+it("releases a compaction reservation and wakes queued execution without a polling loop", async () => {
+  const run = new SessionRun({ sessionId: "session-1", messages: [] });
+  let release!: () => void;
+  const held = new Promise<void>(resolve => { release = resolve; });
+  const operation = run.runContextCompaction(async () => { await held; });
+  run.enqueueRequest({ message: { id: "next", role: "user", content: "Continue" } } as AgentRunRequest,
+    { sessionId: "session-1", agentRuntimeId: "native" } as AgentRunSession);
+  expect(run.beginNextRun()).toBeNull();
+  const accepted: unknown[] = [];
+  run.onExecutionReady(() => { accepted.push(run.beginNextRun()); });
+  release(); await operation;
+  expect(accepted).toHaveLength(1);
+  expect(accepted[0]).toMatchObject({ request: { message: { id: "next" } } });
+});
+
+it.each(["disposed", "cancelled"] as const)("aborts a compaction when its session owner is %s", async reason => {
+  const run = new SessionRun({ sessionId: "session-1", messages: [] });
+  const operation = run.runContextCompaction(async signal => {
+    await new Promise(resolve => signal.addEventListener("abort", resolve, { once: true }));
+    signal.throwIfAborted();
+  });
+  const rejection = expect(operation).rejects.toThrow(reason);
+  await Promise.resolve();
+  if (reason === "disposed") run.dispose();
+  else expect(run.abortRun(undefined, new Error("cancelled"))).toBe(true);
+  await rejection;
+  expect(run.beginNextRun()).toBeNull();
+});
+
 describe("SessionRun persistence recovery", () => {
   it("retains acknowledged startup and steering inputs, but never replays an executed run", async () => {
     const run = new SessionRun({ sessionId: "session-1", messages: [] });

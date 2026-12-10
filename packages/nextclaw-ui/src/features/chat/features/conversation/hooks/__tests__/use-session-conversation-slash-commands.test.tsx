@@ -11,7 +11,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('sonner', () => ({
-  toast: { error: vi.fn(), success: vi.fn() },
+  toast: { error: vi.fn(), success: vi.fn(), info: vi.fn() },
 }));
 
 vi.mock('@/shared/lib/api', () => ({
@@ -25,6 +25,13 @@ vi.mock('@/features/chat/components/providers/chat-presenter.provider', () => ({
 }));
 
 describe('useSessionConversationSlashCommands', () => {
+  it('reports accepted work without claiming that compaction finished', async () => {
+    mocks.compactNcpSessionContext.mockResolvedValueOnce({ compacted: false, sessionId: 'session-1', requestId: 'request-1', status: 'queued' });
+    const { result } = renderHook(() => useSessionConversationSlashCommands({ language: 'en', onSendPresetMessage: mocks.sendPresetMessage, selectedSessionKey: 'session-1' }));
+    act(() => result.current.find(entry => entry.key === 'compact-context')?.onSelect());
+    await waitFor(() => expect(toast.info).toHaveBeenCalledWith(expect.stringContaining('current step')));
+    expect(toast.success).not.toHaveBeenCalled();
+  });
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.compactNcpSessionContext.mockResolvedValue({

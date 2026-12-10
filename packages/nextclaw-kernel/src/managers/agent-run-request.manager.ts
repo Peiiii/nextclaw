@@ -510,6 +510,9 @@ export class AgentRunRequestManager {
       return;
     }
     this.observedSessionRuns.add(sessionRun);
+    sessionRun.onExecutionReady(() => {
+      if (this.started) this.startNextQueuedRun(sessionRun);
+    });
     sessionRun.onStatusChange((status) => {
       if (!this.started) return;
       this.eventBus.emit(

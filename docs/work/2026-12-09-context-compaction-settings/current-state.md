@@ -1,11 +1,16 @@
 # 压缩设置执行状态
 
-- flow: standard；task-type: feature；风险 L3（实现）/ L4（发布）；retrospective_state: completed。
-- 目标与验收：[验收契约](acceptance-contract.md)，CCS-01 至 CCS-08 全部通过，功能与正式发布完成。
+- flow: bugfix；task-type: bugfix；风险 L3（运行时/并发）/ L4（发布）；retrospective_state: pending。2026-12-10 用户追加客户故障，task-id=dt-c4a50010。
+- 当前目标：复现并修复压缩 400、运行中压缩非 JSON 500 和安全时机问题；AI 验收通过后完整发布，包含 Desktop。原 0.60.0 产品发布已完成；[验收契约](acceptance-contract.md) revision 4：CCS-11/14/15/16通过，CCS-09/10/12仍有现场/平台缺口，CCS-13未发布。此前 CCS-01 至 CCS-08 的证据仅证明原范围。
 - 唯一工作区：`/Users/peiwang/.codex/worktrees/context-compaction-settings/nextbot`；分支 `codex/context-compaction-settings`；基线 `20a87b219ea12e311da07e1bf93f50225dcf605a`。
 - 源区两份任务设计已核对迁移并撤回，其它 WIP 保留。恢复备份：`/tmp/nextclaw-context-compaction-settings-20261209`。
 - design-review: passed（单代理，2026-12-09）；核对原始需求、全局/会话/UI/CLI路径、超时和恢复。细化：会话继承用 null tombstone 更新单键，避免覆盖整个 metadata；当前模型目录只提供 ID，不能虚构已知容量，按运行预算估算并披露。
-- 当前阶段：completed（2026-12-10）。实现、功能验收和单代理实现 Review 通过；NPM 0.60.0 已发布并完成空缓存安装后 CLI/UI 与标准 launcher 验收，真实供应商摘要验证通过。原 parent attempt 4 于 02:03 全部成功，包含稳定 Runtime 和旧版升级；最终文档部署 48369457973 success，线上双语说明与 JSON/CORS 回读通过。所有新增/移动路径已 preflight；独立 node_modules。
+- 当前阶段：validation（2026-12-10 21:54 CST）。正式 0.59.11 与候选使用同一 CC-001 fixture，旧版 failed/sourceTruncated=true，原句与 #74 相同；候选 compressed/sourceTruncated=false。CC-003 同一 30 秒 SDK/35 秒真实本地 HTTP 供应商：旧版 30008ms 超时但后端完成，候选 60ms 确认接收、35192ms 压缩完成。仅 macOS 包级重放，不能冒充客户私有 journal、真实供应商或 Windows 安装验收。
+- 用户纠偏已落实：中文 token 低估和无效预算500仅为相邻实验，没有客户现场前提，撤回其自适应重试和通用500包装，不能计入修复。截图500仍待复现，已请求对应服务端异常；当前正常 busy 在两版均为 JSON409。不能靠其它实验或测试总数关闭 CCS-09/13。
+- 执行顺序：①已证实 source cap/可用摘要误判；②原 metadata CAS + Native 安全 hook/idle drain/排他执行，显式异步 SDK/UI，保留旧同步合同；③实际 API/UI、取消/冷恢复、Review 与客户500现场定位；④Required验收全部通过后完整发版/安装升级。原 0.60.0 不重复上传，本轮无发布 dispatch。
+- 长期回归机制：见[压缩测试集](../../testing/context-compaction-cases.md)，CC-001 至 CC-008。每种新失效机制登记并保存修前/修后同例证据；快集73项通过/2.14秒，慢35秒包级对照通过，90秒 deadline 证据复用，现场/平台另列；不新增测试平台。匹配8包 tsc、SDK5/路由7/UI6项通过，最终Review与界面验收尚未完成。
+- 22:07 CST：回归机制单独提交为 `b3bcb0eee`，产品修复仍在本 worktree 待整体交付。真实浏览器 `/compact` 按回车执行后202接收，运行/完成状态刷新保留，pageerror=0，36.0秒；此前点击只选命令但未按提示回车属于验收脚本错误，已修正，不是产品故障。UI scoped20项、divider压缩专例1项通过；额外运行未修改的 conversation-content 全文件时，另有两条滚动padding/icon用例失败，未将其假称通过或混入本批修复。最终包级CC-003复验35ms接收、35142ms完成。500现场仍未补齐；无新发布。
+- 22:17 CST：公共harness+真实journal冷重载验证queued/running两种既存请求槽：沿同requestId完成、终态清除自身字段、仅一个compressed检查点、会话要求和无关metadata保留。先等待metadata终态再关闭，不将检查点事件误当整个异步命令已结束；该验收不是强杀进程或Windows证据。实现审查已覆盖CAS/执行互斥/末轮hook/恢复与同步兼容，已复现修复子集未发现未关闭代码缺陷；整体发布Review仍因客户400/500现场和安装验收缺口未通过。中英文说明及patch changeset已准备，docs i18n 182页对照通过。
 - 证据目录：`/tmp/nextclaw-context-compaction-settings-20261209`（browser-receipt.json、截图、隔离 runtime 验收脚本）；定向检查日志为 `/tmp/nextclaw-compaction-*`。关键结果已登记交付记录与验收契约。
 - 远程 master 已集成功能提交 `b2cf6f9d3c988a073a83a044c2b6e44190801fe9`。官方有效 parent run：48349070289，target=product，同 SHA prepare：48348796352。首次输入错误 expected_head 的 run 48348928575 在发布前首门失败，无包上传，已按正确 SHA 接续。
 - 初次 parent 因 npm whoami 401 停在上传前，认证问题已由 AI 在授权范围内解决，用户无需更新凭据。
@@ -14,5 +19,5 @@
 - 正式发布后中英文笔记的待发布提示已移除，GitHub Release 为双语正文与本版本说明链接。稳定清单及四平台资产身份正确；公开 darwin-arm64 清单回读为 0.60.0，hostKind=npm-runtime-bundle、minimumLauncherVersion=0.18.11，签名字段存在。CONTENT_PENDING 仅为夜间静默期社交内容，不影响核心稳定发布。
 - 正式 NPM 0.60.0 预览 `http://127.0.0.1:19175/context-compaction` 可操作，会话数据隔离、模型与全局设置共用正常用户配置；旧受控供应商预览已停止。真实模型 10.4 秒完成，保留失败参数与尚未执行事项，用户配置未改。
 - 主线 reconcile 已执行：远程 master 完整包含实现、说明与发布恢复修复；主工作区有原用户 tracked WIP，状态 LOCAL_WORKTREE_RETRYING，单例 worker PID 41129 接管，未 stash/reset/rebase 或覆盖用户改动。任务 worktree 仍供该 worker 使用，因此保留，非用户待办。
-- retrospective_decision: updated-existing-owners；将真实恢复缺口修入 Release Recovery/Pages 原 owner，并用 31 项行为/产物测试验证；已有低 token 方法足够，不追加规则或独立发布框架。parent_status=ready-for-completion-check，核心完成门已逐项通过。
-- 发布范围：常规 stable（NPM + runtime/product closure +适用文档），不含 Desktop 安装包。
+- 历史 retrospective_decision: updated-existing-owners；0.60.0 已修复原 Release Recovery/Pages owner，并用 31 项行为/产物测试验证。本轮复盘待新的修复和完整交付结束后判断。
+- 本轮发布范围：通过验收的修复版本，NPM + Runtime + Desktop 安装包/更新通道/APT +适用说明；不以旧 target=product 的完成替代全平台完成。机械验证与等待交由确定性程序，AI 不反复扫描。

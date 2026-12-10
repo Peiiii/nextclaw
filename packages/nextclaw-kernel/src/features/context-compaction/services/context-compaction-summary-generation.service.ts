@@ -69,7 +69,7 @@ export class ContextCompactionSummaryGenerationService {
     let providerUsage: Record<string, number> = {};
     let summary = "";
     let failure: string | undefined;
-    let sourceTruncated = false;
+    let fittedInput: ReturnType<typeof fitContextCompactionSummaryInput> | undefined;
     const controller = new AbortController();
     const abort = () => controller.abort(signal?.reason);
     signal?.addEventListener("abort", abort, { once: true });
@@ -77,12 +77,12 @@ export class ContextCompactionSummaryGenerationService {
     try {
       if (!this.providerManager) throw new Error("Summary provider unavailable");
       let messages: Record<string, unknown>[];
-      try { const fitted = fitContextCompactionSummaryInput({
+      try { fittedInput = fitContextCompactionSummaryInput({
         maxInputTokens: maxInputTokens, messages: sourceMessages,
-        sourceMaxChars: Math.min(512 * 1024, maxInputTokens * 3),
+        sourceMaxChars: maxInputTokens * 3,
         targetSummaryTokens: targetSummaryTokens,
         instructions: instructions,
-      }); messages = fitted.messages; sourceTruncated = fitted.sourceTruncated;
+      }); messages = fittedInput.messages;
       } catch (error) { throw new UnusableCompactionSummary(error instanceof Error ? error.message : String(error)); }
       inputTokens = estimateInputTokens(messages);
       attemptCount = 1;
@@ -129,11 +129,14 @@ export class ContextCompactionSummaryGenerationService {
     }
     signal?.throwIfAborted();
     return { summary, diagnostics: {
-      attemptCount, degraded: failure !== undefined || sourceTruncated, finishReason, sourceTruncated,
+      attemptCount, degraded: failure !== undefined || fittedInput?.sourceTruncated === true, finishReason,
+      sourceTruncated: fittedInput?.sourceTruncated ?? false,
       installedSummaryTokens: estimateInputTokens(summary), providerInputTokens: inputTokens,
       providerMaxOutputTokens: maxTokens, providerUsage, rawSummaryTokens,
       recovery: failure ? "deterministic-recent-context" : "provider-summary",
       targetSummaryTokens: targetSummaryTokens, sourceBatchCount: 1,
+      sourceMaxChars: maxInputTokens * 3, serializedSourceChars: fittedInput?.serializedSourceChars ?? 0,
+      estimatedFixedPromptTokens: fittedInput?.estimatedFixedPromptTokens ?? 0, providerInputTokenLimit: maxInputTokens,
       ...(failure ? { failure } : {}),
     } };
   };

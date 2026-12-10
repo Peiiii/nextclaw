@@ -95,3 +95,72 @@
 - [Codex 配置](https://learn.chatgpt.com/docs/config-file/config-reference)：参考配置持久化与提示定制；供应商流式空闲超时不等同本方案的摘要阶段总时限。
 
 复盘：本次问题是将竞品可选能力聚合成需求，既有过度设计原则已足够。已在本方案收窄，不新增全局规则、Skill 或治理脚本。
+
+## 2026-12-10 客户故障修订（CCS-09 至 CCS-13）
+
+### 证据与边界
+
+用户要求先修客户反馈再完整发布；原始截图与追加授权见[交付记录](../logs/2026-12-09-context-compaction-settings/README.md#2026-12-10-客户故障与完整发布补充)。0.59.11 是这两天更新前的最新稳定基线；已安装其正式 NPM 包，与 0.60.0 用同一隔离脚本比较。
+
+两版正式包均复现：80 条中文长消息，128000 token 配置，实际 Native → LlmProviderManager → OpenAI HTTP adapter → 本地严格供应商返回 400。严格供应商使用官方 tiktoken/o200k_base，0.59.11 请求约 238775 token，0.60.0 为 237976；服务自己的字符估算没有识别溢出。独立拟合样本的输入预算 120000，实际 o200k_base 内容为 228538、cl100k_base 为 404540。真实客户模型未知，不能将此机制当成客户现场唯一根因。
+
+两版 busy 都返回 JSON 409/SESSION_BUSY，确实没有运行中手动压缩的安全衔接。两版配置 patch 都接受 contextTokens=reservedContextTokens=1000；随后同一个 compact 路由抛出预算异常，返回 text/plain 500/Internal Server Error，复现截图的错误形状。该配置前提尚未得到客户证实。错误边界、运行时机与容量恢复分别处理，不假称 busy 本身直接导致 500。
+
+证据脚本、正式安装、完整响应和严格供应商记录：`/tmp/nextclaw-compaction-failures-20261210`。官方 tokenizer 仅用于隔离验收，不添加生产 tokenizer 依赖。
+
+### 用户链路与选择
+
+1. 用户继续长任务，点击现有“压缩上下文”或 /compact。空闲时立即执行；Native 正忙时立即返回已接受，界面显示“等待当前步骤结束后压缩”，刷新仍能看到待办；当前模型/工具操作不被打断。最近安全 preflight 消费请求；若本轮即将正常结束，则结束前补处理。开始后显示正在压缩，结果由原 checkpoint 时间线呈现，失败不显示成功。
+2. 用户保持原本正确的容量设置压缩中文长历史。正常请求仍只调用一次；供应商明确拒绝输入容量时，系统在原总超时内最多再调用一次，以更小、保守的输入拟合恢复。供应商其它错误、无凭据或网络异常不归类成容量失败重试。最终失败保留此前 checkpoint 与原文，不伪造摘要。
+3. 用户取消运行、关闭请求或重启。活动运行的取消信号传到摘要请求，不安装迟到结果；已排队但尚未执行的请求不会在取消后偷偷调用模型。排队意图保存在原会话 metadata，重启后可由下一次安全入口处理；已有日志和设置无迁移。配置/存储等意外错误仍返回结构化失败和可定位诊断，不能回到 Hono 的纯文本默认 500。
+
+拒绝继续 busy=409 让用户停任务（不满足目标），也不另建后台摘要 worker、定时扫描、任务引擎或插件。拒绝加入绑定某家模型的生产 tokenizer（客户供应商未知），也不把所有摘要输入永久缩成最保守大小（不必要损失细节）。选择原有安全 hook + 单会话请求槽、明确容量拒绝后的单次保守恢复。
+
+### 单一路径与状态 owner
+
+- **SessionContextCompactionManager** 仍是命令 owner。在现有 metadata 保留一个请求槽：`context_compaction_request` 为 primitive requestId，另存 requested_at/status/run_id；使用 journal 已有 expectedMetadata CAS（仅比较 primitive）创建、claim 和清理，不靠读后无条件写。重复点击 CAS 失败后读回并复用当前请求，不能覆盖它。Native busy 返回 202，不称 compacted=true；其它 runtime 没有安全 hook 时明确保留不支持/忙碌结果。空闲直接执行并返回原 compacted=true 合同。SDK/UI 精确传播这两个结果分支。
+- **SessionRun** 仍拥有执行并发：增加仅服务手动压缩的排他操作，期间 isBusy/beginNextRun 阻止启动另一轮，释放后唤醒原调度。禁止在 SessionContextCompactionManager 再维护第二份执行 Map/轮询器。新输入可以入原队列，等待压缩释放后继续。
+- **Native runtime** 复用现有 sessions/compaction 资源。每次既有 preflight 读取会话 metadata；有排队意图时以 manual trigger 和当前 pre-run/mid-run phase 压缩，而非按自动阈值跳过。正常 RunFinished 前的包装器补处理最后一轮期间到达的请求；所有事件仍由原 SessionRun 持久化/分发。取消清理请求、不额外生成摘要。请求未执行时重启仍保留 queued；已中断 running 意图在下一个安全入口重试原意图，不能重复业务工具。
+- metadata 是待办权威；运行中以同 requestId 更新/清除，重复请求不能覆盖正在执行的请求或其它 metadata。原会话 metadata 变更事件用于 UI 刷新，不添加新的通用队列协议。手动失败仍持久化 failed/cancelled marker，原任务是否继续沿安全 runtime/budget 合同判断，不能吞掉无终态的未知异常。
+- 新请求可能恰好在最后一次 Native hook 后到达，因此创建请求的唯一 CAS winner 注册一次已有 onStatusChange 监听：转为空闲后卸载监听，再经同一命令 owner drain 当前 requestId。它与 Native hook 用 queued→running 的 CAS 争用同一请求，只有一个执行者；不增加 timer/后台扫描。取消先清理请求后才 settle，不让 idle drain 在取消后调用摘要。正常 hook 已消费时 idle 监听只清理自身。SessionManager 仅把已有 expectedMetadata 能力透传到原 metadata 写入链路，不新增 store/队列。
+- **SummaryGenerationService** 拥有容量恢复。仅识别明确的 context overflow code/已知容量报错；最多两次总调用。第二次按供应商报告的容量减去输出余量（缺数字时只缩小原输入上限）进行 UTF-8 字节安全上界拟合；保留 JSON/消息身份/已有摘要约束，不能 fit 则明确失败。Source serializer 仍是唯一截断 owner，增加可选字节上限，不在外层反复二分重序列化。两次共用一个 deadline、AbortController 和 settings 快照。attemptCount、sourceTruncated、实际 provider usage 与失败事实保持真实；只成功响应才可安装 checkpoint。
+- **HTTP/controller** 完整包围压缩入口，已知错误保留原语义，未分类错误返回 JSON 500 与稳定错误码，不伪成功、不把堆栈/凭据发给 UI。保留服务端可定位的安全诊断。所复现的无效预算是应报告的配置错误，不能通过偷偷抬高 contextTokens 掩盖。
+- **client SDK/UI** 消费 compacted=true 或 accepted/queued/running 分支；202 只显示请求已接受。会话 metadata 驱动刷新恢复和等待提示，原时间线呈现实际压缩状态。业务状态归 manager/store，hook 只连接展示，文案走中英文 i18n。
+
+### 传播与验收矩阵
+
+| 场景 | 核心证据 |
+| --- | --- |
+| 普通短历史/英文未超限 | 一次摘要调用，旧立即完成结果及设置不变 |
+| 中文长历史、正确声明容量 | 正式 adapter/严格 tokenizer 复现原 400；修后最多两次、保守请求实际 token 不超限、原配置未改 |
+| 错误容量声明/无法 fit/普通 400/断网 | 有界结束、不能误重试其它错误，failed marker 与旧 checkpoint/history 保留 |
+| 正在模型流式返回/工具运行/最后一轮结束 | POST 立即接受，安全步骤前执行一次，任务不中断/不重放工具，最终结果可见 |
+| 重复点击、新输入竞争、两会话 | 单请求槽和执行 owner，无重复摘要或跨会话污染，新输入正常排队继续 |
+| 取消、迟到响应、metadata 更新失败 | 不安装迟到结果、不执行已取消请求、不删除其它 metadata，无伪成功 |
+| 刷新、重启、旧数据无请求键 | 待办可恢复，旧会话兼容；设置、原摘要与 journal 不退化 |
+| 无效配置/未知内部异常、其它 runtime | 全链路结构化错误；没有安全 hook 的 runtime 不假称支持 |
+| 发版 | 定向回归、匹配 tsc、API/UI 实际链路与 Review 后发布修复版本，复用 0.60.0 已发布事实不覆盖；全平台 parent 关闭 Desktop 五平台/更新通道/APT/安装升级 |
+
+抽象审计：仅扩展现有命令、会话执行、Native hook、摘要拟合、SDK/UI 消费者；每个字段都有当前调用者。保留原设置/压缩/checkpoint/source/journal owner，不创建后台轮询或新的摘要引擎。tradeoff：确切 tokenizer 未知时明确容量拒绝可能多一次请求，换取普通成功路径不额外裁剪；保守恢复仍披露截断与归档恢复。plan:not-required，本轮是一条共同验收、共同发布的修复链路，执行顺序与恢复位置记现有 current-state，不拆独立交付批次。
+
+设计 Review（单代理，2026-12-10）：曾发现两个 P1 方案缺口——metadata 读后写可能覆盖并发请求、最后一轮 hook 后到达的请求可能永远等待。现已收敛到既有 primitive CAS 与 idle 状态事件 drain，覆盖重复、取消、刷新/重启及最后一轮时序；总超时和单次容量恢复不引入无限重试。公开变体传播为 kernel result → HTTP 状态/JSON → client SDK → UI，持久化只沿原 metadata record，旧数据缺键视为无请求。design-review: passed，范围为本节最小修复链路；客户历史 500 的唯一前提仍未知，不扩大结论。
+
+### Issue #74 现场补充与修订 Review
+
+新增原始来源为 [#74](https://github.com/Peiiii/nextclaw/issues/74) 与相关 [#27](https://github.com/Peiiii/nextclaw/issues/27)，详见交付记录。相同 240000/50000 的自动压缩，200 条约3500字符的中性历史（对应 5000+ journal 在已有检查点后的工作窗口）在正式 0.59.11 已复现：供应商正常返回，sourceTruncated=true，却被标 failed，用户恰好看到报告中的“Compaction source exceeded…”兜底句。这里没有模型容量拒绝，错误源是硬 source cap 与“字段缩短=失败”的策略，不能用前述中文容量恢复代替修复。
+
+有效方案补充如下，替代上文仅忙碌 Native 返回 202 的部分：
+
+- 所有 Native 手动请求（空闲和忙碌）都在持久化请求槽后立即确认 202，再由 SessionRun 所有的执行/安全步骤处理。HTTP 请求完成不取消已经接受的摘要；执行取消沿 session run/dispose 的信号。这样不让前端 30 秒请求时限与 300 秒摘要截止竞争，不全局抬高 SDK 超时，也不添加轮询任务系统。非 Native 沿自身 runtime 的已有合同，不伪称支持。
+- summary source 字符限额按本次 maxInputTokens 动态选取，去掉 512 KiB 常量硬顶；仍经过同一 serializer/完整 provider input 预算检查。明确容量拒绝的保守恢复保持最多一次，不把429、内容审核或其它400当容量错误。
+- 供应商自然结束、摘要可安装且所有 source records 被表达时，允许字段缩短的语义摘要推进检查点；真实缺失仍标记 sourceTruncated/归档恢复。删除“自动压缩仅因 sourceTruncated 就 failed”的分支；没有可用语义摘要时仍保留旧 checkpoint 并记录真实失败。不能截断安装 finishReason=length 的半成品，也不能靠强制 recovery=false 伪造恢复。
+- 恢复标记描述未恢复证据，不能单独成为无限重复压缩的触发器。对旧 recovery 的完整重压缩必须推进 coveredUntil/covered count；正常摘要后重复边界检查不再调用模型。若还有真实截断/归档证据，保留正确的旧边界；只有原有明确恢复确认或确证原始内容已恢复时才能清理，不能把“保留 marker”本身当作失败。黄金验收包含旧 recovery → 成功新 checkpoint → 重复检查/冷加载 → 工具继续执行，而不是只断言标记消失。
+- 预检超预算必须写出实际限制与数值（maxInputTokens、固定开销、source 字符/字节限制、最小身份开销），无语义摘要也保留具体 failure；禁止把正常字段裁剪说成“完整输入超限”。诊断记录 finishReason、requested output budget、raw/installed summary tokens、source volume，不把自己请求的 maxTokens 冒充供应商物理上限。
+
+新增 CCS-14/15 的矩阵覆盖：现场参数的 source cap 修前失败/修后成功、旧 recovery 及再次边界检查、length/超长输出不错误安装、显式90秒慢响应及客户端30秒后仍能获取终态、冷刷新/重启、取消和原任务继续。Review：前述已通过部分保持，异步入口扩展和 source/recovery 修订已审查，复用现有 CAS/metadata 与 deadline owner；无新的 timer、持久队列或插件，design-review: passed（revision 3）。
+
+### 客户纠偏后的复现与兼容边界（有效修订）
+
+用户明确要求不能用自行构造的相邻错误冒充客户故障。撤出本批生产修改：中文容量拒绝后的自适应重试/UTF-8 上界，以及无效配置引出的通用 JSON 500 包装。实验仅保留为排除记录，不计修复成果。客户非 JSON 500 单列待复现，需其对应服务器异常，不能用 SESSION_BUSY=409 或另一种配置异常替代。容量修复只以 #74 已精确重放的 source cap/可用摘要误判为依据。
+
+保留原同步 API/SDK 的真实外部消费者：POST 不带 mode 时及 `sessions.compactContext()` 继续等待实际完成，成功仍为 compacted=true；新 UI 使用新增 `sessions.requestContextCompaction()` 显式发送 `{mode:"async"}`，由同一命令 owner 接受、排队和执行。新异步 DTO 独立于原同步结果，旧客户端不因新返回分支误报已压缩。仅异步模式返回202；两条入口共享同一 SessionRun 排他执行、原 Native 生成/安装链路，不能维护平行摘要实现。Review：该兼容修订是保护已存在 SDK 调用，不为假想消费者添加框架；source/recovery 方案和成本分层保持，design-review: passed。

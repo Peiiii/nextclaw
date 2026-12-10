@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import type { NcpRunHandle } from "@nextclaw/ncp";
 import { SessionUserQuestionProvider, SessionUserQuestions } from "./session-user-questions";
+import { SessionConversationAlerts } from "./session-conversation-alerts";
 
 import { useAppPresenter } from "@/app/components/app-presenter-provider";
 import { ChatConversationContent } from "@/features/chat/components/conversation/chat-conversation-content";
@@ -152,44 +153,6 @@ function useSessionConversationDraftRouteState(params: {
   ]);
 }
 
-function SessionConversationAlerts({
-  inputQuery,
-}: {
-  readonly inputQuery: ReturnType<typeof useSessionConversationInputQuery>;
-}) {
-  const presenter = usePresenter();
-  const shouldShowProviderHint =
-    inputQuery.isProviderStateResolved && inputQuery.modelOptions.length === 0;
-  const sessionTypeUnavailableMessage =
-    inputQuery.sessionTypeState.sessionTypeUnavailableMessage?.trim() || null;
-
-  return (
-    <>
-      {shouldShowProviderHint ? (
-        <div className="px-4 py-2.5 border-b border-amber-200/70 bg-amber-50/70 flex items-center justify-between gap-3 shrink-0 sm:px-5">
-          <span className="text-xs text-amber-800">
-            {t("chatModelNoOptions")}
-          </span>
-          <button
-            type="button"
-            onClick={presenter.chatUiManager.goToProviders}
-            className="text-xs font-semibold text-amber-900 underline-offset-2 hover:underline"
-          >
-            {t("chatGoConfigureProvider")}
-          </button>
-        </div>
-      ) : null}
-      {inputQuery.sessionTypeState.sessionTypeUnavailable &&
-      sessionTypeUnavailableMessage ? (
-        <div className="px-4 py-2.5 border-b border-amber-200/70 bg-amber-50/70 shrink-0 sm:px-5">
-          <span className="text-xs text-amber-800">
-            {sessionTypeUnavailableMessage}
-          </span>
-        </div>
-      ) : null}
-    </>
-  );
-}
 
 export function SessionConversationArea(props: SessionConversationAreaProps) {
   const {
@@ -369,6 +332,9 @@ export function SessionConversationArea(props: SessionConversationAreaProps) {
     [agent.snapshot.contextWindow],
   );
   const { selectedSession } = inputQuery;
+  const isContextCompacting = inputQuery.compactionRequest
+    ? inputQuery.compactionRequest.status === "running"
+    : Boolean(sessionKey && compactingSessionIds.has(sessionKey));
   const conversationFailureMessage =
     inputSnapshot.sendError?.trim() ||
     lastSendError?.trim() ||
@@ -449,12 +415,10 @@ export function SessionConversationArea(props: SessionConversationAreaProps) {
         historyError={agent.historyError}
         isHistoryLoading={agent.isHydrating}
         isLoadingPreviousMessages={agent.isLoadingPreviousMessages}
-        isSending={controller.isSending}
+        isSending={controller.isSending && !isContextCompacting}
         canContinue={controller.canContinue}
         messageActionsDisabled={controller.isSending || isRuntimeBlocked}
-        isContextCompacting={Boolean(
-          sessionKey && compactingSessionIds.has(sessionKey),
-        )}
+        isContextCompacting={isContextCompacting}
         bottomSlot={showWelcome ? null : conversationFailureSlot}
         messages={conversationMessages}
         messageDetailStates={agent.messageDetailStates}

@@ -162,6 +162,8 @@ The context-window indicator separates system and tools, conversation content, o
 
 You can also use `/compact` to compact earlier context on demand. For both automatic and manual compaction, keep critical paths, final criteria, and non-editable boundaries explicit near the work that depends on them.
 
+In Native sessions, `/compact` first confirms receipt. If a task is running, compaction waits until the current step finishes, so you do not need to stop the task. Receipt does not mean compaction succeeded: check the completed or failed state in the conversation. Waiting, running, and final states remain visible after refreshing. Slow-provider summaries can continue on the server beyond the page request's 30-second wait limit. Source capacity scales with the configured context budget and remains subject to the complete input budget.
+
 ## When conversation history cannot be saved
 
 If conversation history cannot be written, the affected run stops and reports a storage error instead of continuing to produce replies that exist only in memory. Accepted inputs that have not executed remain queued in the current process; other healthy sessions remain usable. Diagnostics retain the first underlying error, failure stage, and rollback result without repeatedly flooding the log. Catalog or preview failures after the source was saved are reported separately and do not lock the session.

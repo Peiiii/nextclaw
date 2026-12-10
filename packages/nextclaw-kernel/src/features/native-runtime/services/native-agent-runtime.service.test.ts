@@ -1,10 +1,77 @@
 import { describe, expect, it, vi } from "vitest";
-import { NcpEventType, type NcpLLMApi, type NcpLLMApiInput } from "@nextclaw/ncp";
+import { NcpEventType, type NcpLLMApi, type NcpLLMApiInput, type NcpMessage } from "@nextclaw/ncp";
+import { AgentRunContextCompactionManager } from "@kernel/managers/agent-run-context-compaction.manager.js";
+import { SessionContextCompactionManager } from "@kernel/managers/session-context-compaction.manager.js";
 import { SessionRun } from "@kernel/managers/session-run.manager.js";
 import type { AgentRunSession } from "@kernel/types/session.types.js";
 import { createNativeAgentRuntimeRegistration } from "./native-agent-runtime.service.js";
 
 describe("shared native runtime composition", () => {
+  it.each(["tool", "last-round", "cancel"] as const)("serializes a requested compaction at the %s boundary without replaying tools", async scenario => {
+    const session: AgentRunSession = { sessionId: `deferred-${scenario}`, agentRuntimeId: "native", workingDir: "/", metadata: {} };
+    const messages: NcpMessage[] = Array.from({ length: 12 }, (_, index) => ({ id: `history-${index}`, sessionId: session.sessionId,
+      role: index === 11 ? "user" : "assistant", status: "final", timestamp: new Date(Date.UTC(2026, 11, 9, 0, index)).toISOString(),
+      parts: [{ type: "text", text: `Verified observation ${index}. ${"evidence ".repeat(100)}` }] }));
+    const sessionRun = new SessionRun({ sessionId: session.sessionId, messages });
+    sessionRun.enqueueRequest({ message: messages.at(-1) } as never, session);
+    const active = sessionRun.beginNextRun()!;
+    let enter!: () => void;
+    let release!: () => void;
+    const entered = new Promise<void>(resolve => { enter = resolve; });
+    const held = new Promise<void>(resolve => { release = resolve; });
+    let rounds = 0;
+    let toolCalls = 0;
+    let summaries = 0;
+    const order: string[] = [];
+    const sessions = {
+      getAgentRunSession: async () => structuredClone(session),
+      getSession: async () => ({ sessionId: session.sessionId, metadata: structuredClone(session.metadata) }),
+      updateSessionMetadata: async (_id: string, patch: Record<string, unknown>, expected?: Record<string, unknown>) => {
+        if (expected && Object.entries(expected).some(([key, value]) => session.metadata[key] !== value)) return false;
+        session.metadata = { ...session.metadata, ...structuredClone(patch) };
+        return true;
+      },
+    };
+    const agents = { getDefaultAgentId: () => "main", resolveAgentProfile: () => ({ contextTokens: 200_000, reservedContextTokens: 10_000 }),
+      resolveAgentProfileForRun: () => ({ contextTokens: 200_000, reservedContextTokens: 10_000 }) };
+    const compaction = new AgentRunContextCompactionManager(agents, { chat: async () => {
+      summaries++; order.push("compact");
+      return { content: "Verified earlier observations and completed read are retained. Finish the pending report.", finishReason: "stop", usage: {} };
+    } });
+    const models: NcpLLMApi = { generate: async function* () {
+      rounds++; order.push(`model-${rounds}`);
+      if (scenario !== "last-round" && rounds === 1) {
+        yield { id: "reply-tool", choices: [{ index: 0, delta: { role: "assistant", tool_calls: [{ index: 0, id: "read-once", type: "function", function: { name: "read_once", arguments: "{}" } }] }, finish_reason: "tool_calls" }] };
+      } else {
+        if (scenario === "last-round") { enter(); await held; }
+        yield { id: "reply-final", choices: [{ index: 0, delta: { role: "assistant", content: "Report complete." }, finish_reason: "stop" }] };
+      }
+    } };
+    const registration = createNativeAgentRuntimeRegistration({ models, agents, sessions, compaction, config: { getDefaultModel: () => "test" } });
+    const runtime = registration.createRuntime({ entry: { id: "native", type: "native", label: "Native" }, session, sessionRun });
+    const commands = new SessionContextCompactionManager({ getOrCreate: () => runtime } as never, { emit: () => {} } as never,
+      sessions as never, { getSessionRun: () => sessionRun } as never);
+    const execution = (async () => {
+      try {
+        for await (const _event of runtime.run({ agentId: "main", runId: active.runId, runtimeId: "native", model: "test", requestedModel: null }, {
+          session, sessionRun, contextBlocks: [], initialMessages: messages, signal: active.signal,
+          tools: [{ name: "read_once", description: "Read a fixture once", parameters: { type: "object", properties: {} }, execute: async () => { toolCalls++; enter(); await held; return "Verified read completed."; } }],
+        })) { /* Runtime applies every event through the real SessionRun. */ }
+      } finally { sessionRun.settleRun(active.runId); }
+    })();
+    await entered;
+    const accepted = await Promise.all([commands.request(session.sessionId), commands.request(session.sessionId)]);
+    expect(accepted[0]).toMatchObject({ compacted: false, status: "queued" });
+    expect(accepted[1]).toMatchObject({ compacted: false, requestId: accepted[0].compacted ? "unexpected" : accepted[0].requestId });
+    expect(summaries).toBe(0);
+    if (scenario === "cancel") sessionRun.abortRun(active.runId, { code: "abort-error", message: "User cancelled" });
+    release(); await execution;
+    expect(summaries).toBe(scenario === "cancel" ? 0 : 1);
+    expect(toolCalls).toBe(scenario === "last-round" ? 0 : 1);
+    expect(session.metadata.context_compaction_request).toBeNull();
+    if (scenario === "tool") expect(order.indexOf("compact")).toBeLessThan(order.indexOf("model-2"));
+    if (scenario !== "cancel") expect(sessionRun.getSnapshot().messages.some(message => message.metadata?.checkpoint?.status === "compressed")).toBe(true);
+  });
   it.each(["archived-session", "new-session-large-result", "message-count-pressure"] as const)("continues real tool dispatch for %s", async (scenario) => {
     const session: AgentRunSession = { sessionId: "session", agentRuntimeId: "native", workingDir: "/", metadata: {} };
     const sessionRun = new SessionRun({ sessionId: session.sessionId, messages: [

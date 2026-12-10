@@ -26,8 +26,9 @@ export function useSessionConversationSlashCommands(params: {
     compactingSessionIdsRef.current.add(sessionId);
     onContextCompactingChange?.(sessionId, true);
     try {
-      await compactNcpSessionContext(sessionId);
-      toast.success(t('chatSlashCommandCompactContextSuccess', language));
+      const result = await compactNcpSessionContext(sessionId);
+      if (result.compacted) toast.success(t('chatSlashCommandCompactContextSuccess', language));
+      else toast.info(t(result.status === 'queued' ? 'chatSlashCommandCompactContextQueued' : 'chatContextCompactionRunning', language));
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       toast.error(`${t('chatSlashCommandCompactContextFailed', language)}: ${message}`);

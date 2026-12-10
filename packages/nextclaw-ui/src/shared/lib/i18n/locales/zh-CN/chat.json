@@ -398,6 +398,8 @@
   "chatSlashCommandCompactContextDescription": "总结较早的消息，为当前会话释放上下文空间。",
   "chatSlashCommandCompactContextDetail": "保留最近一轮和当前任务，供后续继续处理。",
   "chatSlashCommandCompactContextSuccess": "上下文已压缩",
+  "chatSlashCommandCompactContextQueued": "已请求压缩，将在当前步骤结束后执行。",
+  "chatContextCompactionRunning": "正在压缩上下文…",
   "chatSlashCommandCompactContextFailed": "无法压缩上下文",
   "chatSlashCommandUpdateSessionTitleTitle": "更新会话标题",
   "chatSlashCommandUpdateSessionTitleDescription": "让 AI 根据当前会话内容生成简洁标题并完成更新。",

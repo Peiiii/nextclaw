@@ -32,11 +32,11 @@ function buildSummaryProviderMessages(params: {
   sourceMaxChars: number;
   targetSummaryTokens: number;
   instructions?: string;
-}): { messages: Record<string, unknown>[]; sourceTruncated: boolean } {
+}): { messages: Record<string, unknown>[]; sourceTruncated: boolean; serializedSourceChars: number } {
   const { essentialOnly, messages, sourceMaxChars, targetSummaryTokens } = params;
   let sourceTruncated = false;
   const source = stringifyCompactionSource(messages, sourceMaxChars, truncated => { sourceTruncated = truncated; });
-  return { sourceTruncated, messages: [
+  return { sourceTruncated, serializedSourceChars: source.length, messages: [
     {
       role: "system",
       content: essentialOnly
@@ -66,7 +66,7 @@ export function fitContextCompactionSummaryInput(params: {
   targetSummaryTokens: number;
   sourceMaxChars?: number;
   instructions?: string;
-}): { messages: Record<string, unknown>[]; sourceTruncated: boolean } {
+}): { messages: Record<string, unknown>[]; sourceTruncated: boolean; serializedSourceChars: number; estimatedFixedPromptTokens: number } {
   const {
     essentialOnly = false,
     maxInputTokens,
@@ -85,7 +85,7 @@ export function fitContextCompactionSummaryInput(params: {
   const fixedTokens = estimateInputTokens(empty.messages);
   if (fixedTokens > maxInputTokens) {
     throw new Error(
-      `Context compaction summary prompt needs more than ${maxInputTokens} input tokens. Increase the agent contextTokens setting.`,
+      `Context compaction summary prompt cannot fit: fixedTokens=${fixedTokens}, maxInputTokens=${maxInputTokens}.`,
     );
   }
   // Allocate conservatively once. The source owner already fits strings; a second
@@ -93,7 +93,7 @@ export function fitContextCompactionSummaryInput(params: {
   const fitted = buildSummaryProviderMessages({ essentialOnly, messages, targetSummaryTokens, instructions,
     sourceMaxChars: Math.min(sourceMaxChars, Math.max(0, (maxInputTokens - fixedTokens - 8) * 3)) });
   if (estimateInputTokens(fitted.messages) > maxInputTokens) throw new Error("Compaction source cannot fit without dropping message identities.");
-  return fitted;
+  return { ...fitted, estimatedFixedPromptTokens: fixedTokens };
 }
 
 export function normalizeContextCompactionSummary(content: string): string {

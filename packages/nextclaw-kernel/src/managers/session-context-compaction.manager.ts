@@ -3,7 +3,7 @@ import { eventKeys } from "@nextclaw/shared";
 import type { ContextCompactionCheckpoint } from "@nextclaw/core";
 import { NcpEventType } from "@nextclaw/ncp";
 import type { AgentRuntimeManager } from "@kernel/managers/agent-runtime.manager.js";
-import type { SessionRunManager } from "@kernel/managers/session-run.manager.js";
+import type { SessionRun, SessionRunManager } from "@kernel/managers/session-run.manager.js";
 import type { SessionManager } from "@kernel/managers/session.manager.js";
 import { ContextCompactionSettingsSchema, CONTEXT_COMPACTION_INSTRUCTIONS_KEY, type ContextCompactionSettings } from "@nextclaw/core";
 import type { ConfigManager } from "./config.manager.js";
@@ -37,6 +37,34 @@ export type SessionContextCompactionResult = {
   compacted: true;
   sessionId: string;
 };
+export type SessionContextCompactionRequestResult = SessionContextCompactionResult
+  | { compacted: false; sessionId: string; requestId: string; status: "queued" | "running" };
+
+export const SESSION_COMPACTION_REQUEST = {
+  id: "context_compaction_request", status: "context_compaction_status",
+  requestedAt: "context_compaction_requested_at", runId: "context_compaction_run_id", failure: "context_compaction_failure",
+} as const;
+
+export type PendingSessionCompaction = { id: string; status: "queued" | "running"; runId: string | null };
+
+export function readPendingSessionCompaction(metadata: Record<string, unknown> = {}): PendingSessionCompaction | null {
+  const id = metadata[SESSION_COMPACTION_REQUEST.id];
+  const status = metadata[SESSION_COMPACTION_REQUEST.status];
+  const runId = metadata[SESSION_COMPACTION_REQUEST.runId];
+  return typeof id === "string" && (status === "queued" || status === "running")
+    ? { id, status, runId: typeof runId === "string" ? runId : null } : null;
+}
+
+/** Uses the existing journal's primitive CAS; every consumer claims the same durable slot. */
+export function updateSessionCompactionRequest(
+  sessions: Pick<SessionManager, "updateSessionMetadata">, sessionId: string,
+  request: PendingSessionCompaction, status: "running" | "failed" | null, failure?: string,
+): Promise<boolean> {
+  return sessions.updateSessionMetadata(sessionId, status === null
+    ? Object.fromEntries(Object.values(SESSION_COMPACTION_REQUEST).map(key => [key, null]))
+    : { [SESSION_COMPACTION_REQUEST.status]: status, [SESSION_COMPACTION_REQUEST.failure]: failure ?? null },
+  { [SESSION_COMPACTION_REQUEST.id]: request.id, [SESSION_COMPACTION_REQUEST.status]: request.status });
+}
 
 export type ContextCompactionSettingsView = {
   settings: ContextCompactionSettings;
@@ -118,8 +146,19 @@ export class SessionContextCompactionManager {
   };
 
   compact = async (
-    requestedSessionId: string,
+    requestedSessionId: string, signal?: AbortSignal,
   ): Promise<SessionContextCompactionResult> => {
+    const sessionId = requestedSessionId.trim();
+    if (!(await this.sessionManager.getSession(sessionId))) throw new SessionContextCompactionError("SESSION_NOT_FOUND", `Session not found: ${sessionId}`);
+    const sessionRun = this.sessionRunManager.getSessionRun(sessionId) ?? await this.sessionRunManager.createSessionRun(sessionId);
+    if (sessionRun.isBusy()) throw new SessionContextCompactionError("SESSION_BUSY", `Session is running: ${sessionId}`);
+    return sessionRun.runContextCompaction(maintenanceSignal => this.compactNow(sessionId, sessionRun,
+      signal ? AbortSignal.any([signal, maintenanceSignal]) : maintenanceSignal));
+  };
+
+  request = async (
+    requestedSessionId: string,
+  ): Promise<SessionContextCompactionRequestResult> => {
     const sessionId = requestedSessionId.trim();
     const summary = sessionId
       ? await this.sessionManager.getSession(sessionId)
@@ -133,12 +172,68 @@ export class SessionContextCompactionManager {
     const sessionRun =
       this.sessionRunManager.getSessionRun(sessionId) ??
       (await this.sessionRunManager.createSessionRun(sessionId));
-    if (sessionRun.isRunning()) {
-      throw new SessionContextCompactionError(
+    if ((summary.metadata?.agentRuntimeId ?? DEFAULT_AGENT_RUNTIME_ENTRY_ID) !== DEFAULT_AGENT_RUNTIME_ENTRY_ID) {
+      if (sessionRun.isBusy()) throw new SessionContextCompactionError(
         "SESSION_BUSY",
         `Session is running: ${sessionId}`,
       );
     }
+    const current = readPendingSessionCompaction(summary.metadata);
+    const request = current ?? { id: crypto.randomUUID(), status: "queued" as const, runId: sessionRun.getActiveRunId() };
+    if (!current) {
+      const stored = await this.sessionManager.updateSessionMetadata(sessionId, {
+        [SESSION_COMPACTION_REQUEST.id]: request.id, [SESSION_COMPACTION_REQUEST.status]: request.status,
+        [SESSION_COMPACTION_REQUEST.requestedAt]: new Date().toISOString(), [SESSION_COMPACTION_REQUEST.runId]: request.runId,
+        [SESSION_COMPACTION_REQUEST.failure]: null,
+      }, { [SESSION_COMPACTION_REQUEST.id]: summary.metadata?.[SESSION_COMPACTION_REQUEST.id] });
+      if (!stored) {
+        const latest = readPendingSessionCompaction((await this.sessionManager.getSession(sessionId))?.metadata);
+        if (latest) return { compacted: false, sessionId, requestId: latest.id, status: latest.status };
+        throw new SessionContextCompactionError("SESSION_BUSY", "Compaction request changed; retry with the current session state.");
+      }
+      if (sessionRun.isBusy()) { const unsubscribe = sessionRun.onStatusChange(status => {
+        if (status !== "idle") return;
+        unsubscribe();
+        void this.executeRequest(sessionId, sessionRun, request).catch(error => {
+          console.warn("Deferred context compaction failed", { sessionId, name: error instanceof Error ? error.name : "UnknownError" });
+        });
+      }); }
+    }
+    if (sessionRun.isBusy()) return { compacted: false, sessionId, requestId: request.id, status: request.status };
+    // Acceptance ends the HTTP request; the session execution owner owns the work.
+    void this.executeRequest(sessionId, sessionRun, request).catch(error => {
+      console.warn("Accepted context compaction failed", { sessionId, name: error instanceof Error ? error.name : "UnknownError" });
+    });
+    return { compacted: false, sessionId, requestId: request.id, status: "running" };
+  };
+
+  private executeRequest = async (
+    sessionId: string, sessionRun: SessionRun,
+    request: PendingSessionCompaction, signal?: AbortSignal,
+  ): Promise<SessionContextCompactionRequestResult> => {
+    if (sessionRun.isBusy()) return { compacted: false, sessionId, requestId: request.id, status: request.status };
+    return sessionRun.runContextCompaction(async maintenanceSignal => {
+      const operationSignal = signal ? AbortSignal.any([signal, maintenanceSignal]) : maintenanceSignal;
+      if (!(await updateSessionCompactionRequest(this.sessionManager, sessionId, request, "running"))) {
+        return { compacted: false, sessionId, requestId: request.id, status: "running" };
+      }
+      const claimed = { ...request, status: "running" as const };
+      try {
+        operationSignal.throwIfAborted();
+        const result = await this.compactNow(sessionId, sessionRun, operationSignal);
+        await updateSessionCompactionRequest(this.sessionManager, sessionId, claimed, null);
+        return result;
+      } catch (error) {
+        await updateSessionCompactionRequest(this.sessionManager, sessionId, claimed, operationSignal.aborted ? null : "failed",
+          error instanceof Error ? error.message : "Context compaction failed");
+        throw error;
+      }
+    });
+  };
+
+  private compactNow = async (
+    sessionId: string, sessionRun: SessionRun, signal?: AbortSignal,
+  ): Promise<SessionContextCompactionResult> => {
     const session = await this.sessionManager.getAgentRunSession(sessionId);
     const runtime = this.agentRuntimeManager.getOrCreate({
       agentRuntimeId: session.agentRuntimeId,
@@ -151,7 +246,8 @@ export class SessionContextCompactionManager {
         `Agent runtime does not support context compaction: ${session.agentRuntimeId}`,
       );
     }
-    const result = await runtime.compactContext({ session, sessionRun });
+    const result = await runtime.compactContext({ session, sessionRun, signal });
+    signal?.throwIfAborted();
     if (!result.supported) {
       throw new SessionContextCompactionError(
         "CONTEXT_COMPACTION_UNSUPPORTED",

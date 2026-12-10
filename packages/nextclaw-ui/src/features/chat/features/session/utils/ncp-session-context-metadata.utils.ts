@@ -23,6 +23,15 @@ function readBoolean(value: unknown): boolean {
   return value === true;
 }
 
+export function readSessionCompactionRequest(metadata: Record<string, unknown> | null | undefined): {
+  status: 'queued' | 'running' | 'failed'; failure: string | null;
+} | null {
+  if (typeof metadata?.context_compaction_request !== 'string') return null;
+  const status = metadata.context_compaction_status;
+  if (status !== 'queued' && status !== 'running' && status !== 'failed') return null;
+  return { status, failure: readOptionalString(metadata.context_compaction_failure) };
+}
+
 export function readNcpContextWindowValue(value: unknown): SessionContextWindowView | null {
   const rawContextWindow = value;
   if (!rawContextWindow || typeof rawContextWindow !== 'object' || Array.isArray(rawContextWindow)) {

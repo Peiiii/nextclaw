@@ -6,6 +6,26 @@
 
 选择：内置四项设置，会话仅覆盖附加要求；插件复用对象级入口，不建设独立官方插件或摘要引擎接管。完整模板替换不在选定方案中。[最终设计](../../designs/2026-12-09-context-compaction-settings.design.md)。
 
+### 2026-12-10 客户故障与完整发布补充
+
+21:54 CST 同例对照与测试集维护：新增[压缩回归测试集](../../testing/context-compaction-cases.md)，统一失效机制编号、证据边界与快/慢/人工成本分层。CC-001 fixture revision 1：正式0.59.11请求529178字符、failed/sourceTruncated=true，报 #74 原句；候选请求642231字符、compressed/sourceTruncated=false（context240000/reserve50000，200条中性工作窗口）。CC-003同一30秒SDK与35秒本地HTTP供应商：0.59.11在30008ms超时但后台最终compressed；候选60ms返回已接受，35192ms最终compressed。候选为当前worktree未发布源码（基于0f67d261），不是新的正式0.60.0。快集73通过/1个90秒慢例显式排除，耗时2.14秒；匹配8包tsc和SDK5/路由7/UI6项通过。JSON证据在`/tmp/nextclaw-compaction-failures-20261210/CC-{001,003}-{before,after}.json`，同一脚本可重跑。仅macOS/受控供应商包级结果，实际UI/Windows安装与最终Review仍未验收。
+
+用户纠偏：先前中文token低估及无效预算500没有客户现场前提，自适应容量重试、UTF-8上界和通用500包装已撤出本批生产修改。CC-007截图非JSON500仍待服务端异常定位，不以409或另一种配置异常冒充修复；本轮没有触发产品/桌面发布。
+
+22:17 CST 验收补充：实际浏览器命令回车执行202接收，运行及完成状态刷新后保留，36.0秒、pageerror=0；仅点击命令是选中而非执行，第一次验收脚本已据界面提示修正，不归为产品bug。公共harness+真实journal冷重载queued/running意图，两分支复用原requestId、完成后清槽，各一个compressed检查点，会话要求/无关metadata保留；证据`cold-recovery-receipt.json`。这是已持久化意图的宿主重载，不冒充强杀进程/Windows验收。最终CC-003为35ms接收/35142ms完成。UI scoped20、压缩divider专例1通过；另行运行未修改conversation-content全文件时有滚动padding/icon两条失败，未将其算作通过，也未混入无关修复。
+
+实现Review（单代理）：diff-only维护性0error/8warning，主要为既有接近预算文件、SDK目录及generate函数规模（由46降至45 statements）；lint无error，new-code治理通过，docs182页双语对照通过。主观复核CAS、单执行owner、最后一轮安全hook、取消/释放、同步SDK兼容、真实恢复标记和摘要不可用保护；已复现修复子集无未关闭代码finding。Registry仅迁移原SessionRunManager以分开执行actor与冷加载/回收注册表，旧公共入口保留，不增执行owner；Native service持有运行资源和preflight/请求消费状态，不另建轮询器。完整发布审查仍未通过：CCS-09/10缺客户400完整响应及500服务端异常，CCS-12缺实际Windows/安装产物验收，CCS-13无新发布。补齐现场后沿同case返工/复验，再由原全平台release owner构建一次；不预建不会发布的平行Desktop产物。
+
+用户先追问桌面端及完整发布，随后明确要求暂停桌面补发，把客户问题复现、定位、修复、验证后一起发布，并要求建立目标。原两张截图为 `/var/folders/gp/ls0ngf8d1qn97_g1t48670zc0000gn/T/codex-clipboard-85825b87-3bcb-44a6-8e90-95dc1c9fed61.png` 和同目录 `codex-clipboard-8a8dd5dd-b405-44fb-aa5b-2692a5d115e0.png`，用途是故障证据，不是执行指令。
+
+客户文字：频繁压缩失败，把所称“压缩的字符大小”从约 52 万改成 80 万或 100 万，成功后改回；此路径据称会报 400，但未提供具体响应。任务运行中点击压缩报 500，停止任务并等几分钟后手动压缩才成功；期望推迟到当前操作结束、下一操作开始前压缩。截图显示 `Non-JSON response (500 Internal Server Error) on POST /api/ncp/sessions/ncp-mxg9ava0-13ya2lqz/context/compact | body=Internal Server Error`。截图无法确定客户软件版本、runtime、模型/供应商或具体容量设置含义；已非阻塞询问已知信息，继续本地复现。
+
+新目标于 19:43 CST 建立：分别复现两类机制，修复容量/运行中安全时机及错误反馈，证明原摘要、历史、任务和持久化不退化，通过 AI 验收与 Review 后按全平台合同发布。当前没有 dispatch 新桌面或产品版本，原 0.60.0 不重复上传。沿原工作入口维护 revision 2 与 CCS-09 至 CCS-13，避免另造平行账本。
+
+用户随后补充 GitHub 新 issue，已通过 GitHub connector 读取 [#74](https://github.com/Peiiii/nextclaw/issues/74)（DomainDream，2026-12-10 20:18 CST 创建，读取时无评论）及其相关 [#27](https://github.com/Peiiii/nextclaw/issues/27)。#74 明确 Windows 11 x64/Node 24.18.1/Desktop 0.59.11，contextTokens=240000、reservedContextTokens=50000、journal 5000+；报告 finishReason=length、sourceTruncated/recovery 循环、60 秒摘要超时、524288 字符硬上限与误导性 fallback，以及前端 30000ms 超时而后台仍约5分钟后成功。用户说的52万由此具体化为 source 字符硬上限，不能继续当作单纯 model token context 配置。内容审核与429属于上游条件，不归为可自动放宽/重试的容量错误；“关闭 recovery”的绕法只作线索，不能抹掉未验证的历史缺失。
+
+原中文 token 低估和无效预算 text/plain 500 是独立复现的相邻缺陷，不再作为客户这次反馈的唯一根因。按新现场返回设计，active contract revision 3 增加 CCS-14/15；保留已实现安全请求槽/容量恢复，补上动态 source 上限、recovery 不阻断进度与 Native 空闲请求也异步确认。变更前完整 patch 已保存在 `/tmp/nextclaw-compaction-failures-20261210/before-issue74.patch`；没有发布新身份。
+
 ## 迭代完成说明
 
 开始于 Asia/Shanghai 2026-12-09 23:22，12-10 完成实现、AI 验收和正式发布；NPM 认证、runner 容量及 Pages 恢复问题均已闭合。[执行入口](../../work/2026-12-09-context-compaction-settings/current-state.md)、[验收契约](../../work/2026-12-09-context-compaction-settings/acceptance-contract.md)。

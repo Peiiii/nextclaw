@@ -24,6 +24,8 @@ function createHarness(params: {
   const sessionRun = {
     applyEvents: vi.fn(async (_events: readonly NcpEndpointEvent[]) => undefined),
     isRunning: () => params.running ?? false,
+    isBusy: () => params.running ?? false,
+    runContextCompaction: async (work: () => Promise<unknown>) => work(),
   };
   const runtime = params.compactContext
     ? { compactContext: params.compactContext }
@@ -39,7 +41,7 @@ function createHarness(params: {
         sessionId: SESSION_ID,
       })),
       getSession: vi.fn(async () =>
-        params.exists === false ? null : { sessionId: SESSION_ID }),
+        params.exists === false ? null : { sessionId: SESSION_ID, metadata: { agentRuntimeId: "runtime-1" } }),
     } as never,
     {
       createSessionRun: vi.fn(async () => sessionRun),

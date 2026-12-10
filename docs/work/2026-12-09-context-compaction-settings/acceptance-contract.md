@@ -2,7 +2,7 @@
 
 - contract-id: context-compaction-settings-20261209
 - parent-goal: 按最终设计提供持久压缩设置、动态预算和单会话要求，AI 验收通过后发布 NextClaw 正式版。
-- scope-revision: 1
+- scope-revision: 4（2026-12-10：补入客户 issue #74 的预算、源上限、恢复与超时，以及用户要求的持续回归测试集；原证据保留，变化部分重验）
 - 来源：[设计](../../designs/2026-12-09-context-compaction-settings.design.md)、[原始输入](../../logs/2026-12-09-context-compaction-settings/README.md#原始输入与约束)。
 - 用户授权：2026-12-09 明确要求“按这个方案设定目标，落地验证并发布，前提验收通过”；由 AI 判断通过后执行，无额外人工发布审批。
 
@@ -18,3 +18,18 @@
 | CCS-08 | true | 文档、命令全集和资源同步，主线集成，NPM/runtime 正式发布及安装后冒烟闭合 | passed | 远程 master 完整集成；NPM 登录/原环境凭据轮换由 AI 完成，0.60.0 的 parent 48349070289 attempt 4 success（四平台 Node、稳定 Runtime、旧版升级）。空缓存正式安装 CLI/UI 与标准 launcher 冒烟通过；GitHub Release 双语与四平台资产正确；最终 Docs Deploy 48369457973 success，线上双语笔记无待发布提示、JSON/CORS 正确。主工作区既有 WIP 由 reconcile 单例 worker 自动接管；静默期社交 CONTENT_PENDING 不阻塞 target=product |
 
 不变量：配置、预算、journal 与安装复用原 owner；不增加摘要引擎接管、后台预压缩、Agent/供应商继承或独立插件。不能用 fake timer 代替 CCS-02 的实际等待。
+
+## 客户故障修复与全平台追加验收
+
+本轮目标与授权：用户 2026-12-10 提供两张反馈截图，要求“复现、定位、修复、验证，确定没问题之后再发布”，并明确包含尚未发布的桌面端。原始材料见交付日志新增章节。两张截图不证明同一根因；客户所称“字符大小”对应哪个设置、400 详细响应、版本/供应商/模型均未确认。
+
+| ID | Required | 可观察标准 | Status | 当前证据 |
+| --- | --- | --- | --- | --- |
+| CCS-09 | true | 沿实际压缩入口复现并定位容量相关失败与运行中失败，分别保存触发条件、修前判定与证据边界 | blocked | #74源硬上限及前端超时已同例复现；截图非JSON500仍没有对应堆栈。正常busy两版均JSON409，不把它冒充500 |
+| CCS-10 | true | 容量相关根因修复，合法预算内可压缩，无需临时调大设置；模型/供应商拒绝保留可诊断事实，不能吞错或伪成功 | blocked | CC-001同例旧包failed→候选compressed，设置不变；但客户所说HTTP400的完整响应尚缺，不能把另一种构造容量400计入修复。普通上游错误继续失败 |
+| CCS-11 | true | 任务运行中请求压缩能在安全步骤衔接，状态可观察，无需用户停任务；重复请求、结束/取消及并发不造成重复压缩、丢失进度或错误安装 | passed | 实际Native引擎+工具/末轮/取消三分支：同requestId、一次摘要、工具只执行一次，下一轮前压缩，取消不调用摘要。SessionRun排他/队列唤醒/取消回归通过。仅证明跨平台运行逻辑，不冒充Windows安装验收 |
+| CCS-12 | true | 原触发链路、相邻回归、匹配 tsc、实际 API/UI 与安装产物验证通过，既有 checkpoint/history 和设置持久化不退化，Review 无未关闭问题 | blocked | 快集73、journal集成11、SDK5/路由7/UI20与压缩divider专例1通过；匹配8包tsc。实际UI命令及刷新通过，真实journal冷重载queued/running意图完成且其它metadata保留。维护性0error/8warning、lint无error。500和Windows安装/升级尚未验证，完整发布Review不通过 |
+| CCS-13 | true | 验收后完整正式发布：NPM/Runtime/文档、Desktop 五平台产物、签名更新通道及适用 APT/安装升级均闭合 | not-run | 0.60.0 产品已发布，Desktop 未发；本轮修复通过前不 dispatch 发布 |
+| CCS-14 | true | 按 #74 的 240000/50000、长历史、旧 recovery 场景复现并修复源上限与不推进/重复失败；不能一律删除仍有真实缺失证据的 recovery，也不能安装未完成或超长摘要 | passed | CC-001正式0.59.11重现#74原句，候选自然结束并推进；continuity覆盖已有5406检查点/恢复标记、字段缩短后可用摘要、重复检查不再调用模型，length/空摘要/超长输出仍不安装。200条中性工作窗口重放相同违约点，未读取客户私有5000+journal |
+| CCS-15 | true | Native 空闲/忙碌手动压缩均及时确认接收，实际结果可在刷新后读取；超过前端 30 秒仍不得误报失败或因请求结束而取消后台摘要 | passed | CC-003同一30秒SDK/35秒本地HTTP：旧包30008ms超时但后台成功，候选35ms确认、35142ms完成。实际UI回车执行202确认，等待/完成状态刷新保留、pageerror=0，36秒；忙碌Native三分支另验。旧同步SDK仍等待实际完成 |
+| CCS-16 | true | 压缩故障持续进入同一回归测试集，区分修前复现与修后结果，按快/慢/人工成本分层，未复现不计通过 | passed | b3bcb0eee已提交推送：8类case、快集入口、包级同例对照脚本及Validation发现路由；快集约2秒、无外部模型费，35/90秒慢例由程序等待，未建立常驻AI扫描或额外测试平台 |

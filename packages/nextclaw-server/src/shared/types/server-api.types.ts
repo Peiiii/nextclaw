@@ -1,5 +1,5 @@
 import type { Config, ThinkingLevel } from "@nextclaw/core";
-import type { SessionListPageOptions, SessionSettingsPatch, SessionTokenUsageSummary, SessionMessagePart } from "@nextclaw/kernel";
+import type { SessionListPageOptions, SessionSettingsPatch, SessionTokenUsageSummary, SessionMessagePart, SessionContextCompactionResult, SessionContextCompactionRequestResult } from "@nextclaw/kernel";
 import type { AgentProfileView } from "./server-api-agent.types.js";
 import type { AppEvent } from "@nextclaw/shared";
 import type {
@@ -451,10 +451,8 @@ export type NcpSessionSkillsView = {
   records: SessionSkillEntryView[];
 };
 
-export type NcpSessionContextCompactionView = {
-  compacted: true;
-  sessionId: string;
-};
+export type NcpSessionContextCompactionView = SessionContextCompactionResult;
+export type NcpSessionContextCompactionRequestView = SessionContextCompactionRequestResult;
 
 export type ServerPathEntryView = {
   name: string;
