@@ -1,15 +1,15 @@
 Package: nextclaw-desktop
-Version: 0.0.312
+Version: 0.0.314
 Architecture: amd64
 Maintainer: NextClaw Team
-Installed-Size: 554712
+Installed-Size: 554909
 Depends: libgtk-3-0, libnotify4, libnss3, libxss1, libxtst6, xdg-utils, libatspi2.0-0, libuuid1, libsecret-1-0
 Recommends: libappindicator3-1
-Filename: pool/main/n/nextclaw-desktop/nextclaw-desktop_0.0.312_amd64.deb
-Size: 146520630
-MD5sum: 1cb6acfda89703cef48c9df551e73536
-SHA1: fa5e0007de1726a1f06928a3c80206e3f96e0d24
-SHA256: c5470449f6825337427a614d949ca3022d5b544d84404f69343d938c08507dc6
+Filename: pool/main/n/nextclaw-desktop/nextclaw-desktop_0.0.314_amd64.deb
+Size: 145540656
+MD5sum: 17d0825fdf0b8fb23fe5997c719683ca
+SHA1: 95c8fa6f25cd45589ef600a8ca0cb81da4464c14
+SHA256: 1453ad0d38fdda7e1242ead70a99964ae8838616e3e305e2ce0ab772e191babb
 Section: utility
 Priority: optional
 Homepage: https://github.com/Peiiii/nextclaw

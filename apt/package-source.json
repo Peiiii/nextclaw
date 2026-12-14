@@ -1,8 +1,8 @@
 {
   "schema": "nextclaw.github-pages-apt-source/v1",
-  "releaseTag": "v0.59.11-desktop.1",
-  "assetName": "nextclaw-desktop_0.0.312_amd64.deb",
-  "packagePath": "pool/main/n/nextclaw-desktop/nextclaw-desktop_0.0.312_amd64.deb",
-  "size": 146520630,
-  "sha256": "c5470449f6825337427a614d949ca3022d5b544d84404f69343d938c08507dc6"
+  "releaseTag": "v0.60.1-desktop.1",
+  "assetName": "nextclaw-desktop_0.0.314_amd64.deb",
+  "packagePath": "pool/main/n/nextclaw-desktop/nextclaw-desktop_0.0.314_amd64.deb",
+  "size": 145540656,
+  "sha256": "1453ad0d38fdda7e1242ead70a99964ae8838616e3e305e2ce0ab772e191babb"
 }

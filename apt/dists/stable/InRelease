@@ -4,36 +4,36 @@ Hash: SHA512
 Architectures: amd64
 Codename: stable
 Components: main
-Date: Wed, 18 Nov 2026 08:18:44 +0000
+Date: Mon, 14 Dec 2026 14:17:54 +0000
 Description: NextClaw Linux APT Repository
 Label: NextClaw
 Origin: NextClaw
 Suite: stable
 MD5Sum:
- e38a96b3a7d052f50c75a93743359acc              698 main/binary-amd64/Packages
- 3dacd6eeb47dc062f82e63607c7c9182              466 main/binary-amd64/Packages.gz
+ 23f6194bf4ae68bf6861fa043371c0aa              698 main/binary-amd64/Packages
+ a2e00633d381e12ed933451992c5a5ed              466 main/binary-amd64/Packages.gz
 SHA1:
- 8217b2a63c38515a53e9444fd6115f85d7c6be96              698 main/binary-amd64/Packages
- 02acd543190b6c86d08a53f74d17f505e95353c3              466 main/binary-amd64/Packages.gz
+ e395996e7ede3c0714c0b09343770ccc8d6b5533              698 main/binary-amd64/Packages
+ 54bb8f0a3f6a2329a196c7b41d2e0b0607bc2ff9              466 main/binary-amd64/Packages.gz
 SHA256:
- 129f3ae342bd6980e300567ab27b5231e5dfa07b6bdbde75c946cdd556da910f              698 main/binary-amd64/Packages
- eddcc6797d01465c8e655e122fe79c980c2b81acdadb612d6e90a8ac64ae090c              466 main/binary-amd64/Packages.gz
+ 8fbe628825991cd53a8f41dea479e6cbed0bc855a5f4960bf3bcfa330a277065              698 main/binary-amd64/Packages
+ 7de61107798c2dac0e63e91f37e081ab71ba10cb492706c04be9b676c4ae19f8              466 main/binary-amd64/Packages.gz
 SHA512:
- 7a90e627c7d2ac43453e458d2bfceeb4b67571de37d70d6dde8adb4ef8a85272be264a926a41a67c15b297d52efed273043baaed72cb600daf4516356041af73              698 main/binary-amd64/Packages
- 63fdddb238838a6f12a96f22d2338d3a608b64ce4e47411ac518a68bfb8a87a51d320b2f91b04097ca247ce18bbd46793d118f07d35d224ae2c1bdb9ba8e73e2              466 main/binary-amd64/Packages.gz
+ b9d6629ee9bbe88dd66c6524a4231498e9fdbeec3498384835459e60dc85e3c53963de9f3126bf13ca8e2593f024a054eaa22112507383028949d60981094626              698 main/binary-amd64/Packages
+ 7ff1e99e35d4dff143e37db128b5025426e8cef46be56541c0701798130c2420542537c99c3d1006038a5323b9d05770b99d0dca468a6dcf7a2b240c0b3ecbb5              466 main/binary-amd64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEEftow2+KCd730BV/ph7cXlsPi8LIFAmr9X2UACgkQh7cXlsPi
-8LJEHhAAv4iJQciMXFHMXBpEcvDhEzRm08i38zgn9Uz10y7pZ17D6jgiKxemu+Wi
-H5snz7LXAGE26eHxctl7zxqF6KFa26WWjlnmYRc6RBf6iEDe3ub6mKcTLxuHQz5w
-Pd6FFAXs9j/ZEO4GbTwSVcDfmdkWIxtBLbTjgMipNAzSLlQAZL79MWu+CHOG1289
-maF6NK1wwUXwnS05F3hjWNDsVpVYNS/Vm0HguVndYJBsEXLJHfbff0U4sIbsKxhm
-sM5jzpP8USj8QNeWVv0NkFmJ9lYft3TCXjFuSOwldeC9A99ejZm86rNsZQRQNcWh
-614IUlFePbfirQfioaAhsnO+rtHWEdeM9Avw+u8ctcq5arrG1SewUMc87L4BB6kd
-nmgcs7hXrpPILSuPY0PSeBkSM7fLvExeH/BLTyr+GRvEHaZsffV/ms2B7mgGZNcG
-8vp8goaSu5s0ICqUHccWM/MTYsFY7kjnQBiOiH3FB/XiibjlevuDR7ZeyCMYwN76
-k2XkSS8i/DJRv1jeeVVLw9bCKPfmRIdcsIq69vdb9o0ZrF72ieggvKCtS4a/HMs+
-FqeVWfFGzEw7EsaRJbDl6D43nGJPrHe1SLHYYfOY92pmb8oQtEwSKAJUj+uqWyXV
-VeqHO8trFLYvTeEPkaqCLE+YnOfKIvK2K+HmkLTEYT42EFBjjVM=
-=vSg9
+iQIzBAEBCgAdFiEEftow2+KCd730BV/ph7cXlsPi8LIFAmsf+pIACgkQh7cXlsPi
+8LL/aQ/+OGyxuRHa368CS6RZ5NSO/8jCNm1Dl9PYjKO0W+nCyQbXZm/d/vc6MCh4
+1s8J+jQb1INb9SPTQWmJTMZT/KF7NqadLaWRmayeGcnZraiibKc5BGcMaiDav4JH
+/EfLP7FsIl8JmZc4wR6UTPtQYxIhe589Wa+Yu2H2c99pPJyZVvys98Wj1Tnm/Iad
+xVUeH2AXic0MY81abHyuvX030uGRIPkHfIcVR0JU7btm8gTMcDNh3Pcb05JUJfkz
+k26Cj9akWOH7J+H6Z4ock6YGGfqekA5InX4JwuNzH9FewooIoHCSp4ozaYyRAVeW
+PI4hDp1ht7K3SK1bxUhbx8EAVQr4Zk5h9S2D1YJDJ7ClWlKBoMyz0RbUm8fvQiX4
+/sl1T9neyyy+zbXZhMzdpRcAt9iyxPk68h54A9HwaGP01F7KUczLOuBfB0PsOJMk
+CaBGQy5jywjnveqXrAnAww6yNJdqxmEr6h2Sz4lG0R6tW7KzouakCNncTlCfQiX9
+HVcnuCJmJn71756O2Q/RzHdqVGoS8COco4wNOyyqL0SahNkhAXR4EHx/P/i+Wwpa
+XcvuaZHoa+Bkb8OpyCggl8bJGkYceFbfcBGufMp6wWOcoAKa3VXgisbHMw8WaxPD
+ZofEmPhfQXGpjeXDruxexKrc6BkKLj/LdApMEE0sfKBlJ8Tjs/0=
+=qFIm
 -----END PGP SIGNATURE-----
