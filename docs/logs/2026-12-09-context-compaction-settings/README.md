@@ -10,6 +10,8 @@
 
 最终发布：parent49295844167于21:20:41→22:21:39（Asia/Shanghai）success，总60.97分钟；NPM0.60.1、四平台Node20/22/24/26安装与SQLite、Runtime及旧版真实升级通过。Desktop49302477216五平台构建成功，正式[v0.60.1-desktop.1](https://github.com/Peiiii/nextclaw/releases/tag/v0.60.1-desktop.1)公开30资产，launcher0.0.314；签名channel、公开manifest、APT由同一owner闭合。四平台实际包回归receipt均passed（30.60/55.41/30.85/36.46秒），错误409/接收202、单摘要/单工具、拒绝保留历史、175条源完整。Windowsarm64不声明原生运行。最终receipt汇总：`/Users/peiwang/.codex/tmp/nextclaw-compaction-20261214/published-desktop-smoke/summary.json`。CCS-12/13随真实结果关闭。
 
+交付收尾：线上0.60.1双语JSON链接、stable身份及CORS已核对，GitHub正文双语无frontmatter。4c6d394e4删除双语页面待发布占位，Docs Deploy49308947040独立部署/自验；不等待该非产品变更的步骤、不再开watch。reconcile结果LOCAL_WORKTREE_RETRYING：主区Bibo改动原样保护，单例worker3204自动续跑，远程master和任务分支已集成。客户正式发布回复为[7702297144](https://github.com/Peiiii/nextclaw/issues/74#issuecomment-7702297144)，issue保留供现场反馈。
+
 自动化复盘与修复ac2a5f1da：NPM owner已有禁止Agent轮询/watch的规则，Desktop入口与reference却仍写“监控”；本次AI沿错误解释持续在线等待，消耗了不必要token，发布并不依赖这种盯守。用户纠正后停止两个本地watch（不取消发布），收敛原owner为提交回执即释放，按用户查询/失败事件读取终态。原CI本来已负责child等待、分类失败恢复与汇总，未另建轮询服务或定时任务。实际流程缺口是push自动desktop-validate与正式发布重复构建：parent新增同source/all/push/active精确取消，保留其它source、手动run及已完成证据，409竞争只在重新读取确认completed后放行。测试直接执行workflow脚本，覆盖npm/product不取消、source/branch/event/status隔离及完成竞争；22项通过，actionlint、维护性、治理/ratchet/渐进加载通过，Review无未关闭finding。AGENTS与发现Skill数量未增，仅修改原owner，笔记去除发布后手工占位依赖；不制造新产品版本。
 
 性能与干预：NPM job15分38秒，未达到60秒目标，精确prepare重叠但仍含等待/上传及校验；最慢Desktop macOSx64 job19分27秒。两次owner外干预：修复Windows Portable模块环境（正式Windows复验通过），以及取消因控制面合并push产生的重复desktop-validate49300203742（原验证结果保留、正式矩阵完整通过）；后者已移入原parent。初次自动验证失败不是功能修复证据，不掩盖；反复AI观察不是自动化能力，已删除该执行依赖。控制面1978165e7本带skip-ci，但后续merge HEAD未带导致额外验证，不能声称skip-ci已防止；后续流程改动独立skip-ci提交，文档正常单独推送部署。

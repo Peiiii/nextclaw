@@ -10,4 +10,4 @@
 - 内容：0.60.1选择patch，修复既有压缩操作，无独立新产品入口；双语notes/JSON/使用说明与release-review已准备，官网与社交单独标not-needed。新异步DTO用Session前缀，原已发布Ncp类型保留兼容。版本化和发布由原owner消费changeset。
 - 发布结果：一次parent、一次Desktop正式child，21:20→22:21共60.97分钟。NPM发布job15分38秒，Desktop最慢macOSx64构建job19分27秒。全自动执行已证明，无需观察者在线。用户纠正后停止本地watch；ac2a5f1da修复原owner的监控冲突与同源重复验证取消，22项定向测试/actionlint/治理通过，不为验证流程重发版本。
 - 客户沟通已授权且发出：issue74评论7650153076索要现场；本人于7685974538/7686016288补充。7699022759已说明真实复现与根因，不再要求找旧500日志；带“小魅”签名的先前回复为客户AI，未找到日志不构成反证。
-- 交付后：更新本合同与记录，核对线上双语说明/JSON/CORS、NPM/Runtime/桌面及安装结果；调用`pnpm release:reconcile:mainline`保护主区WIP并闭合。历史过程、认证恢复、0.60.0发布与本轮证据统一见[交付记录](../../logs/2026-12-09-context-compaction-settings/README.md)，不复制到当前状态。
+- 收尾：线上本版本结构化说明及CORS已核对；4c6d394e4去除双语页面占位，由Docs Deploy49308947040自动部署并自验，不让Agent驻留轮询。reconcile已执行，主区既有Bibo WIP保留，由单例worker3204自动续跑（LOCAL_WORKTREE_RETRYING）。客户已收到正式版回复7702297144。历史过程与证据统一见[交付记录](../../logs/2026-12-09-context-compaction-settings/README.md)。
