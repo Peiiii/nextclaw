@@ -1,5 +1,13 @@
 # @nextclaw/agent-benchmark
 
+## 0.0.26
+
+### Patch Changes
+
+- Updated dependencies [69b4517]
+  - @nextclaw/core@0.18.12
+  - @nextclaw/kernel@0.19.14
+
 ## 0.0.25
 
 ### Patch Changes

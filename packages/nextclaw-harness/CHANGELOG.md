@@ -1,5 +1,12 @@
 # @nextclaw/harness
 
+## 0.2.40
+
+### Patch Changes
+
+- Updated dependencies [69b4517]
+  - @nextclaw/kernel@0.19.14
+
 ## 0.2.39
 
 ### Patch Changes
