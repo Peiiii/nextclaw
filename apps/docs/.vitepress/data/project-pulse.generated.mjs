@@ -1,26 +1,21 @@
 export default {
-  "generatedAt": "2026-12-13T15:54:56.503Z",
+  "generatedAt": "2026-12-14T17:17:03.470Z",
   "hero": {
-    "currentLoc": 312587,
-    "testLoc": 136371,
-    "trackedFiles": 3363,
-    "recentCommitCount": 103,
-    "activeDays30": 28,
+    "currentLoc": 312832,
+    "testLoc": 136534,
+    "trackedFiles": 3365,
+    "recentCommitCount": 104,
+    "activeDays30": 29,
     "recentReleaseCount": 16,
-    "latestReleaseDate": "2026-12-09",
-    "latestNoteDate": "2026-12-10",
+    "latestReleaseDate": "2026-12-14",
+    "latestNoteDate": "2026-12-14",
     "benchmarkName": "openclaw",
-    "benchmarkCodeLines": 4262272,
-    "basePercentOfBenchmark": 7.33,
-    "lighterByPercent": 92.67
+    "benchmarkCodeLines": 4284700,
+    "basePercentOfBenchmark": 7.3,
+    "lighterByPercent": 92.7
   },
   "trends": {
     "locDaily": [
-      {
-        "key": "2026-08-16",
-        "label": "08-16",
-        "value": 249135
-      },
       {
         "key": "2026-08-17",
         "label": "08-17",
@@ -615,6 +610,11 @@ export default {
         "key": "2026-12-13",
         "label": "12-13",
         "value": 312587
+      },
+      {
+        "key": "2026-12-14",
+        "label": "12-14",
+        "value": 312832
       }
     ],
     "testLocDaily": [
@@ -1697,14 +1697,14 @@ export default {
         "key": "2026-12-13",
         "label": "12-13",
         "value": 136371
+      },
+      {
+        "key": "2026-12-14",
+        "label": "12-14",
+        "value": 136534
       }
     ],
     "commitDaily": [
-      {
-        "key": "2026-11-14",
-        "label": "11-14",
-        "value": 10
-      },
       {
         "key": "2026-11-15",
         "label": "11-15",
@@ -1833,7 +1833,7 @@ export default {
       {
         "key": "2026-12-10",
         "label": "12-10",
-        "value": 10
+        "value": 12
       },
       {
         "key": "2026-12-11",
@@ -1848,15 +1848,15 @@ export default {
       {
         "key": "2026-12-13",
         "label": "12-13",
-        "value": 0
+        "value": 1
+      },
+      {
+        "key": "2026-12-14",
+        "label": "12-14",
+        "value": 8
       }
     ],
     "commitWeekly": [
-      {
-        "key": "2026-09-21",
-        "label": "09-21",
-        "value": 226
-      },
       {
         "key": "2026-09-28",
         "label": "09-28",
@@ -1910,7 +1910,12 @@ export default {
       {
         "key": "2026-12-07",
         "label": "12-07",
-        "value": 18
+        "value": 21
+      },
+      {
+        "key": "2026-12-14",
+        "label": "12-14",
+        "value": 8
       }
     ],
     "releaseMonthly": [
@@ -1972,7 +1977,7 @@ export default {
       {
         "key": "2026-12",
         "label": "12/26",
-        "value": 1
+        "value": 2
       }
     ]
   },
@@ -1980,17 +1985,17 @@ export default {
     "topScopes": [
       {
         "name": "packages/nextclaw-ui",
-        "codeLines": 76966,
-        "testCodeLines": 43033,
-        "files": 948,
+        "codeLines": 76994,
+        "testCodeLines": 43040,
+        "files": 949,
         "sharePercent": 24.6
       },
       {
         "name": "packages/nextclaw-kernel",
-        "codeLines": 52586,
-        "testCodeLines": 29129,
-        "files": 524,
-        "sharePercent": 16.8
+        "codeLines": 52789,
+        "testCodeLines": 29272,
+        "files": 525,
+        "sharePercent": 16.9
       },
       {
         "name": "packages/nextclaw-service",
@@ -2001,7 +2006,7 @@ export default {
       },
       {
         "name": "packages/nextclaw-core",
-        "codeLines": 16960,
+        "codeLines": 16964,
         "testCodeLines": 7126,
         "files": 188,
         "sharePercent": 5.4
@@ -2022,8 +2027,8 @@ export default {
       },
       {
         "name": "packages/nextclaw-server",
-        "codeLines": 13760,
-        "testCodeLines": 11115,
+        "codeLines": 13764,
+        "testCodeLines": 11121,
         "files": 164,
         "sharePercent": 4.4
       },
@@ -2037,11 +2042,20 @@ export default {
     ],
     "benchmark": {
       "name": "openclaw",
-      "benchmarkCodeLines": 4262272,
-      "basePercentOfBenchmark": 7.33,
-      "lighterByPercent": 92.67
+      "benchmarkCodeLines": 4284700,
+      "basePercentOfBenchmark": 7.3,
+      "lighterByPercent": 92.7
     },
     "recentReleaseBatches": [
+      {
+        "date": "2026-12-14",
+        "tagCount": 23,
+        "sampleTags": [
+          "@nextclaw/channel-extension-dingtalk@0.2.61",
+          "@nextclaw/channel-extension-discord@0.2.61",
+          "@nextclaw/channel-extension-email@0.2.61"
+        ]
+      },
       {
         "date": "2026-12-09",
         "tagCount": 23,
@@ -2086,20 +2100,26 @@ export default {
           "@nextclaw/client-sdk@0.12.19",
           "@nextclaw/companion@0.2.76"
         ]
-      },
-      {
-        "date": "2026-11-12",
-        "tagCount": 22,
-        "sampleTags": [
-          "@nextclaw/channel-extension-dingtalk@0.2.58",
-          "@nextclaw/channel-extension-discord@0.2.58",
-          "@nextclaw/channel-extension-email@0.2.58"
-        ]
       }
     ]
   },
   "timeline": {
     "notes": [
+      {
+        "slug": "2026-12-14-nextclaw-v0-60-1",
+        "date": "2026-12-14",
+        "tags": [],
+        "en": {
+          "title": "2026-12-14 · NextClaw v0.60.1",
+          "description": "Fix long-session compaction failures and Desktop 500 errors, with compaction requests deferred to a safe step.",
+          "href": "/en/notes/2026-12-14-nextclaw-v0-60-1"
+        },
+        "zh": {
+          "title": "2026-12-14 · NextClaw v0.60.1",
+          "description": "修复长会话压缩失败和桌面端500，运行中的压缩请求可等待安全步骤执行。",
+          "href": "/zh/notes/2026-12-14-nextclaw-v0-60-1"
+        }
+      },
       {
         "slug": "2026-12-10-nextclaw-v0-60-0",
         "date": "2026-12-10",
@@ -3754,9 +3774,9 @@ export default {
   },
   "meta": {
     "locProfile": "source",
-    "locGeneratedAt": "2026-12-13T15:54:54.706Z",
+    "locGeneratedAt": "2026-12-14T17:17:00.874Z",
     "sourceCount": {
-      "notes": 87,
+      "notes": 88,
       "scopes": 8
     }
   }
