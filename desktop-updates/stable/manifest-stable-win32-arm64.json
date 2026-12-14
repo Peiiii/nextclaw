@@ -2,11 +2,11 @@
   "channel": "stable",
   "platform": "win32",
   "arch": "arm64",
-  "latestVersion": "0.59.11",
+  "latestVersion": "0.60.1",
   "minimumLauncherVersion": "0.0.141",
-  "bundleUrl": "https://github.com/Peiiii/nextclaw/releases/download/v0.59.11-desktop.1/nextclaw-bundle-win32-arm64-0.59.11.zip",
-  "bundleSha256": "b409d69d92820fface1aeb4917e2d8da3194ab5734074088ed8ddbacd5f74be8",
-  "bundleSignature": "IAw9KuXInBaJzS6ZDCKp6/1NdZXdxUxUH9ils2koEhkoQdMZ+FvZSctmchgfC3Ro3qZfyORrRMq6ObI4ZT34AA==",
-  "releaseNotesUrl": "https://docs.nextclaw.io/en/notes/2026-11-18-nextclaw-v0-59-11",
-  "manifestSignature": "Ie9xoA6LqTH6d0EXQFyIvAlt+Ij7UtzG596JKSMUuHpz1gmayvqrFamU8/egIafpTyl17rNdBJr3YzViLIBBCA=="
+  "bundleUrl": "https://github.com/Peiiii/nextclaw/releases/download/v0.60.1-desktop.1/nextclaw-bundle-win32-arm64-0.60.1.zip",
+  "bundleSha256": "d4de8e982d62e953f003efa1feb28d7e771fda1fa5ec195dbb8bc56b5ad714c1",
+  "bundleSignature": "UhhRbqH5dNO6DyGDDPZWtJyVYNu0vOP/JtJsT4kYmRELFTNpwzm3R5A+uIsphr04mAE2RTJww6IplFi52lq8AQ==",
+  "releaseNotesUrl": "https://docs.nextclaw.io/en/notes/2026-12-14-nextclaw-v0-60-1",
+  "manifestSignature": "sfTnZr9crOWW9X72g+/B4Q7c9kzPYYmcJS9xRs8WJqB8n8998KGbPHhaRlUzNUA9Zd9ygVOcbYFtz/39oowXDg=="
 }
