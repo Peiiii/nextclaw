@@ -250,6 +250,8 @@ jobs:
         run: |
           $ErrorActionPreference = "Stop"
           $PSNativeCommandUseErrorActionPreference = $true
+          # Node starts Windows PowerShell 5.1; do not pass PowerShell 7 modules.
+          Remove-Item Env:PSModulePath -ErrorAction SilentlyContinue
           pnpm desktop:portable:verify -- --allow-renderer-only-titlebar-probe
 
       - name: Inspect Windows Portable archive

@@ -1,7 +1,7 @@
 # 压缩设置执行状态
 
-- 截至2026-12-14：flow=bugfix，风险L3/L4，task-id=dt-c4a50010。客户现场阻塞已由正式Desktop包复现解除；当前准备0.60.1全平台稳定发布，尚未dispatch。原0.60.0 NPM/Runtime已经发布，不重复上传。
-- 工作区：`/Users/peiwang/.codex/worktrees/context-compaction-settings/nextbot`，分支`codex/context-compaction-settings`。前序提交b3bcb0eee/69b451766已推送；本轮错误识别修复和产物回归待提交。origin/master=de3bcfa59b，仅比共同基线增加4个metrics提交，可在本任务提交后合并。主工作区Bibo文档WIP不得覆盖。
+- 截至2026-12-14 21:20（Asia/Shanghai）：flow=bugfix，风险L3/L4，task-id=dt-c4a50010。客户现场阻塞已由正式Desktop包复现解除；0.60.1全平台稳定发布已启动：[release.yml target=all / 49295844167](https://github.com/Peiiii/nextclaw/actions/runs/49295844167)，冻结source=05698d5447b692be579604b81c4575d71f55fdac。原0.60.0 NPM/Runtime已经发布，不重复上传。
+- 工作区：`/Users/peiwang/.codex/worktrees/context-compaction-settings/nextbot`，分支`codex/context-compaction-settings`。修复和产物回归提交2ffe3cd6a，合并远端metrics后05698d5447已正常推送至origin/master及任务分支。主工作区Bibo文档WIP不得覆盖。
 - 当前合同：[验收契约](acceptance-contract.md)revision5；CCS-09/10/11/14/15/16通过。CCS-12的代码/本地运行包验证通过，正式Windows等安装与GUI启动结果等待原发布owner；CCS-13未发布。没有额外客户日志前置项。
 - 根因：正式Desktop0.59.11的抛出端与guard使用不同错误类构造器，SESSION_BUSY漏过识别而变text/plain500；同例NPM返回409。已在等待首token和真实exec工具期间重现，单点控制副本修正后六次409，空闲200。修复原Kernel错误判定，用Error/name/既有错误码识别，不加通用500包装、不改整个构建条件、不绕过上游。
 - 最新实际包级结果：Electron内置Node24.18.1，旧包500→候选JSON409/202，同requestId合并，1次摘要、1个完成检查点、真实工具副作用1次，槽清理。429/内容拒绝保留旧摘要及12条历史内容；原适配器429最多9次HTTP尝试未增。固定240000/50000预算：旧源524279字符且178条缩短，候选651766字符/175条完整。结果：`/Users/peiwang/.codex/tmp/nextclaw-compaction-20261214/frozen-golden/receipt.json`。

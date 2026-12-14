@@ -8,6 +8,10 @@
 
 ### 2026-12-14 正式桌面包复现、修复与全平台恢复
 
+21:20（Asia/Shanghai）已将修复2ffe3cd6a与远端metrics合并为05698d5447，推送master并仅启动一次[全平台发布49295844167](https://github.com/Peiiii/nextclaw/actions/runs/49295844167)。NPM0.60.1发布批次成功，Runtime/桌面继续由parent接管。自动desktop-validate的macOS DMG、Windows installer、Linux package及runtime通过；Windows Portable在真正启动前解压失败，不能计整体验收通过。
+
+Windows Portable原失败[49295820821](https://github.com/Peiiii/nextclaw/actions/runs/49295820821)：pwsh→Node→powershell继承PowerShell7的PSModulePath，Windows PowerShell5.1加载7的Archive模块，ExtractToDirectory三参数重载不存在，随后marker缺失。按[微软PSModulePath说明](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_psmodulepath?view=powershell-7.6)，在两处pwsh调用Node校验前移除本进程PSModulePath，由子PowerShell重建适配自己的路径。仅修原workflow宿主边界，未改产品target、放宽校验或添加发布器；actionlint及diff维护性通过，主观检查作用域仅当前步骤及子进程。真实Windows复验交由正式Desktop同一构建门，尚未通过前保持CCS-12/13未完成。控制面提交使用skip-ci避免重建已做过的五平台验证，正式workflow_dispatch仍执行全部验收。
+
 客户已在[7650642505](https://github.com/Peiiii/nextclaw/issues/74#issuecomment-7650642505)提供429/内容审核日志，随后本人在[7685974538](https://github.com/Peiiii/nextclaw/issues/74#issuecomment-7685974538)、[7686016288](https://github.com/Peiiii/nextclaw/issues/74#issuecomment-7686016288)明确：模型/工具执行期间手动压缩稳定500，等待或重启后恢复；带“小魅”签名的是其Agent。先前未找到500日志不构成未发生的反证。
 
 正式v0.59.11-desktop.1的darwin-arm64运行包已下载并与manifest核对SHA256：b81e3877603f5323ac25777a6489329babf3979e9084edf3462687debae199ac。沿真实serve入口、240000/50000预算、200条中性历史，等待首token/真实exec期间各三次text/plain500，空闲200；同例正式NPM0.59.11为JSON409。桌面文件dist-BwNKUE1T.mjs第10409/73416行是两份错误类，第10417行guard检查第一份，第73434行manager抛第二份，第51660行controller因此漏接。隔离副本仅改变guard识别的构造器，六次请求变409，证明断点不是供应商慢或工具本身。
