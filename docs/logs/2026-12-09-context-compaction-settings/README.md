@@ -8,6 +8,12 @@
 
 ### 2026-12-14 正式桌面包复现、修复与全平台恢复
 
+最终发布：parent49295844167于21:20:41→22:21:39（Asia/Shanghai）success，总60.97分钟；NPM0.60.1、四平台Node20/22/24/26安装与SQLite、Runtime及旧版真实升级通过。Desktop49302477216五平台构建成功，正式[v0.60.1-desktop.1](https://github.com/Peiiii/nextclaw/releases/tag/v0.60.1-desktop.1)公开30资产，launcher0.0.314；签名channel、公开manifest、APT由同一owner闭合。四平台实际包回归receipt均passed（30.60/55.41/30.85/36.46秒），错误409/接收202、单摘要/单工具、拒绝保留历史、175条源完整。Windowsarm64不声明原生运行。最终receipt汇总：`/Users/peiwang/.codex/tmp/nextclaw-compaction-20261214/published-desktop-smoke/summary.json`。CCS-12/13随真实结果关闭。
+
+自动化复盘与修复ac2a5f1da：NPM owner已有禁止Agent轮询/watch的规则，Desktop入口与reference却仍写“监控”；本次AI沿错误解释持续在线等待，消耗了不必要token，发布并不依赖这种盯守。用户纠正后停止两个本地watch（不取消发布），收敛原owner为提交回执即释放，按用户查询/失败事件读取终态。原CI本来已负责child等待、分类失败恢复与汇总，未另建轮询服务或定时任务。实际流程缺口是push自动desktop-validate与正式发布重复构建：parent新增同source/all/push/active精确取消，保留其它source、手动run及已完成证据，409竞争只在重新读取确认completed后放行。测试直接执行workflow脚本，覆盖npm/product不取消、source/branch/event/status隔离及完成竞争；22项通过，actionlint、维护性、治理/ratchet/渐进加载通过，Review无未关闭finding。AGENTS与发现Skill数量未增，仅修改原owner，笔记去除发布后手工占位依赖；不制造新产品版本。
+
+性能与干预：NPM job15分38秒，未达到60秒目标，精确prepare重叠但仍含等待/上传及校验；最慢Desktop macOSx64 job19分27秒。两次owner外干预：修复Windows Portable模块环境（正式Windows复验通过），以及取消因控制面合并push产生的重复desktop-validate49300203742（原验证结果保留、正式矩阵完整通过）；后者已移入原parent。初次自动验证失败不是功能修复证据，不掩盖；反复AI观察不是自动化能力，已删除该执行依赖。控制面1978165e7本带skip-ci，但后续merge HEAD未带导致额外验证，不能声称skip-ci已防止；后续流程改动独立skip-ci提交，文档正常单独推送部署。
+
 21:20（Asia/Shanghai）已将修复2ffe3cd6a与远端metrics合并为05698d5447，推送master并仅启动一次[全平台发布49295844167](https://github.com/Peiiii/nextclaw/actions/runs/49295844167)。NPM0.60.1发布批次成功，Runtime/桌面继续由parent接管。自动desktop-validate的macOS DMG、Windows installer、Linux package及runtime通过；Windows Portable在真正启动前解压失败，不能计整体验收通过。
 
 Windows Portable原失败[49295820821](https://github.com/Peiiii/nextclaw/actions/runs/49295820821)：pwsh→Node→powershell继承PowerShell7的PSModulePath，Windows PowerShell5.1加载7的Archive模块，ExtractToDirectory三参数重载不存在，随后marker缺失。按[微软PSModulePath说明](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_psmodulepath?view=powershell-7.6)，在两处pwsh调用Node校验前移除本进程PSModulePath，由子PowerShell重建适配自己的路径。仅修原workflow宿主边界，未改产品target、放宽校验或添加发布器；actionlint及diff维护性通过，主观检查作用域仅当前步骤及子进程。真实Windows复验交由正式Desktop同一构建门，尚未通过前保持CCS-12/13未完成。控制面提交使用skip-ci避免重建已做过的五平台验证，正式workflow_dispatch仍执行全部验收。
