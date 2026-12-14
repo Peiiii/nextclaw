@@ -1,23 +1,13 @@
 # 压缩设置执行状态
 
-- flow: bugfix；task-type: bugfix；风险 L3（运行时/并发）/ L4（发布）；retrospective_state: pending。2026-12-10 用户追加客户故障，task-id=dt-c4a50010。
-- 当前目标：复现并修复压缩 400、运行中压缩非 JSON 500 和安全时机问题；AI 验收通过后完整发布，包含 Desktop。原 0.60.0 产品发布已完成；[验收契约](acceptance-contract.md) revision 4：CCS-11/14/15/16通过，CCS-09/10/12仍有现场/平台缺口，CCS-13未发布。此前 CCS-01 至 CCS-08 的证据仅证明原范围。
-- 唯一工作区：`/Users/peiwang/.codex/worktrees/context-compaction-settings/nextbot`；分支 `codex/context-compaction-settings`；基线 `20a87b219ea12e311da07e1bf93f50225dcf605a`。
-- 源区两份任务设计已核对迁移并撤回，其它 WIP 保留。恢复备份：`/tmp/nextclaw-context-compaction-settings-20261209`。
-- design-review: passed（单代理，2026-12-09）；核对原始需求、全局/会话/UI/CLI路径、超时和恢复。细化：会话继承用 null tombstone 更新单键，避免覆盖整个 metadata；当前模型目录只提供 ID，不能虚构已知容量，按运行预算估算并披露。
-- 当前阶段：validation（2026-12-10 21:54 CST）。正式 0.59.11 与候选使用同一 CC-001 fixture，旧版 failed/sourceTruncated=true，原句与 #74 相同；候选 compressed/sourceTruncated=false。CC-003 同一 30 秒 SDK/35 秒真实本地 HTTP 供应商：旧版 30008ms 超时但后端完成，候选 60ms 确认接收、35192ms 压缩完成。仅 macOS 包级重放，不能冒充客户私有 journal、真实供应商或 Windows 安装验收。
-- 用户纠偏已落实：中文 token 低估和无效预算500仅为相邻实验，没有客户现场前提，撤回其自适应重试和通用500包装，不能计入修复。截图500仍待复现，已请求对应服务端异常；当前正常 busy 在两版均为 JSON409。不能靠其它实验或测试总数关闭 CCS-09/13。
-- 执行顺序：①已证实 source cap/可用摘要误判；②原 metadata CAS + Native 安全 hook/idle drain/排他执行，显式异步 SDK/UI，保留旧同步合同；③实际 API/UI、取消/冷恢复、Review 与客户500现场定位；④Required验收全部通过后完整发版/安装升级。原 0.60.0 不重复上传，本轮无发布 dispatch。
-- 长期回归机制：见[压缩测试集](../../testing/context-compaction-cases.md)，CC-001 至 CC-008。每种新失效机制登记并保存修前/修后同例证据；快集73项通过/2.14秒，慢35秒包级对照通过，90秒 deadline 证据复用，现场/平台另列；不新增测试平台。匹配8包 tsc、SDK5/路由7/UI6项通过，最终Review与界面验收尚未完成。
-- 22:07 CST：回归机制单独提交为 `b3bcb0eee`，产品修复仍在本 worktree 待整体交付。真实浏览器 `/compact` 按回车执行后202接收，运行/完成状态刷新保留，pageerror=0，36.0秒；此前点击只选命令但未按提示回车属于验收脚本错误，已修正，不是产品故障。UI scoped20项、divider压缩专例1项通过；额外运行未修改的 conversation-content 全文件时，另有两条滚动padding/icon用例失败，未将其假称通过或混入本批修复。最终包级CC-003复验35ms接收、35142ms完成。500现场仍未补齐；无新发布。
-- 22:17 CST：公共harness+真实journal冷重载验证queued/running两种既存请求槽：沿同requestId完成、终态清除自身字段、仅一个compressed检查点、会话要求和无关metadata保留。先等待metadata终态再关闭，不将检查点事件误当整个异步命令已结束；该验收不是强杀进程或Windows证据。实现审查已覆盖CAS/执行互斥/末轮hook/恢复与同步兼容，已复现修复子集未发现未关闭代码缺陷；整体发布Review仍因客户400/500现场和安装验收缺口未通过。中英文说明及patch changeset已准备，docs i18n 182页对照通过。
-- 证据目录：`/tmp/nextclaw-context-compaction-settings-20261209`（browser-receipt.json、截图、隔离 runtime 验收脚本）；定向检查日志为 `/tmp/nextclaw-compaction-*`。关键结果已登记交付记录与验收契约。
-- 远程 master 已集成功能提交 `b2cf6f9d3c988a073a83a044c2b6e44190801fe9`。官方有效 parent run：48349070289，target=product，同 SHA prepare：48348796352。首次输入错误 expected_head 的 run 48348928575 在发布前首门失败，无包上传，已按正确 SHA 接续。
-- 初次 parent 因 npm whoami 401 停在上传前，认证问题已由 AI 在授权范围内解决，用户无需更新凭据。
-- 后续用户明确要求 AI 登录 NPM 并自行更新凭据。已用官方 npm login + Chrome 现有通行密钥恢复本机登录（whoami=peiiii），在 NPM 网站创建替换 token，权限保持 nextclaw 产品包及 @nextclaw scope 写入、CI 发布能力，不授予组织管理权限；90 天上限与旧 token 一致。新 token 经独立 whoami 验证后仅通过 stdin 写入原 GitHub 环境 secret，未回显或保存临时凭据文件；secret 更新时间为 2026-12-09T17:06:34Z。NPM 页面明确提示这类 direct-publish token 将在 2027-01 被撤销，后续认证路线迁移不在本次功能范围。
-- 恢复保持同一 parent、冻结 source SHA 与 0.60.0 身份，没有另发产品版本或 raw publish。prepare 48348796352 attempt 4 已成功（此前 macOS arm64 hosted runner 容量不足）；Runtime promotion 写入完成后 Pages 部署出现可见性与跨 attempt 同名产物问题，已修复原 owner。原 Release Recovery 同时补齐已分类 prepare 失败与父续跑的自动衔接，21 项行为测试通过；Pages 10 项测试通过。AI 不反复扫描，CI 有界等待，未知失败保留人工判断边界。
-- 正式发布后中英文笔记的待发布提示已移除，GitHub Release 为双语正文与本版本说明链接。稳定清单及四平台资产身份正确；公开 darwin-arm64 清单回读为 0.60.0，hostKind=npm-runtime-bundle、minimumLauncherVersion=0.18.11，签名字段存在。CONTENT_PENDING 仅为夜间静默期社交内容，不影响核心稳定发布。
-- 正式 NPM 0.60.0 预览 `http://127.0.0.1:19175/context-compaction` 可操作，会话数据隔离、模型与全局设置共用正常用户配置；旧受控供应商预览已停止。真实模型 10.4 秒完成，保留失败参数与尚未执行事项，用户配置未改。
-- 主线 reconcile 已执行：远程 master 完整包含实现、说明与发布恢复修复；主工作区有原用户 tracked WIP，状态 LOCAL_WORKTREE_RETRYING，单例 worker PID 41129 接管，未 stash/reset/rebase 或覆盖用户改动。任务 worktree 仍供该 worker 使用，因此保留，非用户待办。
-- 历史 retrospective_decision: updated-existing-owners；0.60.0 已修复原 Release Recovery/Pages owner，并用 31 项行为/产物测试验证。本轮复盘待新的修复和完整交付结束后判断。
-- 本轮发布范围：通过验收的修复版本，NPM + Runtime + Desktop 安装包/更新通道/APT +适用说明；不以旧 target=product 的完成替代全平台完成。机械验证与等待交由确定性程序，AI 不反复扫描。
+- 截至2026-12-14：flow=bugfix，风险L3/L4，task-id=dt-c4a50010。客户现场阻塞已由正式Desktop包复现解除；当前准备0.60.1全平台稳定发布，尚未dispatch。原0.60.0 NPM/Runtime已经发布，不重复上传。
+- 工作区：`/Users/peiwang/.codex/worktrees/context-compaction-settings/nextbot`，分支`codex/context-compaction-settings`。前序提交b3bcb0eee/69b451766已推送；本轮错误识别修复和产物回归待提交。origin/master=de3bcfa59b，仅比共同基线增加4个metrics提交，可在本任务提交后合并。主工作区Bibo文档WIP不得覆盖。
+- 当前合同：[验收契约](acceptance-contract.md)revision5；CCS-09/10/11/14/15/16通过。CCS-12的代码/本地运行包验证通过，正式Windows等安装与GUI启动结果等待原发布owner；CCS-13未发布。没有额外客户日志前置项。
+- 根因：正式Desktop0.59.11的抛出端与guard使用不同错误类构造器，SESSION_BUSY漏过识别而变text/plain500；同例NPM返回409。已在等待首token和真实exec工具期间重现，单点控制副本修正后六次409，空闲200。修复原Kernel错误判定，用Error/name/既有错误码识别，不加通用500包装、不改整个构建条件、不绕过上游。
+- 最新实际包级结果：Electron内置Node24.18.1，旧包500→候选JSON409/202，同requestId合并，1次摘要、1个完成检查点、真实工具副作用1次，槽清理。429/内容拒绝保留旧摘要及12条历史内容；原适配器429最多9次HTTP尝试未增。固定240000/50000预算：旧源524279字符且178条缩短，候选651766字符/175条完整。结果：`/Users/peiwang/.codex/tmp/nextclaw-compaction-20261214/frozen-golden/receipt.json`。
+- 验证：76项快集、Kernel tsc、server/SDK/UI传播tsc、完整本地bundle构建、lint/治理/actionlint/维护性检查通过。此前真实35秒客户端超时对照、UI刷新、取消/冷重载及90秒默认deadline证据复用；未重复计费模型或截图。两条未修改conversation-content全文件测试的滚动样式/icon失败仍如实保留在历史日志，不计通过。
+- 回归唯一入口：[压缩测试集](../../testing/context-compaction-cases.md)。新打包回归`apps/desktop/scripts/smoke/context-compaction.smoke.mjs`消费实际bundle；原Desktop发布owner在公开前以Electron执行同一构建产物。匹配架构四项动态执行，Windowsarm64为x64宿主交叉构建，沿既有产物检查，不冒充本机运行。新增门保护打包后的错误身份/HTTP合同；功能专属验证已在前序闭合。
+- 内容：0.60.1选择patch，修复既有压缩操作，无独立新产品入口；双语notes/JSON/使用说明与release-review已准备，官网与社交单独标not-needed。新异步DTO用Session前缀，原已发布Ncp类型保留兼容。版本化和发布由原owner消费changeset。
+- 发布顺序：提交并合入远程master，冻结source SHA，dry-run/health/readmes通过后仅dispatch一次`release.yml target=all`。CI接管NPM→Runtime/真实升级→Desktop五平台/Draft→30资产核验→公开→更新通道/APT，失败仅同identity精确恢复，不手动重复构建/发版。新回归不另建平行平台构建。
+- 客户沟通已授权且发出：issue74评论7650153076索要现场；本人于7685974538/7686016288补充。7699022759已说明真实复现与根因，不再要求找旧500日志；带“小魅”签名的先前回复为客户AI，未找到日志不构成反证。
+- 交付后：更新本合同与记录，核对线上双语说明/JSON/CORS、NPM/Runtime/桌面及安装结果；调用`pnpm release:reconcile:mainline`保护主区WIP并闭合。历史过程、认证恢复、0.60.0发布与本轮证据统一见[交付记录](../../logs/2026-12-09-context-compaction-settings/README.md)，不复制到当前状态。

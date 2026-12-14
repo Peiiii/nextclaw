@@ -399,6 +399,24 @@ jobs:
             throw "Update manifest was not written to apps/desktop/$manifestPath"
           }
 
+      - name: Verify compaction through the packaged runtime
+        # The Windows arm64 job cross-compiles on an x64 runner; native execution
+        # stays with its existing platform checks rather than claiming emulation.
+        if: matrix.platform != 'win32' || matrix.arch == 'x64'
+        env:
+          ELECTRON_RUN_AS_NODE: "1"
+        run: pnpm -C apps/desktop exec electron scripts/smoke/context-compaction.smoke.mjs --bundle-dir dist-bundles --artifact-dir "${{ runner.temp }}/compaction-smoke"
+
+      - name: Preserve compaction regression evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compaction-smoke-${{ matrix.platform }}-${{ matrix.arch }}
+          path: |
+            ${{ runner.temp }}/compaction-smoke/receipt.json
+            ${{ runner.temp }}/compaction-smoke/runtime.log
+          if-no-files-found: ignore
+
       - name: Archive desktop artifacts (Windows)
         if: matrix.platform == 'win32'
         shell: pwsh

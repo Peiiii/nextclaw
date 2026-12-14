@@ -31,7 +31,7 @@
 | CC-004 | 已复现 running 被409拒绝；安全衔接候选测试通过 | 工具持有/最后模型轮期间请求两次，只接受一个 requestId；当前步骤后执行一次；取消不调用摘要，不重放工具 | `native-agent-runtime.service.test.ts` 的 tool/last-round/cancel 三分支；SessionRun 释放后唤醒排队输入 | 快/组装运行时 |
 | CC-005 | 防退化；不宣称已复现客户修改bundle后的“截断安装” | finishReason=length、空输出、隐藏推理、超安装上限不能当作完整摘要安装。旧 checkpoint 保留，错误有真实原因 | `context-compaction-summary-generation.service.test.ts`、manager 的真实 journal 失败/恢复；来源#27/#74，历史现场前提另行核对 | 快/离线 |
 | CC-006 | 0.60.0已修复，保留回归 | 默认300秒允许实际90秒HTTP响应；短截止、取消、迟到结果不安装 | summary-generation 的 `slow:` 用例及 fake timer 边界。每次改 source cap 不重复90秒等待 | 快+慢90秒 |
-| CC-007 | **待复现，未关闭** | 客户运行中 POST 出现 text/plain 500。当前两版正常busy均为JSON409；无效配置也能制造500，但不是客户现场证据，已撤出本批修复 | 需要该次请求时间、服务端异常、真实Desktop/runtime版本；不得用不同异常替代。Windows实际链路仍需验收 | 现场/平台 |
+| CC-007 | 已复现；正式桌面打包导致错误类身份失配 | 正式Desktop0.59.11等待首token/真实exec期间均text/plain500，空闲200；NPM同例JSON409。包中抛出与识别处使用不同构造器，单点控制修正后两阶段均409。修复包旧同步409、新异步202且同requestId只压缩一次 | `apps/desktop/scripts/smoke/context-compaction.smoke.mjs` 消费实际运行包；本地Electron内置Node24.18.1已通过，原发布owner对匹配架构执行同一产物检查。Windowsarm64交叉构建不冒充本机执行 | 本地/打包；约40–55秒，无计费模型 |
 | CC-008 | 上游限制/防退化 | 内容审核、429、认证或普通400必须保留真实失败；不能归为输入超限、自动放宽或吞错；失败不破坏旧checkpoint | manager provider错误/恢复测试；真实上游只在需要时验证，不重放客户私有内容 | 快；必要时人工 |
 
 ## 结果记录与判定
@@ -52,3 +52,15 @@ ID / 来源 / 失效机制：
 人工现场验收也用同一格式：先记录原版本和会话状态，再执行用户原操作，保存该请求的响应和相同时刻服务端异常；确认原文/检查点是否推进。无法取得触发前提时停止于“待复现”，不能凭新版本没有报错判通过。每次遇到新问题由当前开发任务补齐条目和适用回归，后续修改由 Validation 路由重新发现；不增加定时扫描或常驻 AI 维护任务。
 
 本次自行发现的中文 token 低估与无效预算500实验，没有对应客户现场前提，保留在任务排除记录；不作为本批修复/通过项。新增测试优先保护已证实失效机制，不建通用测试平台、案例数据库或额外治理扫描器。
+
+## 打包链路回放
+
+Desktop反馈与NPM/源码行为不一致时，沿真实发布运行包取证；NPM返回409不是桌面未发生500的反证，没有找到日志也不是反证。同账号人工回复与带Agent签名的回复须按原文来源区分。
+
+```bash
+ELECTRON_RUN_AS_NODE=1 pnpm -C apps/desktop exec electron scripts/smoke/context-compaction.smoke.mjs --bundle <实际bundle.zip> --artifact-dir <结果目录>
+```
+
+已解压的正式包可用`--runtime-entry <runtime/dist/cli/app/index.js>`；旧基线可额外用`--fixture-install <缓存NPM安装目录>`保持对应持久化入口。脚本不下载包、不操作正常用户配置、不调用付费供应商。记录模型等待/工具执行的真实HTTP响应、异步合并、检查点、提供商拒绝后旧摘要/历史，以及模型收到的完整源记录。原适配器对429已存在最多9次HTTP尝试，须与重复压缩区分；不能把9次HTTP错误说成9个已安装摘要。
+
+2026-12-14同例：正式旧包500→候选JSON409/202；源在旧包被裁到524279字符、178条原文均缩短，候选651766字符、175条被覆盖源均完整。固定240000/50000预算未改。完整结果归任务交付记录，最终Windows及其它安装产物证据由同一正式发布owner补齐。

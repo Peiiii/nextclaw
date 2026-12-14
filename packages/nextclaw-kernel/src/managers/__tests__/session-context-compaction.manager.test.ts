@@ -8,9 +8,24 @@ import { AgentRunContextCompactionManager } from "@kernel/managers/agent-run-con
 import { NcpAgentSessionJournalStore } from "@kernel/stores/ncp-agent-session-journal.store.js";
 import { SessionRun } from "@kernel/managers/session-run.manager.js";
 import { buildContextCompactionTimelineNcpMessage } from "@kernel/features/context-compaction/index.js";
-import { SessionContextCompactionManager } from "@kernel/managers/session-context-compaction.manager.js";
+import { SessionContextCompactionManager, SessionContextCompactionError, isSessionContextCompactionError } from "@kernel/managers/session-context-compaction.manager.js";
 
 const SESSION_ID = "session-context-compaction";
+
+describe("compaction errors across bundled module copies", () => {
+  it.each(["SESSION_BUSY", "CONTEXT_COMPACTION_FAILED"])("recognizes a separate constructor's %s error", code => {
+    const error = Object.assign(new Error("Original failure"), { name: "SessionContextCompactionError", code });
+    expect(error).not.toBeInstanceOf(SessionContextCompactionError);
+    expect(isSessionContextCompactionError(error)).toBe(true);
+  });
+
+  it("does not absorb unknown errors or error-shaped payloads", () => {
+    expect(isSessionContextCompactionError(new Error("Upstream failure"))).toBe(false);
+    expect(isSessionContextCompactionError(Object.assign(new Error("Unknown"), { name: "SessionContextCompactionError", code: "UNKNOWN" }))).toBe(false);
+    expect(isSessionContextCompactionError(Object.assign(new Error("Different domain"), { code: "SESSION_BUSY" }))).toBe(false);
+    expect(isSessionContextCompactionError({ name: "SessionContextCompactionError", code: "SESSION_BUSY", message: "Not an Error" })).toBe(false);
+  });
+});
 
 function createHarness(params: {
   compactContext?: () => Promise<{

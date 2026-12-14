@@ -14,6 +14,8 @@ If you want the broader project information layer rather than just the latest up
 
 ## Latest
 
+- [2026-12-14 · NextClaw v0.60.1](./2026-12-14-nextclaw-v0-60-1)
+
 - [2026-12-10 · NextClaw v0.60.0](./2026-12-10-nextclaw-v0-60-0)
 
 - [2026-11-18 · NextClaw v0.59.11](./2026-11-18-nextclaw-v0-59-11)

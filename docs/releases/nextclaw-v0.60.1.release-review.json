@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "product": "nextclaw",
+  "version": "0.60.1",
+  "releaseType": "patch",
+  "surfaces": {
+    "docsSite": {
+      "decision": "updated",
+      "paths": [
+        "apps/docs/zh/notes/2026-12-14-nextclaw-v0-60-1.md",
+        "apps/docs/en/notes/2026-12-14-nextclaw-v0-60-1.md",
+        "apps/docs/public/release-notes/nextclaw-v0.60.1.json",
+        "apps/docs/zh/notes/index.md",
+        "apps/docs/en/notes/index.md",
+        "apps/docs/zh/guide/chat.md",
+        "apps/docs/en/guide/chat.md"
+      ]
+    },
+    "website": {
+      "decision": "not-needed",
+      "reason": "This patch repairs existing compaction behavior. Product positioning, pricing, and download entry points are unchanged."
+    },
+    "socialPost": {
+      "decision": "not-needed",
+      "reason": "Maintenance fixes are documented in the bilingual release notes and the customer issue; no separate social announcement is needed."
+    }
+  }
+}

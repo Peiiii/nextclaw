@@ -452,7 +452,7 @@ export type NcpSessionSkillsView = {
 };
 
 export type NcpSessionContextCompactionView = SessionContextCompactionResult;
-export type NcpSessionContextCompactionRequestView = SessionContextCompactionRequestResult;
+export type SessionContextCompactionRequestView = SessionContextCompactionRequestResult;
 
 export type ServerPathEntryView = {
   name: string;

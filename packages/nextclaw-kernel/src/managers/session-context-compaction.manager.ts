@@ -9,13 +9,11 @@ import { ContextCompactionSettingsSchema, CONTEXT_COMPACTION_INSTRUCTIONS_KEY, t
 import type { ConfigManager } from "./config.manager.js";
 import { DEFAULT_AGENT_RUNTIME_ENTRY_ID } from "@kernel/configs/agent-runtime.config.js";
 
-export type SessionContextCompactionErrorCode =
-  | "CONTEXT_COMPACTION_UNSUPPORTED"
-  | "CONTEXT_COMPACTION_FAILED"
-  | "NOTHING_TO_COMPACT"
-  | "SESSION_BUSY"
-  | "INVALID_COMPACTION_SETTINGS"
-  | "SESSION_NOT_FOUND";
+const SESSION_CONTEXT_COMPACTION_ERROR_CODES = [
+  "CONTEXT_COMPACTION_UNSUPPORTED", "CONTEXT_COMPACTION_FAILED", "NOTHING_TO_COMPACT",
+  "SESSION_BUSY", "INVALID_COMPACTION_SETTINGS", "SESSION_NOT_FOUND",
+] as const;
+export type SessionContextCompactionErrorCode = typeof SESSION_CONTEXT_COMPACTION_ERROR_CODES[number];
 
 export class SessionContextCompactionError extends Error {
   constructor(
@@ -30,7 +28,10 @@ export class SessionContextCompactionError extends Error {
 export function isSessionContextCompactionError(
   error: unknown,
 ): error is SessionContextCompactionError {
-  return error instanceof SessionContextCompactionError;
+  // Desktop bundles can contain distinct copies of this class. Its public error
+  // contract remains stable even when constructor identity does not.
+  return error instanceof Error && error.name === "SessionContextCompactionError"
+    && SESSION_CONTEXT_COMPACTION_ERROR_CODES.includes((error as SessionContextCompactionError).code);
 }
 
 export type SessionContextCompactionResult = {

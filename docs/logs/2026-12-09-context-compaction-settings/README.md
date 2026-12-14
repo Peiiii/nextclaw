@@ -6,6 +6,24 @@
 
 选择：内置四项设置，会话仅覆盖附加要求；插件复用对象级入口，不建设独立官方插件或摘要引擎接管。完整模板替换不在选定方案中。[最终设计](../../designs/2026-12-09-context-compaction-settings.design.md)。
 
+### 2026-12-14 正式桌面包复现、修复与全平台恢复
+
+客户已在[7650642505](https://github.com/Peiiii/nextclaw/issues/74#issuecomment-7650642505)提供429/内容审核日志，随后本人在[7685974538](https://github.com/Peiiii/nextclaw/issues/74#issuecomment-7685974538)、[7686016288](https://github.com/Peiiii/nextclaw/issues/74#issuecomment-7686016288)明确：模型/工具执行期间手动压缩稳定500，等待或重启后恢复；带“小魅”签名的是其Agent。先前未找到500日志不构成未发生的反证。
+
+正式v0.59.11-desktop.1的darwin-arm64运行包已下载并与manifest核对SHA256：b81e3877603f5323ac25777a6489329babf3979e9084edf3462687debae199ac。沿真实serve入口、240000/50000预算、200条中性历史，等待首token/真实exec期间各三次text/plain500，空闲200；同例正式NPM0.59.11为JSON409。桌面文件dist-BwNKUE1T.mjs第10409/73416行是两份错误类，第10417行guard检查第一份，第73434行manager抛第二份，第51660行controller因此漏接。隔离副本仅改变guard识别的构造器，六次请求变409，证明断点不是供应商慢或工具本身。
+
+修复原Kernel错误判定，按Error/name/既有错误码识别；联合类型从同一列表派生，未知错误仍不吸收。不改整个构建条件或增加通用500包装。新DTO改为SessionContextCompactionRequestView，旧已发布Ncp类型保留。源码定向76项通过（90秒慢例按成本不重复）、Kernel及server/SDK/UI tsc通过、完整本地bundle构建通过。
+
+实际Electron内置Node24.18.1的同例：旧包legacy及带async请求均500；候选legacy409，async四次202/同requestId，1次摘要、1个完成检查点、真实工具文件副作用1次、待办槽清除。429/内容拒绝从旧包500变为具体JSON409，旧检查点及12条历史内容保留。原适配器429最多9次HTTP尝试，未额外增加摘要容量重试。源在旧包524279字符/178条全部缩短，候选651766字符/175条全部完整并推进。最终结果与脚本日志在`/Users/peiwang/.codex/tmp/nextclaw-compaction-20261214/frozen-golden/`；它们是受控数据，不是客户私有journal，也不冒充Windows实机。
+
+补充前端回归：以前全文件两条滚动padding/icon测试未修改且失败；这次用实际运行包、headless Chrome、真实滚轮及鼠标点击复验滚动到底部，成功且pageerror=0（ui-scroll-receipt.json）。首次辅助脚本的无滚动内容、缺模块解析scope及程序化滚动自动回跟均属测试前提/操作问题，已修正，未当成产品缺陷或混入修复。未重复截图。
+
+实现Review：0error/2既有warning（SDK目录已有例外、server类型文件接近预算且行数未增）；lint、new-code治理、actionlint通过。主观检查跨打包错误合同、未知错误负例、同步兼容、单执行owner、CAS/取消/恢复与源完整性，无未关闭代码finding。新smoke属于已证实的Desktop产物合同回归（源码409、发布包500），不是把普通功能前序验收塞入publish；功能验证已独立完成。它在原Desktop owner上消费同一次构建，不另建平行CI构建；匹配架构四项动态执行，Windowsarm64交叉构建保留原产物门，不声称原生执行。
+
+版本选择0.60.1 patch：修复既有压缩操作及错误反馈，无独立新产品入口。全平台target=all要求同一冻结target内有结构化笔记及surface review，故在冻结前准备双语notes/JSON，社交与官网按维护更新明确not-needed；没有沿NPM-only/product的非阻塞内容分支拖延另一个已授权发布。dry-run计划22个发布包、41个验证闭包，旧0.60.0不重复发布。正式安装/GUI/更新通道/APT仍由一次parent CI完成后才能关闭CCS-12/13。
+
+已在[7699022759](https://github.com/Peiiii/nextclaw/issues/74#issuecomment-7699022759)向客户说明复现与根因，不再要求寻找旧500日志；验收完成前未宣称已发布。
+
 ### 2026-12-10 客户故障与完整发布补充
 
 21:54 CST 同例对照与测试集维护：新增[压缩回归测试集](../../testing/context-compaction-cases.md)，统一失效机制编号、证据边界与快/慢/人工成本分层。CC-001 fixture revision 1：正式0.59.11请求529178字符、failed/sourceTruncated=true，报 #74 原句；候选请求642231字符、compressed/sourceTruncated=false（context240000/reserve50000，200条中性工作窗口）。CC-003同一30秒SDK与35秒本地HTTP供应商：0.59.11在30008ms超时但后台最终compressed；候选60ms返回已接受，35192ms最终compressed。候选为当前worktree未发布源码（基于0f67d261），不是新的正式0.60.0。快集73通过/1个90秒慢例显式排除，耗时2.14秒；匹配8包tsc和SDK5/路由7/UI6项通过。JSON证据在`/tmp/nextclaw-compaction-failures-20261210/CC-{001,003}-{before,after}.json`，同一脚本可重跑。仅macOS/受控供应商包级结果，实际UI/Windows安装与最终Review仍未验收。
