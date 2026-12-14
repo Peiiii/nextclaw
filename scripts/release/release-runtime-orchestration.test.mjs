@@ -17,6 +17,33 @@ import {
 } from "./release-beta-runtime.mjs";
 import { verifyPublicRuntimeManifests } from "./release-runtime-manifest-verify.mjs";
 
+test("full release cancels only active push Desktop validation for its exact source", async () => {
+  const workflow = readFileSync(new URL("../../.github/workflows/release.yml", import.meta.url), "utf8");
+  const script = workflow.split("      - name: Let the formal Desktop build own this source\n")[1]
+    .split("          script: |\n")[1].split("\n  publish-npm:")[0].replace(/^ {12}/gm, "");
+  const cancelled = [];
+  const queries = [];
+  const base = { event: "push", head_branch: "master", head_sha: "frozen", status: "in_progress" };
+  const runs = [{ ...base, id: 1 }, { ...base, id: 2, status: "queued" },
+    { ...base, id: 3, head_sha: "other" }, { ...base, id: 4, event: "workflow_dispatch" },
+    { ...base, id: 5, status: "completed" }, { ...base, id: 6, head_branch: "feature" }];
+  for (const target of ["npm", "product", "all"]) {
+    const github = { rest: { actions: {
+      listWorkflowRuns: async args => { queries.push(args); return runs; },
+      cancelWorkflowRun: async ({ run_id }) => { cancelled.push(run_id); if (run_id === 2) throw Object.assign(new Error("Already completed"), {status: 409}); },
+      getWorkflowRun: async () => ({data: {status: "completed"}}),
+    } }, paginate: async (fn, args) => fn(args) };
+    await runInNewContext(`(async () => { ${script}\n })()`, {
+      github, context: { repo: { owner: "owner", repo: "repo" }, sha: "frozen", payload: { inputs: { target } } }, core: { notice: () => {} },
+    });
+    if (target !== "all") assert.deepEqual(cancelled, []);
+  }
+  assert.deepEqual(cancelled, [1, 2]);
+  assert.equal(queries.length, 1);
+  assert.equal(queries[0].workflow_id, "desktop-validate.yml");
+  assert.equal(queries[0].head_sha, "frozen");
+});
+
 async function runRuntimeRecoveryFixture(dependencyStates, { source = "frozen", failedStep = "Publish and verify stable Runtime channel", failedRun = 2 } = {}) {
   const workflow = readFileSync(new URL("../../.github/workflows/release-recovery.yml", import.meta.url), "utf8");
   const script = workflow.split("          script: |\n")[1].replace(/^ {12}/gm, "");
