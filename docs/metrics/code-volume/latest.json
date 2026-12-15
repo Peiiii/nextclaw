@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-14T17:17:00.874Z",
+  "generatedAt": "2026-12-15T21:34:55.561Z",
   "projectRoot": "/home/runner/work/nextclaw/nextclaw",
   "git": {
-    "sha": "bcede5a91dc2f11966af3e4848fd62b2577567ed",
+    "sha": "9c854d1eb1479256dee34c4616cb2ebb567f0bcc",
     "ref": "master"
   },
   "scope": {
@@ -34387,8 +34387,8 @@
     }
   ],
   "delta": {
-    "previousCodeLines": 312587,
-    "codeLines": 245,
-    "percent": 0.08
+    "previousCodeLines": 312832,
+    "codeLines": 0,
+    "percent": 0
   }
 }
