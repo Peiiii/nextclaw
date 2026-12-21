@@ -15,6 +15,7 @@ import { ServiceActionToolProvider } from "./providers/service-action-tool.provi
 import { ServiceAppJobToolProvider } from "./providers/service-app-job-tool.provider.js";
 import { ServiceAppAiCapabilityToolProvider } from "./providers/service-app-ai-capability-tool.provider.js";
 import { AppPackageDependencyToolProvider } from "./providers/app-package-dependency-tool.provider.js";
+import { McpToolProvider } from "./providers/mcp-tool.provider.js";
 import { ToolProviderRunContextService } from "./services/tool-provider-run-context.service.js";
 
 import { ResourceToolProvider } from "./providers/resource-tool.provider.js";
@@ -41,7 +42,10 @@ export class ToolProviderContribution extends Contribution {
     );
     return [
       new ResourceToolProvider(this.kernel.systemObjectReferenceManager),
-      new ShowContentToolProvider(this.kernel.eventBus, this.kernel.panelAppManager),
+      new ShowContentToolProvider(
+        this.kernel.eventBus,
+        this.kernel.panelAppManager,
+      ),
       new InboxDeliveryToolProvider(this.kernel.inboxDeliveryManager),
       new ObservationToolProvider(this.kernel.observations),
       new DesktopToolProvider(
@@ -49,7 +53,11 @@ export class ToolProviderContribution extends Contribution {
         this.kernel.extensions.getDesktopHost(),
         this.kernel.featureControls,
       ),
-      new CoreToolProvider(runContextService, this.kernel.getGatewayController, this.kernel.execRunner),
+      new CoreToolProvider(
+        runContextService,
+        this.kernel.getGatewayController,
+        this.kernel.execRunner,
+      ),
       new MessagingToolProvider(
         runContextService,
         this.kernel.channels,
@@ -78,7 +86,11 @@ export class ToolProviderContribution extends Contribution {
       ),
       new ServiceAppAiCapabilityToolProvider(this.kernel.serviceAppManager),
       new AppPackageDependencyToolProvider(this.kernel.appPackageManager),
-      new McpToolProvider(runContextService, this.kernel.mcpManager, this.kernel.featureControls),
+      new McpToolProvider(
+        runContextService,
+        this.kernel.mcpManager,
+        this.kernel.featureControls,
+      ),
     ];
   };
 }
