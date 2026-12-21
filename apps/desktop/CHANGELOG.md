@@ -1,5 +1,41 @@
 # @nextclaw/desktop
 
+## 0.0.314
+
+### Patch Changes
+
+- Updated dependencies [69b4517]
+  - nextclaw@0.60.1
+  - @nextclaw/core@0.18.12
+  - @nextclaw/kernel@0.19.14
+  - @nextclaw/server@0.23.26
+  - @nextclaw/channel-extension-dingtalk@0.2.61
+  - @nextclaw/channel-extension-discord@0.2.61
+  - @nextclaw/channel-extension-email@0.2.61
+  - @nextclaw/channel-extension-slack@0.2.61
+  - @nextclaw/channel-extension-telegram@0.2.61
+  - @nextclaw/channel-extension-wecom@0.2.61
+  - @nextclaw/channel-extension-whatsapp@0.2.61
+  - @nextclaw/harness@0.2.40
+
+## 0.0.313
+
+### Patch Changes
+
+- Updated dependencies [b2cf6f9]
+  - nextclaw@0.60.0
+  - @nextclaw/core@0.18.11
+  - @nextclaw/kernel@0.19.13
+  - @nextclaw/server@0.23.25
+  - @nextclaw/channel-extension-dingtalk@0.2.60
+  - @nextclaw/channel-extension-discord@0.2.60
+  - @nextclaw/channel-extension-email@0.2.60
+  - @nextclaw/channel-extension-slack@0.2.60
+  - @nextclaw/channel-extension-telegram@0.2.60
+  - @nextclaw/channel-extension-wecom@0.2.60
+  - @nextclaw/channel-extension-whatsapp@0.2.60
+  - @nextclaw/harness@0.2.39
+
 ## 0.0.312
 
 ### Patch Changes

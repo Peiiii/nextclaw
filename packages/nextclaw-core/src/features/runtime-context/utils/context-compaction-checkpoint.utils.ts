@@ -50,6 +50,10 @@ export type ContextCompactionCheckpoint = {
     targetSummaryTokens: number;
     sourceBatchCount?: number;
     sourceTruncated?: boolean;
+    sourceMaxChars?: number;
+    serializedSourceChars?: number;
+    estimatedFixedPromptTokens?: number;
+    providerInputTokenLimit?: number;
     failure?: string;
   };
   createdAt: string;

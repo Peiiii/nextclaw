@@ -8,9 +8,24 @@ import { AgentRunContextCompactionManager } from "@kernel/managers/agent-run-con
 import { NcpAgentSessionJournalStore } from "@kernel/stores/ncp-agent-session-journal.store.js";
 import { SessionRun } from "@kernel/managers/session-run.manager.js";
 import { buildContextCompactionTimelineNcpMessage } from "@kernel/features/context-compaction/index.js";
-import { SessionContextCompactionManager } from "@kernel/managers/session-context-compaction.manager.js";
+import { SessionContextCompactionManager, SessionContextCompactionError, isSessionContextCompactionError } from "@kernel/managers/session-context-compaction.manager.js";
 
 const SESSION_ID = "session-context-compaction";
+
+describe("compaction errors across bundled module copies", () => {
+  it.each(["SESSION_BUSY", "CONTEXT_COMPACTION_FAILED"])("recognizes a separate constructor's %s error", code => {
+    const error = Object.assign(new Error("Original failure"), { name: "SessionContextCompactionError", code });
+    expect(error).not.toBeInstanceOf(SessionContextCompactionError);
+    expect(isSessionContextCompactionError(error)).toBe(true);
+  });
+
+  it("does not absorb unknown errors or error-shaped payloads", () => {
+    expect(isSessionContextCompactionError(new Error("Upstream failure"))).toBe(false);
+    expect(isSessionContextCompactionError(Object.assign(new Error("Unknown"), { name: "SessionContextCompactionError", code: "UNKNOWN" }))).toBe(false);
+    expect(isSessionContextCompactionError(Object.assign(new Error("Different domain"), { code: "SESSION_BUSY" }))).toBe(false);
+    expect(isSessionContextCompactionError({ name: "SessionContextCompactionError", code: "SESSION_BUSY", message: "Not an Error" })).toBe(false);
+  });
+});
 
 function createHarness(params: {
   compactContext?: () => Promise<{
@@ -24,6 +39,8 @@ function createHarness(params: {
   const sessionRun = {
     applyEvents: vi.fn(async (_events: readonly NcpEndpointEvent[]) => undefined),
     isRunning: () => params.running ?? false,
+    isBusy: () => params.running ?? false,
+    runContextCompaction: async (work: () => Promise<unknown>) => work(),
   };
   const runtime = params.compactContext
     ? { compactContext: params.compactContext }
@@ -39,7 +56,7 @@ function createHarness(params: {
         sessionId: SESSION_ID,
       })),
       getSession: vi.fn(async () =>
-        params.exists === false ? null : { sessionId: SESSION_ID }),
+        params.exists === false ? null : { sessionId: SESSION_ID, metadata: { agentRuntimeId: "runtime-1" } }),
     } as never,
     {
       createSessionRun: vi.fn(async () => sessionRun),

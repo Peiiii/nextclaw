@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { FeishuConfigSchema as NextClawFeishuConfigSchema } from "@nextclaw/feishu-core";
 import { DEFAULT_WORKSPACE_PATH } from "./brand.config.js";
-import type { ConfigUiHints } from "../utils/config-schema-hints.utils.js";
-import type { ConfigActionManifest } from "../utils/config-actions.utils.js";
+import type { ConfigUiHints } from "@core/features/config/utils/config-schema-hints.utils.js";
+import type { ConfigActionManifest } from "@core/features/config/utils/config-actions.utils.js";
 
 const allowFrom = z.array(z.string()).default([]);
 const groupPolicySchema = z.enum(["open", "allowlist", "disabled"]);
@@ -528,7 +528,18 @@ export const SecretsConfigSchema = z.object({
   refs: z.record(SecretRefSchema).default({})
 });
 
+export const ContextCompactionSettingsSchema = z.object({
+  timeoutSeconds: z.number().int().min(1).max(2_147_483).default(300),
+  retainRecentRatio: z.number().min(0).max(0.35).default(0.16),
+  summaryMaxTokens: z.number().int().min(256).max(Number.MAX_SAFE_INTEGER).nullable().default(null),
+  instructions: z.string().default(""),
+}).strict();
+
+export type ContextCompactionSettings = z.infer<typeof ContextCompactionSettingsSchema>;
+export const CONTEXT_COMPACTION_INSTRUCTIONS_KEY = "context_compaction_instructions";
+
 export const ConfigSchema = z.object({
+  contextCompaction: ContextCompactionSettingsSchema.default({}),
   agents: AgentsConfigSchema.default({}),
   channels: ChannelsConfigSchema.default({}),
   providers: ProvidersConfigSchema.default({}),

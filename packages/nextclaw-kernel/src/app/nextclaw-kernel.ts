@@ -280,6 +280,7 @@ export class NextclawKernel {
       this.eventBus,
       this.sessionManager,
       this.sessionRunManager,
+      this.configManager,
     );
     this.plannedRestartRecovery = createKernelPlannedRestartRecovery(
       this, resolveKernelPlannedRestartRecoveryPath(options),

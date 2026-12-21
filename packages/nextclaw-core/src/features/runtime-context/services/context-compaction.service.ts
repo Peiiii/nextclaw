@@ -1,4 +1,4 @@
-import { InputBudgetPruner, estimateInputTokens } from "@core/features/agent/services/input-budget-pruner.service.js";
+import { InputBudgetPruner, estimateInputTokens } from "@core/features/agent/index.js";
 import { stripToModelInputMessage } from "./context-window-budget.service.js";
 import type { ContextCompactionCheckpoint } from "@core/features/runtime-context/utils/context-compaction-checkpoint.utils.js";
 
@@ -34,11 +34,12 @@ export type ContextCompactionPlan = {
   projectedTokenLimit: number;
   originalEstimatedTokens: number;
   retainLeadingSystemMessage: boolean;
+  conversationBudgetTokens: number;
 };
 
 const RETAINED_CURRENT_MESSAGE_COUNT = 1;
 const PRESERVED_USER_MESSAGE_MAX_TOKENS = 20_000;
-const SUMMARY_MAX_TOKENS = 4_000;
+const SUMMARY_AUTO_MAX_TOKENS = 16_000;
 const SUMMARY_MIN_TOKENS = 256;
 const SUMMARY_AVAILABLE_TOKEN_SHARE = 0.5;
 const SUMMARY_PROVIDER_OUTPUT_MARGIN = 512;
@@ -128,6 +129,7 @@ export class ContextCompactionService {
     projectedTokenLimit?: number;
     retainLatestMessage?: boolean;
     retainRecentTokens?: number;
+    retainRecentRatio?: number;
   }): ContextCompactionPlan | null => {
     const {
       compactionThresholdTokens,
@@ -139,6 +141,7 @@ export class ContextCompactionService {
       projectedTokenLimit = contextTokens,
       retainLatestMessage = true,
       retainRecentTokens = 0,
+      retainRecentRatio,
     } = params;
     const originalEstimate = this.inputBudgetPruner.estimate({
       messages: messages.map(stripToModelInputMessage),
@@ -159,7 +162,8 @@ export class ContextCompactionService {
     const availableTokens = Math.max(0, projectedTokenLimit - fixedInputTokens
       - estimateInputTokens(leadingSystemMessage ? [stripToModelInputMessage(leadingSystemMessage)] : []));
     const recentStart = recentTailStart(conversationMessages,
-      Math.min(retainRecentTokens, Math.floor(availableTokens * 0.35)));
+      Math.min(retainRecentRatio === undefined ? retainRecentTokens : Math.floor(availableTokens * retainRecentRatio),
+        Math.floor(availableTokens * 0.35)));
     const coveredMessageCount = Math.max(0, Math.min(recentStart, conversationMessages.length - retainedMessageCount));
     const retainedMessages = conversationMessages.slice(coveredMessageCount);
     const coveredMessages = conversationMessages.slice(0, coveredMessageCount);
@@ -180,6 +184,7 @@ export class ContextCompactionService {
       projectedTokenLimit,
       originalEstimatedTokens: originalEstimate.estimatedTokens,
       retainLeadingSystemMessage: Boolean(leadingSystemMessage),
+      conversationBudgetTokens: availableTokens,
     };
   };
 
@@ -188,6 +193,7 @@ export class ContextCompactionService {
     generateSummary: ContextCompactionSummaryGenerator;
     now?: Date;
     plan: ContextCompactionPlan;
+    summaryMaxTokens?: number | null;
   }): Promise<ContextCompactionResult> => {
     const { contextTokens, generateSummary, now, plan } = params;
     const {
@@ -223,7 +229,8 @@ export class ContextCompactionService {
       );
     }
     const targetSummaryTokens = Math.min(
-      SUMMARY_MAX_TOKENS,
+      params.summaryMaxTokens ?? Math.max(SUMMARY_MIN_TOKENS,
+        Math.min(SUMMARY_AUTO_MAX_TOKENS, Math.floor(plan.conversationBudgetTokens * 0.05))),
       Math.max(SUMMARY_MIN_TOKENS, Math.floor(availableSummaryTokens * SUMMARY_AVAILABLE_TOKEN_SHARE)),
     );
     const summaryProviderMaxTokens = Math.min(

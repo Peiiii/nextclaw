@@ -1,86 +1,21 @@
 export default {
-  "generatedAt": "2026-12-08T13:07:58.009Z",
+  "generatedAt": "2026-12-21T08:47:55.108Z",
   "hero": {
-    "currentLoc": 312233,
-    "testLoc": 136100,
-    "trackedFiles": 3351,
-    "recentCommitCount": 104,
+    "currentLoc": 312832,
+    "testLoc": 136534,
+    "trackedFiles": 3365,
+    "recentCommitCount": 53,
     "activeDays30": 28,
-    "recentReleaseCount": 18,
-    "latestReleaseDate": "2026-11-18",
-    "latestNoteDate": "2026-11-18",
+    "recentReleaseCount": 16,
+    "latestReleaseDate": "2026-12-14",
+    "latestNoteDate": "2026-12-14",
     "benchmarkName": "openclaw",
-    "benchmarkCodeLines": 4227289,
-    "basePercentOfBenchmark": 7.39,
-    "lighterByPercent": 92.61
+    "benchmarkCodeLines": 4363552,
+    "basePercentOfBenchmark": 7.17,
+    "lighterByPercent": 92.83
   },
   "trends": {
     "locDaily": [
-      {
-        "key": "2026-08-11",
-        "label": "08-11",
-        "value": 232581
-      },
-      {
-        "key": "2026-08-12",
-        "label": "08-12",
-        "value": 237050
-      },
-      {
-        "key": "2026-08-13",
-        "label": "08-13",
-        "value": 241252
-      },
-      {
-        "key": "2026-08-14",
-        "label": "08-14",
-        "value": 246846
-      },
-      {
-        "key": "2026-08-15",
-        "label": "08-15",
-        "value": 248999
-      },
-      {
-        "key": "2026-08-16",
-        "label": "08-16",
-        "value": 249135
-      },
-      {
-        "key": "2026-08-17",
-        "label": "08-17",
-        "value": 249169
-      },
-      {
-        "key": "2026-08-18",
-        "label": "08-18",
-        "value": 250702
-      },
-      {
-        "key": "2026-08-19",
-        "label": "08-19",
-        "value": 250767
-      },
-      {
-        "key": "2026-08-20",
-        "label": "08-20",
-        "value": 253889
-      },
-      {
-        "key": "2026-08-21",
-        "label": "08-21",
-        "value": 256445
-      },
-      {
-        "key": "2026-08-22",
-        "label": "08-22",
-        "value": 257622
-      },
-      {
-        "key": "2026-08-23",
-        "label": "08-23",
-        "value": 265497
-      },
       {
         "key": "2026-08-24",
         "label": "08-24",
@@ -615,6 +550,71 @@ export default {
         "key": "2026-12-08",
         "label": "12-08",
         "value": 312233
+      },
+      {
+        "key": "2026-12-09",
+        "label": "12-09",
+        "value": 312233
+      },
+      {
+        "key": "2026-12-10",
+        "label": "12-10",
+        "value": 312587
+      },
+      {
+        "key": "2026-12-11",
+        "label": "12-11",
+        "value": 312587
+      },
+      {
+        "key": "2026-12-12",
+        "label": "12-12",
+        "value": 312587
+      },
+      {
+        "key": "2026-12-13",
+        "label": "12-13",
+        "value": 312587
+      },
+      {
+        "key": "2026-12-14",
+        "label": "12-14",
+        "value": 312832
+      },
+      {
+        "key": "2026-12-15",
+        "label": "12-15",
+        "value": 312832
+      },
+      {
+        "key": "2026-12-16",
+        "label": "12-16",
+        "value": 312832
+      },
+      {
+        "key": "2026-12-17",
+        "label": "12-17",
+        "value": 312832
+      },
+      {
+        "key": "2026-12-18",
+        "label": "12-18",
+        "value": 312832
+      },
+      {
+        "key": "2026-12-19",
+        "label": "12-19",
+        "value": 312832
+      },
+      {
+        "key": "2026-12-20",
+        "label": "12-20",
+        "value": 312832
+      },
+      {
+        "key": "2026-12-21",
+        "label": "12-21",
+        "value": 312832
       }
     ],
     "testLocDaily": [
@@ -1672,74 +1672,74 @@ export default {
         "key": "2026-12-08",
         "label": "12-08",
         "value": 136100
+      },
+      {
+        "key": "2026-12-09",
+        "label": "12-09",
+        "value": 136100
+      },
+      {
+        "key": "2026-12-10",
+        "label": "12-10",
+        "value": 136371
+      },
+      {
+        "key": "2026-12-11",
+        "label": "12-11",
+        "value": 136371
+      },
+      {
+        "key": "2026-12-12",
+        "label": "12-12",
+        "value": 136371
+      },
+      {
+        "key": "2026-12-13",
+        "label": "12-13",
+        "value": 136371
+      },
+      {
+        "key": "2026-12-14",
+        "label": "12-14",
+        "value": 136534
+      },
+      {
+        "key": "2026-12-15",
+        "label": "12-15",
+        "value": 136534
+      },
+      {
+        "key": "2026-12-16",
+        "label": "12-16",
+        "value": 136534
+      },
+      {
+        "key": "2026-12-17",
+        "label": "12-17",
+        "value": 136534
+      },
+      {
+        "key": "2026-12-18",
+        "label": "12-18",
+        "value": 136534
+      },
+      {
+        "key": "2026-12-19",
+        "label": "12-19",
+        "value": 136534
+      },
+      {
+        "key": "2026-12-20",
+        "label": "12-20",
+        "value": 136534
+      },
+      {
+        "key": "2026-12-21",
+        "label": "12-21",
+        "value": 136534
       }
     ],
     "commitDaily": [
-      {
-        "key": "2026-11-09",
-        "label": "11-09",
-        "value": 2
-      },
-      {
-        "key": "2026-11-10",
-        "label": "11-10",
-        "value": 1
-      },
-      {
-        "key": "2026-11-11",
-        "label": "11-11",
-        "value": 1
-      },
-      {
-        "key": "2026-11-12",
-        "label": "11-12",
-        "value": 2
-      },
-      {
-        "key": "2026-11-13",
-        "label": "11-13",
-        "value": 11
-      },
-      {
-        "key": "2026-11-14",
-        "label": "11-14",
-        "value": 10
-      },
-      {
-        "key": "2026-11-15",
-        "label": "11-15",
-        "value": 5
-      },
-      {
-        "key": "2026-11-16",
-        "label": "11-16",
-        "value": 31
-      },
-      {
-        "key": "2026-11-17",
-        "label": "11-17",
-        "value": 14
-      },
-      {
-        "key": "2026-11-18",
-        "label": "11-18",
-        "value": 6
-      },
-      {
-        "key": "2026-11-19",
-        "label": "11-19",
-        "value": 1
-      },
-      {
-        "key": "2026-11-20",
-        "label": "11-20",
-        "value": 1
-      },
-      {
-        "key": "2026-11-21",
-        "label": "11-21",
-        "value": 1
-      },
       {
         "key": "2026-11-22",
         "label": "11-22",
@@ -1823,20 +1823,75 @@ export default {
       {
         "key": "2026-12-08",
         "label": "12-08",
+        "value": 1
+      },
+      {
+        "key": "2026-12-09",
+        "label": "12-09",
+        "value": 3
+      },
+      {
+        "key": "2026-12-10",
+        "label": "12-10",
+        "value": 12
+      },
+      {
+        "key": "2026-12-11",
+        "label": "12-11",
+        "value": 1
+      },
+      {
+        "key": "2026-12-12",
+        "label": "12-12",
+        "value": 1
+      },
+      {
+        "key": "2026-12-13",
+        "label": "12-13",
+        "value": 1
+      },
+      {
+        "key": "2026-12-14",
+        "label": "12-14",
+        "value": 10
+      },
+      {
+        "key": "2026-12-15",
+        "label": "12-15",
+        "value": 1
+      },
+      {
+        "key": "2026-12-16",
+        "label": "12-16",
+        "value": 1
+      },
+      {
+        "key": "2026-12-17",
+        "label": "12-17",
+        "value": 1
+      },
+      {
+        "key": "2026-12-18",
+        "label": "12-18",
+        "value": 1
+      },
+      {
+        "key": "2026-12-19",
+        "label": "12-19",
+        "value": 1
+      },
+      {
+        "key": "2026-12-20",
+        "label": "12-20",
+        "value": 1
+      },
+      {
+        "key": "2026-12-21",
+        "label": "12-21",
         "value": 0
       }
     ],
     "commitWeekly": [
-      {
-        "key": "2026-09-21",
-        "label": "09-21",
-        "value": 226
-      },
-      {
-        "key": "2026-09-28",
-        "label": "09-28",
-        "value": 247
-      },
       {
         "key": "2026-10-05",
         "label": "10-05",
@@ -1885,7 +1940,17 @@ export default {
       {
         "key": "2026-12-07",
         "label": "12-07",
-        "value": 2
+        "value": 21
+      },
+      {
+        "key": "2026-12-14",
+        "label": "12-14",
+        "value": 16
+      },
+      {
+        "key": "2026-12-21",
+        "label": "12-21",
+        "value": 0
       }
     ],
     "releaseMonthly": [
@@ -1947,7 +2012,7 @@ export default {
       {
         "key": "2026-12",
         "label": "12/26",
-        "value": 0
+        "value": 2
       }
     ]
   },
@@ -1955,30 +2020,30 @@ export default {
     "topScopes": [
       {
         "name": "packages/nextclaw-ui",
-        "codeLines": 76808,
-        "testCodeLines": 42975,
-        "files": 942,
+        "codeLines": 76994,
+        "testCodeLines": 43040,
+        "files": 949,
         "sharePercent": 24.6
       },
       {
         "name": "packages/nextclaw-kernel",
-        "codeLines": 52493,
-        "testCodeLines": 29012,
-        "files": 523,
-        "sharePercent": 16.8
+        "codeLines": 52789,
+        "testCodeLines": 29272,
+        "files": 525,
+        "sharePercent": 16.9
       },
       {
         "name": "packages/nextclaw-service",
-        "codeLines": 17127,
+        "codeLines": 17162,
         "testCodeLines": 9128,
-        "files": 175,
+        "files": 176,
         "sharePercent": 5.5
       },
       {
         "name": "packages/nextclaw-core",
-        "codeLines": 16943,
-        "testCodeLines": 7078,
-        "files": 187,
+        "codeLines": 16964,
+        "testCodeLines": 7126,
+        "files": 188,
         "sharePercent": 5.4
       },
       {
@@ -1993,13 +2058,13 @@ export default {
         "codeLines": 14221,
         "testCodeLines": 9636,
         "files": 150,
-        "sharePercent": 4.6
+        "sharePercent": 4.5
       },
       {
         "name": "packages/nextclaw-server",
-        "codeLines": 13729,
-        "testCodeLines": 11067,
-        "files": 162,
+        "codeLines": 13764,
+        "testCodeLines": 11121,
+        "files": 164,
         "sharePercent": 4.4
       },
       {
@@ -2012,11 +2077,29 @@ export default {
     ],
     "benchmark": {
       "name": "openclaw",
-      "benchmarkCodeLines": 4227289,
-      "basePercentOfBenchmark": 7.39,
-      "lighterByPercent": 92.61
+      "benchmarkCodeLines": 4363552,
+      "basePercentOfBenchmark": 7.17,
+      "lighterByPercent": 92.83
     },
     "recentReleaseBatches": [
+      {
+        "date": "2026-12-14",
+        "tagCount": 23,
+        "sampleTags": [
+          "@nextclaw/channel-extension-dingtalk@0.2.61",
+          "@nextclaw/channel-extension-discord@0.2.61",
+          "@nextclaw/channel-extension-email@0.2.61"
+        ]
+      },
+      {
+        "date": "2026-12-09",
+        "tagCount": 23,
+        "sampleTags": [
+          "@nextclaw/agent-chat-ui@0.12.5",
+          "@nextclaw/channel-extension-dingtalk@0.2.60",
+          "@nextclaw/channel-extension-discord@0.2.60"
+        ]
+      },
       {
         "date": "2026-11-18",
         "tagCount": 10,
@@ -2052,29 +2135,41 @@ export default {
           "@nextclaw/client-sdk@0.12.19",
           "@nextclaw/companion@0.2.76"
         ]
-      },
-      {
-        "date": "2026-11-12",
-        "tagCount": 22,
-        "sampleTags": [
-          "@nextclaw/channel-extension-dingtalk@0.2.58",
-          "@nextclaw/channel-extension-discord@0.2.58",
-          "@nextclaw/channel-extension-email@0.2.58"
-        ]
-      },
-      {
-        "date": "2026-10-19",
-        "tagCount": 32,
-        "sampleTags": [
-          "@nextclaw/channel-extension-dingtalk@0.2.57",
-          "@nextclaw/channel-extension-discord@0.2.57",
-          "@nextclaw/channel-extension-email@0.2.57"
-        ]
       }
     ]
   },
   "timeline": {
     "notes": [
+      {
+        "slug": "2026-12-14-nextclaw-v0-60-1",
+        "date": "2026-12-14",
+        "tags": [],
+        "en": {
+          "title": "2026-12-14 · NextClaw v0.60.1",
+          "description": "Fix long-session compaction failures and Desktop 500 errors, with compaction requests deferred to a safe step.",
+          "href": "/en/notes/2026-12-14-nextclaw-v0-60-1"
+        },
+        "zh": {
+          "title": "2026-12-14 · NextClaw v0.60.1",
+          "description": "修复长会话压缩失败和桌面端500，运行中的压缩请求可等待安全步骤执行。",
+          "href": "/zh/notes/2026-12-14-nextclaw-v0-60-1"
+        }
+      },
+      {
+        "slug": "2026-12-10-nextclaw-v0-60-0",
+        "date": "2026-12-10",
+        "tags": [],
+        "en": {
+          "title": "2026-12-10 · NextClaw v0.60.0",
+          "description": "Persist compaction deadlines, dynamic context budgets, and global or session priorities.",
+          "href": "/en/notes/2026-12-10-nextclaw-v0-60-0"
+        },
+        "zh": {
+          "title": "2026-12-10 · NextClaw v0.60.0",
+          "description": "保存压缩超时、动态上下文预算和全局或单会话保留重点。",
+          "href": "/zh/notes/2026-12-10-nextclaw-v0-60-0"
+        }
+      },
       {
         "slug": "2026-11-18-nextclaw-v0-59-11",
         "date": "2026-11-18",
@@ -3714,9 +3809,9 @@ export default {
   },
   "meta": {
     "locProfile": "source",
-    "locGeneratedAt": "2026-12-08T13:07:55.799Z",
+    "locGeneratedAt": "2026-12-21T08:47:53.216Z",
     "sourceCount": {
-      "notes": 86,
+      "notes": 88,
       "scopes": 8
     }
   }

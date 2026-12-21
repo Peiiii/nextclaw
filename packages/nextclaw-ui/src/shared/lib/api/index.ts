@@ -1,4 +1,5 @@
 export * from './utils/agents.utils';
+export * from './context-compaction-settings.utils';
 export * from './api-base';
 export * from './auth.types';
 export * from './utils/channel-auth.utils';

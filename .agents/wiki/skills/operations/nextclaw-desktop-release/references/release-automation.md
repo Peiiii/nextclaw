@@ -29,7 +29,7 @@ APT 直接索引同一 Release 的原始 `.deb`，不裁剪 seed、资源或二�
 - stable 的官网链接只在 release 与公开 channel 验证后更新；
 - shipped bits 改变时 launcher/runtime identity 与 asset/manifest 同步变化；
 - 隔离发布结果先闭合远程 `master`，再自动运行 `pnpm release:reconcile:mainline`；本地独有提交在隔离 worktree 合并验证，活跃 WIP 由 retry worker 保护并自动续跑，不要求用户手工 rebase。
-- standalone desktop 完成后报告 `DESKTOP_READY`；全平台由父 `release.yml` 在同一 run 汇总 `ALL_PLATFORMS_READY`，Delivery 只监控。
+- standalone desktop 完成后报告 `DESKTOP_READY`；全平台由父 `release.yml` 在同一 run 汇总 `ALL_PLATFORMS_READY`，Delivery 交付提交回执，不在线盯守。
 - closure 必须输出 `nextclaw.desktop-release/v1` 结构化观测，包含 workflow 总 wall time、各 job 时长与最慢 step；失败 run 也输出已完成阶段，作为后续发布复盘的统一事实源。
 
 网络/TLS、Pages 传播、Docker pull 或 upload stalled 先按恢复 reference 分类，不盲目改代码或创建新版本。

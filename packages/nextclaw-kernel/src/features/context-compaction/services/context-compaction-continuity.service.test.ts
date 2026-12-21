@@ -13,9 +13,45 @@ const summary = (detail = "Previous operations completed.") => ["# Compressed Wo
   "## Continuation Contract\n\nReport the result.\n<!-- nextclaw-essential-context-complete -->"].join("\n\n");
 const response = (content: string) => ({ content, finishReason: "stop", usage: {} });
 
+it.each([false, true])("advances issue #74's 240k/50k source window without the 512 KiB ceiling (prior recovery=%s)", async priorRecovery => {
+  const calls: Record<string, unknown>[][] = [];
+  const service = new ContextCompactionPreflightService({ resolveAgentProfileForRun: () => ({ contextTokens: 240_000, reservedContextTokens: 50_000 }) }, {
+    chat: async input => { calls.push(input.messages); return response(summary("Verified earlier work is complete; the next report remains pending.")); },
+  });
+  const messages: NcpMessage[] = Array.from({ length: 200 }, (_, index) => ({ id: `issue74-${index}`, sessionId: "issue74",
+    role: index === 199 ? "user" : "assistant", status: "final", timestamp: new Date(Date.UTC(2026, 11, 9, 0, index)).toISOString(),
+    parts: [{ type: "text", text: index === 199 ? "Continue the verified report." : "Diagnostic evidence and verified execution result. ".repeat(70) }] }));
+  if (priorRecovery) messages.unshift(buildContextCompactionTimelineNcpMessage({ sessionId: "issue74", messageId: "prior-recovery", checkpoint: {
+    version: 1, id: "old", status: "compressed", summary: "Older evidence remains archived.", coveredMessageCount: 5406, coveredSessionMessageCount: 5406,
+    coveredUntil: "2026-12-08T00:00:00.000Z", createdAt: "2026-12-08T00:00:00.000Z", updatedAt: "2026-12-08T00:00:00.000Z",
+    originalEstimatedTokens: 100, projectedEstimatedTokens: 20, recovery: { required: true, reason: "unresolved-archive", checkpointId: "old", archiveThrough: "2026-12-08T00:00:00.000Z" },
+  } }));
+  const input = { sessionId: "issue74", model: "test", inputMessages: [], sessionMessages: messages, requestMetadata: {}, storedMetadata: {} };
+  const finished = await service.finish(service.begin(input).pendingCompaction!);
+  const checkpoint = finished.timelineMessage!.metadata!.checkpoint as ContextCompactionCheckpoint;
+  expect(checkpoint.status).toBe("compressed");
+  expect(checkpoint.summaryDiagnostics).toMatchObject({ sourceTruncated: false, recovery: "provider-summary" });
+  expect(checkpoint.coveredSessionMessageCount).toBeGreaterThan(priorRecovery ? 5406 : 0);
+  expect(JSON.stringify(calls[0]).length).toBeGreaterThan(512 * 1024);
+  const installed = [...messages, finished.timelineMessage!];
+  for (let index = 0; index < 3; index++) expect(service.begin({ ...input, sessionMessages: installed }).pendingCompaction).toBeNull();
+  expect(calls).toHaveLength(1);
+  if (priorRecovery) expect(readContextRecoveryState(installed).required).toBe(true);
+});
+
+it("advances a usable automatic summary with shortened fields while keeping missing-source provenance", async () => {
+  const chat = vi.fn(async () => response(summary()));
+  const service = new ContextCompactionPreflightService({ resolveAgentProfileForRun: () => ({ contextTokens: 20_000, reservedContextTokens: 2_000,
+    contextCompaction: { timeoutSeconds: 300, retainRecentRatio: 0, summaryMaxTokens: null, instructions: "" } }) }, { chat });
+  const messages: NcpMessage[] = Array.from({ length: 20 }, (_, index) => ({ id: `limited-${index}`, sessionId: "limited", role: index === 19 ? "user" : "assistant",
+    status: "final", timestamp: new Date(Date.UTC(2026, 11, 9, 0, index)).toISOString(), parts: [{ type: "text", text: index === 19 ? "Continue." : "e".repeat(3200) }] }));
+  const finished = await service.finish(service.begin({ sessionId: "limited", model: "test", inputMessages: [], sessionMessages: messages, requestMetadata: {}, storedMetadata: {} }).pendingCompaction!);
+  expect(finished.timelineMessage?.metadata?.checkpoint).toMatchObject({ status: "compressed", summaryDiagnostics: { sourceTruncated: true, recovery: "provider-summary" }, recovery: { required: true } });
+});
+
 it("advances a manual checkpoint when bounded source fields were shortened without dropping records", async () => {
   const chat = vi.fn(async () => response(summary("Verified work from the bounded source.")));
-  const service = new ContextCompactionPreflightService({ resolveAgentProfileForRun: () => ({ contextTokens: 1_048_576, reservedContextTokens: 4_400 }) }, { chat });
+  const service = new ContextCompactionPreflightService({ resolveAgentProfileForRun: () => ({ contextTokens: 128_000, reservedContextTokens: 4_400 }) }, { chat });
   const messages: NcpMessage[] = Array.from({ length: 12 }, (_, index) => ({
     id: `source-${index}`, sessionId: "manual", role: index === 11 ? "user" : "assistant", status: "final",
     timestamp: new Date(Date.UTC(2026, 10, 17, 10, index)).toISOString(),

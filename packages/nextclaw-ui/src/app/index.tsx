@@ -78,6 +78,9 @@ const PrivacySettingsPage = lazy(async () => ({
   default: (await import("@/features/settings/pages/privacy-settings-page"))
     .PrivacySettingsPage,
 }));
+const ContextCompactionSettingsPage = lazy(async () => ({
+  default: (await import("@/features/settings/pages/context-compaction-settings-page")).ContextCompactionSettingsPage,
+}));
 const DesktopCapabilitiesPage = lazy(async () => ({
   default: (await import("@/features/desktop-capabilities/pages/desktop-capabilities-page"))
     .DesktopCapabilitiesPage,
@@ -206,6 +209,7 @@ const protectedRouteDefinitions: ProtectedRouteDefinition[] = [
     path: "/privacy",
     element: createLazyElement(<PrivacySettingsPage />),
   },
+  { path: "/context-compaction", element: createLazyElement(<ContextCompactionSettingsPage />) },
   {
     path: "/desktop-capabilities",
     element: createLazyElement(<DesktopCapabilitiesPage />),

@@ -356,6 +356,24 @@ Service App 的使用方式见 [Service Apps](/zh/guide/service-apps)；WASM 开
 
 声明了目录 scope 的 App 不会在安装时自动获得文件权限。用 `app permissions inspect <app-id>` 查看状态；用 `app permissions document grant <app-id> --scope <scope-id> --path <directory> --mode read|read-write` 授予或替换运行主机目录；用 `app permissions document revoke <app-id> --scope <scope-id>` 撤销。实际模式不能超过 App 声明的上限，授权变化会立即淘汰旧的 Runtime 挂载。
 
+## 上下文压缩设置
+
+内置 Native 运行时支持以下对象级命令；UI 的“设置 → 上下文压缩”使用同一管理入口。第三方插件可调用这些命令，不需要额外安装官方压缩插件。
+
+| 命令 | 能力 |
+| --- | --- |
+| `nextclaw context-compaction settings get` | 查询全局设置；加 `--session <id>` 查看该会话有效要求和来源 |
+| `nextclaw context-compaction settings set` | 保存 `--timeout-seconds`、`--retain-recent-ratio`、`--summary-max-tokens <tokens\|auto>`、`--instructions`；指定会话时只允许修改 instructions |
+| `nextclaw context-compaction settings reset` | 恢复全局默认；加 `--session <id>` 恢复会话继承 |
+
+```bash
+nextclaw context-compaction settings set --timeout-seconds 600 --retain-recent-ratio 0.2 --summary-max-tokens 12000 --json
+nextclaw context-compaction settings set --session <id> --instructions "保留实验参数、失败原因和未完成事项" --json
+nextclaw context-compaction settings reset --session <id> --json
+```
+
+默认总超时 300 秒，保留最近原文的预算比例为 16%。自动摘要目标按可用会话预算的 5% 计算，最多 16,000 token；显式上限覆盖自动目标，但不能突破实际可用空间。窗口容量按当前模型的配置估算。设置保存在用户数据中，升级保留，下次压缩生效。会话菜单中的“压缩要求”只覆盖本会话；保存空文本表示不附加要求，恢复全局则重新继承。附加要求不会替换内置模板或重新生成历史摘要。其它运行时自行管理压缩，这些设置不改变其行为。
+
 ## 自动化使用建议
 
 - 查询或管理命令支持 `--json` 时，脚本和 Agent 应优先使用机器可读输出。

@@ -509,9 +509,15 @@ export class NcpSessionRoutesController {
   readonly compactSessionContext = async (c: Context) => {
     const sessionId = decodeURIComponent(c.req.param("sessionId"));
     try {
-      return c.json(ok(
-        await this.options.kernel.sessionContextCompactionManager.compact(sessionId),
-      ));
+      const bodyText = await c.req.text();
+      let body: { mode?: unknown } = {};
+      try { if (bodyText.trim()) body = JSON.parse(bodyText); }
+      catch { return c.json(err("INVALID_REQUEST", "Compaction request must contain valid JSON."), 400); }
+      if (!body || typeof body !== "object" || (body.mode !== undefined && body.mode !== "async")) return c.json(err("INVALID_REQUEST", "Unsupported compaction request mode."), 400);
+      const result = body.mode === "async"
+        ? await this.options.kernel.sessionContextCompactionManager.request(sessionId)
+        : await this.options.kernel.sessionContextCompactionManager.compact(sessionId, c.req.raw.signal);
+      return c.json(ok(result), result.compacted ? 200 : 202);
     } catch (error) {
       if (!isSessionContextCompactionError(error)) {
         throw error;

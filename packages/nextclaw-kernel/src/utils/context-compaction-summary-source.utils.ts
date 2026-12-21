@@ -35,13 +35,15 @@ function serializeSource(messages: readonly RuntimeMessage[], textChars: number)
 /** Shrink verbose fields, never discard a message or break the outer JSON. */
 export function stringifyCompactionSource(messages: readonly RuntimeMessage[], maxChars: number, report?: (truncated: boolean) => void): string {
   if (messages.length === 0) return "[]";
+  const complete = serializeSource(messages, Number.MAX_SAFE_INTEGER);
+  if (complete.text.length <= maxChars) { report?.(false); return complete.text; }
   const minimal = serializeSource(messages, MIN_SOURCE_TEXT_CHARS);
   if (minimal.text.length > maxChars) {
-    throw new Error("Compaction source identities exceed the input budget; split the source before summarizing.");
+    throw new Error(`Compaction source identities exceed the input budget: records=${messages.length}, minimumSerializedChars=${minimal.text.length}, sourceMaxChars=${maxChars}.`);
   }
   let fitted = minimal;
   let lower = MIN_SOURCE_TEXT_CHARS;
-  let upper = maxChars;
+  let upper = Math.min(maxChars, complete.text.length);
   while (lower <= upper) {
     const limit = Math.floor((lower + upper) / 2);
     const candidate = serializeSource(messages, limit);

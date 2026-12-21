@@ -161,6 +161,7 @@ export function getSettingsNavSections(
         { target: "/appearance", label: translate("appearance"), icon: Palette },
         { target: "/updates", label: translate("updates"), icon: Download },
         { target: "/search", label: translate("searchChannels"), icon: Search },
+        { target: "/context-compaction", label: translate("compactionTitle"), icon: BrainCircuit },
         { target: "/keyboard-shortcuts", label: translate("keyboardShortcuts"), icon: Keyboard },
       ],
     },

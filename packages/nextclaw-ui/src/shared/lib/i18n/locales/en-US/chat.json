@@ -398,6 +398,8 @@
   "chatSlashCommandCompactContextDescription": "Summarize older messages to free context space in this session.",
   "chatSlashCommandCompactContextDetail": "Keeps the latest turn and the active task available for continuation.",
   "chatSlashCommandCompactContextSuccess": "Context compacted",
+  "chatSlashCommandCompactContextQueued": "Compaction requested. It will run after the current step finishes.",
+  "chatContextCompactionRunning": "Compacting context…",
   "chatSlashCommandCompactContextFailed": "Couldn't compact context",
   "chatSlashCommandUpdateSessionTitleTitle": "Update session title",
   "chatSlashCommandUpdateSessionTitleDescription": "Ask AI to create a concise title from this conversation and update the session.",

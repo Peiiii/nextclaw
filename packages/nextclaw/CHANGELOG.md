@@ -1,5 +1,45 @@
 # nextclaw
 
+## 0.60.1
+
+### Patch Changes
+
+- 69b4517: Fix usable context summaries being rejected at a fixed source-size limit. Scale source capacity with the configured context budget while preserving recovery evidence and incomplete-output protections.
+
+  Fix packaged Desktop compaction errors becoming plain-text 500 responses when separate bundled copies of an error class lose constructor identity. Preserve specific busy-session and provider-rejection errors.
+
+  Accept manual compaction from the UI without waiting for the summary HTTP request. Native sessions defer compaction until the current step finishes, preserve request status across refreshes, and prevent duplicate execution. The existing synchronous SDK method retains its completion contract.
+
+- Updated dependencies [69b4517]
+  - @nextclaw/core@0.18.12
+  - @nextclaw/kernel@0.19.14
+  - @nextclaw/server@0.23.26
+  - @nextclaw/mcp@0.3.62
+  - @nextclaw/nextclaw-ncp-runtime-stdio-client@0.3.62
+  - @nextclaw/remote@0.3.83
+  - @nextclaw/runtime@0.4.61
+  - @nextclaw/service@0.7.20
+  - @nextclaw/ncp-mcp@0.2.62
+
+## 0.60.0
+
+### Minor Changes
+
+- b2cf6f9: Add persistent Native context compaction settings for slow model providers and longer conversations. The default summary deadline is now 300 seconds, recent raw context and automatic summary budgets scale with the configured context window, and users can choose a larger summary limit. Global and per-session additional instructions are available in the UI and through `nextclaw context-compaction settings`, including restoring defaults or session inheritance.
+
+### Patch Changes
+
+- Updated dependencies [b2cf6f9]
+  - @nextclaw/core@0.18.11
+  - @nextclaw/kernel@0.19.13
+  - @nextclaw/server@0.23.25
+  - @nextclaw/service@0.7.19
+  - @nextclaw/mcp@0.3.61
+  - @nextclaw/nextclaw-ncp-runtime-stdio-client@0.3.61
+  - @nextclaw/remote@0.3.82
+  - @nextclaw/runtime@0.4.60
+  - @nextclaw/ncp-mcp@0.2.61
+
 ## 0.59.11
 
 ### Patch Changes

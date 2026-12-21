@@ -12,6 +12,7 @@ import {
   filterNcpChatModelOptionsBySessionType,
 } from '@/features/chat/features/ncp/utils/ncp-chat-query-derived.utils';
 import { adaptNcpSessionSummaries } from '@/features/chat/features/session/utils/ncp-session-adapter.utils';
+import { readSessionCompactionRequest } from '@/features/chat/features/session/utils/ncp-session-context-metadata.utils';
 import { resolveRecentSessionPreferenceSnapshot } from '@/features/chat/features/session/utils/chat-session-preference-governance.utils';
 import { useChatSessionTypeState } from '@/features/chat/features/session-type/hooks/use-chat-session-type-state';
 import { chatRecentModelsManager } from '@/features/chat/managers/chat-recent-models.manager';
@@ -128,6 +129,7 @@ export function useSessionConversationInputQuery(params: UseSessionConversationI
     config?.agents.defaults.workspace,
   );
 
+  const compactionRequest = useMemo(() => readSessionCompactionRequest(selectedSession?.metadata), [selectedSession?.metadata]);
   return useMemo(() => ({
     addDiscoveredModel,
     defaultModel: sessionTypeState.selectedSessionTypeOption?.recommendedModel ?? config?.agents.defaults.model,
@@ -142,10 +144,12 @@ export function useSessionConversationInputQuery(params: UseSessionConversationI
     providersView,
     refreshProviderModelCatalog,
     selectedSession,
+    ...(compactionRequest ? { compactionRequest } : {}),
     selectedSessionKey,
     sessionTypeState,
     skillRecords,
   }), [
+    compactionRequest,
     config?.agents.defaults.model,
     defaultProjectRoot,
     fallbackPreferredModel,

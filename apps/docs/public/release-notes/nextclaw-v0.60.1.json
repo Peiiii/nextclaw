@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "product": "NextClaw",
+  "version": "0.60.1",
+  "channel": "stable",
+  "releaseType": "patch",
+  "publishedAt": "2026-12-14",
+  "title": { "zh-CN": "NextClaw v0.60.1", "en-US": "NextClaw v0.60.1" },
+  "summary": {
+    "zh-CN": "修复长会话压缩和桌面500，运行中请求等待当前步骤后执行。",
+    "en-US": "Fix long-session compaction and Desktop 500 errors, with running requests deferred to the next safe step."
+  },
+  "links": { "html": {
+    "zh-CN": "https://docs.nextclaw.io/zh/notes/2026-12-14-nextclaw-v0-60-1",
+    "en-US": "https://docs.nextclaw.io/en/notes/2026-12-14-nextclaw-v0-60-1"
+  } },
+  "sections": [{
+    "kind": "fix",
+    "title": { "zh-CN": "更可靠的上下文压缩", "en-US": "More reliable context compaction" },
+    "items": [{
+      "title": { "zh-CN": "任务运行中请求压缩", "en-US": "Request compaction during a task" },
+      "body": {
+        "zh-CN": "Native会话先确认接收，在当前步骤结束后执行一次。等待和最终状态可在刷新后查看，修复桌面端将已知错误误报为500的问题。",
+        "en-US": "Native sessions confirm receipt and compact once after the current step. Waiting and final states survive refreshes. Desktop retains known error details instead of reporting a generic 500."
+      }
+    }, {
+      "title": { "zh-CN": "动态源容量与真实失败原因", "en-US": "Dynamic source capacity and accurate failures" },
+      "body": {
+        "zh-CN": "移除固定源字符硬上限，让可用摘要正常推进检查点并保留真实恢复证据。供应商限流或内容审核拒绝仍明确失败，旧摘要与原文保留。",
+        "en-US": "Remove the fixed source-character cap, advance usable summaries, and retain genuine recovery evidence. Provider rate limits and content-policy rejections remain explicit failures that preserve the previous summary and raw history."
+      }
+    }]
+  }, {
+    "kind": "compatibility",
+    "title": { "zh-CN": "保留已有设置和同步调用合同", "en-US": "Preserve settings and synchronous completion" },
+    "items": [{
+      "title": { "zh-CN": "已有配置继续生效", "en-US": "Existing configuration remains effective" },
+      "body": {
+        "zh-CN": "无需修改安装包或重置设置。旧同步SDK仍在实际完成后返回成功，异步入口只确认接收。",
+        "en-US": "No bundle edits or settings reset are required. The existing synchronous SDK method still waits for completion; asynchronous acceptance does not claim success."
+      }
+    }]
+  }]
+}

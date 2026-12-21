@@ -14,7 +14,7 @@ import { ConfigRoutesController } from "@nextclaw-server/features/config/index.j
 import { CronRoutesController } from "@nextclaw-server/features/cron/index.js";
 import { InboxDeliveriesRoutesController } from "@nextclaw-server/features/inbox-deliveries/index.js";
 import { NcpAssetRoutesController } from "@nextclaw-server/features/attachments/index.js";
-import { NcpSessionRoutesController } from "@nextclaw-server/features/sessions/index.js";
+import { NcpSessionRoutesController, ContextCompactionSettingsController } from "@nextclaw-server/features/sessions/index.js";
 import { McpMarketplaceController, mountMarketplaceRoutes, resolveMarketplaceBaseUrls, SkillMarketplaceController } from "@nextclaw-server/features/marketplace/index.js";
 import { McpRoutesController, mountMcpRoutes } from "@nextclaw-server/features/mcp/index.js";
 import { RemoteRoutesController } from "@nextclaw-server/features/remote-access/index.js";
@@ -50,6 +50,7 @@ function createUiRouteControllers(options: UiRouterOptions, authService: UiAuthS
     inboxDeliveries: new InboxDeliveriesRoutesController(kernel.inboxDeliveryManager),
     systemObjectReferences: new SystemObjectReferencesRoutesController(kernel.systemObjectReferenceManager),
     ncpSession: new NcpSessionRoutesController(options),
+    contextCompactionSettings: new ContextCompactionSettingsController(options),
     ncpAsset: new NcpAssetRoutesController(options),
     panelApps: new PanelAppsRoutesController(kernel.panelAppManager, {
       panelAppClientSdkScript,
@@ -414,6 +415,9 @@ class UiRouteRegistry {
       ["post", "/api/config/channels/:channel/auth/poll", config.pollChannelAuth],
       ["put", "/api/config/secrets", config.updateSecrets],
       ["put", "/api/config/product-analytics", config.updateProductAnalytics],
+      ["get", "/api/context-compaction/settings", this.controllers.contextCompactionSettings.get],
+      ["put", "/api/context-compaction/settings", this.controllers.contextCompactionSettings.set],
+      ["delete", "/api/context-compaction/settings", this.controllers.contextCompactionSettings.reset],
       ["put", "/api/config/runtime", config.updateRuntime],
       ["post", "/api/config/actions/:actionId/execute", config.executeAction],
     ]);
