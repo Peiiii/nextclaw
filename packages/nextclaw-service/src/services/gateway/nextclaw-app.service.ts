@@ -1,5 +1,8 @@
 import type { NextclawKernel } from "@nextclaw/kernel";
-import { logStartupTrace, measureStartupAsync } from "@nextclaw-service/utils/startup-trace.utils.js";
+import {
+  logStartupTrace,
+  measureStartupAsync,
+} from "@nextclaw-service/utils/startup-trace.utils.js";
 import type { ServiceGatewayManager } from "@nextclaw-service/managers/service-gateway.manager.js";
 import { resolveSystemdProcessSupervisor } from "@nextclaw-service/utils/runtime/process-supervisor.utils.js";
 
@@ -55,9 +58,15 @@ export class NextclawApp {
     );
     await measureStartupAsync(
       "service.deferred_startup.start_extensions",
-      async () => await this.kernel.extensions.start({ endpoint: this.gateway.uiStartup.endpoint }),
+      async () =>
+        await this.kernel.extensions.start({
+          endpoint: this.gateway.uiStartup.endpoint,
+        }),
     );
-    await measureStartupAsync("service.deferred_startup.start_channels", this.gateway.startDeferredChannels);
+    await measureStartupAsync(
+      "service.deferred_startup.start_channels",
+      this.gateway.startDeferredChannels,
+    );
     await measureStartupAsync(
       "service.deferred_startup.recover_planned_restart",
       async () => {
@@ -66,8 +75,8 @@ export class NextclawApp {
         const result = operationId
           ? await this.kernel.plannedRestartRecovery.recover(operationId)
           : resolveSystemdProcessSupervisor(process.env)
-            ? await this.kernel.plannedRestartRecovery.recoverFromSupervisor()
-            : await this.kernel.plannedRestartRecovery.recover(undefined);
+          ? await this.kernel.plannedRestartRecovery.recoverFromSupervisor()
+          : await this.kernel.plannedRestartRecovery.recover(undefined);
         if (result.status === "recovered") {
           console.log(
             `✓ Planned restart recovery: ${result.resumed} resumed, ${result.skipped} skipped, ${result.failed} failed`,
@@ -86,7 +95,21 @@ export class NextclawApp {
       error instanceof Error ? error.message : String(error),
     );
     console.error(
-      `UI NCP agent startup failed: ${error instanceof Error ? error.message : String(error)}`,
+      `UI NCP agent startup failed: ${
+        error instanceof Error ? error.message : String(error)
+      }`,
+    );
+    if (error instanceof Error && error.stack) {
+      console.error(`[DIAG] startup error stack: ${error.stack}`);
+    }
+    const cause =
+      error instanceof Error ? (error as { cause?: unknown }).cause : undefined;
+    console.error(
+      `[DIAG] startup error cause: ${
+        cause instanceof Error
+          ? `${cause.name}: ${cause.message}\n${cause.stack ?? ""}`
+          : String(cause)
+      }`,
     );
   };
 }
