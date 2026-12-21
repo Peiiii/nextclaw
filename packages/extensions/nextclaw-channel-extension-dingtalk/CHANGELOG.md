@@ -1,5 +1,19 @@
 # @nextclaw/channel-extension-dingtalk
 
+## 0.2.61
+
+### Patch Changes
+
+- Updated dependencies [69b4517]
+  - @nextclaw/core@0.18.12
+
+## 0.2.60
+
+### Patch Changes
+
+- Updated dependencies [b2cf6f9]
+  - @nextclaw/core@0.18.11
+
 ## 0.2.59
 
 ### Patch Changes

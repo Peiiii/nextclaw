@@ -26,7 +26,7 @@ export type AgentRuntimeRunOptions = {
 export type AgentRuntimeContextCompactionOptions = Pick<
   AgentRuntimeRunOptions,
   "session" | "sessionRun"
->;
+> & { signal?: AbortSignal };
 
 export type AgentRuntimeContextCompactionResult = {
   events: readonly NcpEndpointEvent[];

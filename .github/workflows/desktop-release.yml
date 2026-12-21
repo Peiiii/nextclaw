@@ -250,6 +250,8 @@ jobs:
         run: |
           $ErrorActionPreference = "Stop"
           $PSNativeCommandUseErrorActionPreference = $true
+          # Node starts Windows PowerShell 5.1; do not pass PowerShell 7 modules.
+          Remove-Item Env:PSModulePath -ErrorAction SilentlyContinue
           pnpm desktop:portable:verify -- --allow-renderer-only-titlebar-probe
 
       - name: Inspect Windows Portable archive
@@ -398,6 +400,24 @@ jobs:
           if (-not (Test-Path (Join-Path "apps/desktop" $manifestPath))) {
             throw "Update manifest was not written to apps/desktop/$manifestPath"
           }
+
+      - name: Verify compaction through the packaged runtime
+        # The Windows arm64 job cross-compiles on an x64 runner; native execution
+        # stays with its existing platform checks rather than claiming emulation.
+        if: matrix.platform != 'win32' || matrix.arch == 'x64'
+        env:
+          ELECTRON_RUN_AS_NODE: "1"
+        run: pnpm -C apps/desktop exec electron scripts/smoke/context-compaction.smoke.mjs --bundle-dir dist-bundles --artifact-dir "${{ runner.temp }}/compaction-smoke"
+
+      - name: Preserve compaction regression evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compaction-smoke-${{ matrix.platform }}-${{ matrix.arch }}
+          path: |
+            ${{ runner.temp }}/compaction-smoke/receipt.json
+            ${{ runner.temp }}/compaction-smoke/runtime.log
+          if-no-files-found: ignore
 
       - name: Archive desktop artifacts (Windows)
         if: matrix.platform == 'win32'
@@ -992,6 +1012,7 @@ jobs:
     needs: [publish-desktop-update-channels, publish-linux-apt-repo]
     if: ${{ always() && ((contains(inputs.release_tag, 'desktop-beta') && needs.publish-desktop-update-channels.result == 'success') || (!contains(inputs.release_tag, 'desktop-beta') && needs.publish-linux-apt-repo.result == 'success')) }}
     permissions:
+      actions: read
       contents: read
       pages: write
       id-token: write

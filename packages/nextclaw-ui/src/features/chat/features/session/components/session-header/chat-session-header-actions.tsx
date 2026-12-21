@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Braces, FolderOpen, PanelRightClose, PanelRightOpen, Trash2 } from 'lucide-react';
 import { IconActionButton, IconActionGroup } from '@/shared/components/ui/actions/icon-action-button';
 import { useChatSessionProject } from '@/features/chat/features/session/hooks/use-chat-session-project';
@@ -6,6 +6,7 @@ import { ChatSessionHeaderMenuItem } from './chat-session-header-menu-item';
 import { ChatSessionMoreActionsMenu } from './chat-session-more-actions-menu';
 import { ChatSessionMetadataDialog } from './chat-session-metadata-dialog';
 import { ChatSessionProjectDialog } from './chat-session-project-dialog';
+import { ChatSessionCompactionDialog } from './chat-session-compaction-dialog';
 import { t } from '@/shared/lib/i18n';
 
 type ChatSessionHeaderActionsProps = {
@@ -36,6 +37,8 @@ export function ChatSessionHeaderActions({
   const updateSessionProject = useChatSessionProject();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isMetadataDialogOpen, setIsMetadataDialogOpen] = useState(false);
+  const [isCompactionDialogOpen, setIsCompactionDialogOpen] = useState(false);
+  const moreActionsRef = useRef<HTMLButtonElement>(null);
   const [isProjectPending, setIsProjectPending] = useState(false);
   const isBusy = isDeletePending || isProjectPending;
 
@@ -80,6 +83,7 @@ export function ChatSessionHeaderActions({
         <ChatSessionMoreActionsMenu
           sessionKey={sessionKey}
           sessionTitle={sessionTitle}
+          triggerRef={moreActionsRef}
           disabled={isBusy}
         >
           <ChatSessionHeaderMenuItem
@@ -94,6 +98,7 @@ export function ChatSessionHeaderActions({
             onClick={() => setIsMetadataDialogOpen(true)}
             disabled={isBusy}
           />
+          <ChatSessionHeaderMenuItem icon={Braces} label={t('compactionSessionTitle')} onClick={() => setIsCompactionDialogOpen(true)} disabled={isBusy} />
           <ChatSessionHeaderMenuItem
             icon={Trash2}
             label={t('chatDeleteSession')}
@@ -119,6 +124,7 @@ export function ChatSessionHeaderActions({
             metadata={metadata}
             onOpenChange={setIsMetadataDialogOpen}
           />
+          {isCompactionDialogOpen ? <ChatSessionCompactionDialog sessionId={sessionKey} onOpenChange={setIsCompactionDialogOpen} onCloseFocus={() => moreActionsRef.current?.focus()} /> : null}
         </>
       ) : null}
     </IconActionGroup>

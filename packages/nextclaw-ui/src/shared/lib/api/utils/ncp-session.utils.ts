@@ -111,8 +111,8 @@ export async function updateNcpSession(
 // POST /api/ncp/sessions/:sessionId/context/compact
 export async function compactNcpSessionContext(
   sessionId: string,
-): Promise<{ compacted: true; sessionId: string }> {
-  return await nextclawClient.sessions.compactContext(sessionId);
+): ReturnType<typeof nextclawClient.sessions.requestContextCompaction> {
+  return await nextclawClient.sessions.requestContextCompaction(sessionId);
 }
 
 // DELETE /api/ncp/sessions/:sessionId

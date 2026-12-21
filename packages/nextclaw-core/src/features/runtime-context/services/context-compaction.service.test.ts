@@ -1,6 +1,34 @@
 import { describe, expect, it, vi } from "vitest";
 import { ContextCompactionService } from "./context-compaction.service.js";
 
+describe("dynamic compaction budgets", () => {
+  it("scales both raw retention and summary targets, while allowing a larger explicit summary", async () => {
+    const service = new ContextCompactionService();
+    const messages = Array.from({ length: 80 }, (_, index) => ({ role: "assistant", content: "detail ".repeat(500), ncp_message_id: `m-${index}` }));
+    const targets: number[] = [];
+    const retained: number[] = [];
+    for (const contextTokens of [32000, 128000, 1000000]) {
+      const plan = service.prepareForModelInput({ messages, contextTokens, projectedTokenLimit: contextTokens - 4000,
+        fixedInputTokens: 2000, compactionThresholdTokens: 0, retainRecentRatio: 0.16 });
+      expect(plan).not.toBeNull();
+      retained.push(plan!.retainedMessages.length);
+      await service.compactPreparedForModelInput({ contextTokens, plan: plan!, generateSummary: async input => {
+        targets.push(input.targetSummaryTokens);
+        expect(input.maxInputTokens + input.maxTokens).toBeLessThanOrEqual(contextTokens);
+        return "Verified task context.";
+      } });
+    }
+    expect(targets[0]).toBeLessThan(targets[1]!);
+    expect(targets[1]).toBeLessThan(targets[2]!);
+    expect(targets[2]).toBe(16000);
+    expect(retained[0]).toBeLessThan(retained[1]!);
+    expect(retained[1]).toBeLessThan(retained[2]!);
+    const plan = service.prepareForModelInput({ messages, contextTokens: 128000, compactionThresholdTokens: 0, retainRecentRatio: 0.16 });
+    await service.compactPreparedForModelInput({ contextTokens: 128000, plan: plan!, summaryMaxTokens: 12000,
+      generateSummary: async input => { expect(input.targetSummaryTokens).toBe(12000); return "More detailed verified context."; } });
+  });
+});
+
 function userMessage(id: string, content: string): Record<string, unknown> {
   return {
     role: "user",

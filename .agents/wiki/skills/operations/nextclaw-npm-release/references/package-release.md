@@ -16,7 +16,7 @@ stable NPM-only 的用户入口仍是“发布 NPM”。分钟级 version、stri
 
 `target=product` 的本地执行顺序也必须体现这条依赖关系：dry-run 通过、exact-SHA prepare 已排队或运行后立即 dispatch，并把 `NPM_READY` 作为第一个可报告完成点；正式 workflow 自行等待同一 SHA 的 NPM artifact，同时与 Runtime 预构建重叠。不要在 dispatch 前生成 release notes、配图、官网内容或 X 帖。内容准备只能在 owning workflow 已经接管 package 发布之后开始，且不得占用 Agent 对 NPM 失败恢复的关键路径。
 
-全平台 stable 单次 dispatch 同一 workflow 的 `target=all`。父 workflow 在 `NPM_READY` 与 `NEXTCLAW_STABLE_READY` 后调用 Desktop owner，并等待 `DESKTOP_READY` 才报告 `ALL_PLATFORMS_READY`；AI/本地 Delivery 只监控，不再顺序触发 product 与 desktop。failed-job rerun 复用成功上游 outputs；完整重跑仍由 publisher 的 identity/integrity precheck 保证不重复 publish。
+全平台 stable 单次 dispatch 同一 workflow 的 `target=all`。父 workflow 在 `NPM_READY` 与 `NEXTCLAW_STABLE_READY` 后调用 Desktop owner，并等待 `DESKTOP_READY` 才报告 `ALL_PLATFORMS_READY`；AI/本地 Delivery 提交并交付父回执即释放，不再顺序触发 product 与 desktop。父流程自动取消同一source的活跃push型desktop-validate，正式build/smoke消费实际发布产物，保留其它source和显式人工验证。failed-job rerun 复用成功上游 outputs；完整重跑仍由 publisher 的 identity/integrity precheck 保证不重复 publish。
 
 Agent 执行正式发布时默认把完整 stdout/stderr 写入临时日志，只向会话回传阶段、耗时、包数、最终摘要和失败附近的有限行；禁止把数万行 build/lint 输出整体送入上下文。日志保留到闭环完成，失败恢复仍使用原 checkpoint，不靠截断输出猜阶段。
 

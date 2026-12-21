@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import { spawnSync } from "node:child_process";
 import { mkdtemp, mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import os from "node:os";
 import { join } from "node:path";
@@ -15,6 +16,32 @@ import {
 function sha256(content) {
   return createHash("sha256").update(content).digest("hex");
 }
+
+test("Pages artifact wait accepts only the uploaded identity and stops after bounded reads", async () => {
+  const workflow = await readFile(new URL("../../.github/workflows/github-pages-deploy.yml", import.meta.url), "utf8");
+  const waitStep = workflow.split("      - name: Wait for uploaded artifact visibility\n")[1].split("      - name:")[0];
+  const script = waitStep.split("        run: |\n")[1].replace(/^ {10}/gm, "");
+  const root = await mkdtemp(join(os.tmpdir(), "nextclaw-pages-visibility-"));
+  try {
+    await writeFile(join(root, "gh"), `#!/bin/bash
+count=$(cat "$FIXTURE_COUNT")
+count=$((count + 1))
+echo "$count" > "$FIXTURE_COUNT"
+if (( count >= VISIBLE_AFTER )); then echo "$VISIBLE_ID"; fi
+`, { mode: 0o755 });
+    await writeFile(join(root, "sleep"), "#!/bin/sh\nexit 0\n", { mode: 0o755 });
+    for (const [visibleAfter, visibleId, expectedStatus, expectedReads] of [[2, "42", 0, 2], [99, "42", 1, 20], [1, "other", 1, 20]]) {
+      await writeFile(join(root, "count"), "0");
+      const result = spawnSync("bash", ["-c", script], { encoding: "utf8", env: { ...process.env,
+        PATH: `${root}:${process.env.PATH}`, FIXTURE_COUNT: join(root, "count"), VISIBLE_AFTER: String(visibleAfter),
+        VISIBLE_ID: visibleId, ARTIFACT_ID: "42", GITHUB_REPOSITORY: "owner/repo", GITHUB_RUN_ID: "1" } });
+      assert.equal(result.status, expectedStatus, result.stderr);
+      assert.equal(Number(await readFile(join(root, "count"), "utf8")), expectedReads);
+    }
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
 
 async function createFixture(packageContent = Buffer.from("nextclaw-debian-package-fixture")) {
   const root = await mkdtemp(join(os.tmpdir(), "nextclaw-pages-artifact-"));

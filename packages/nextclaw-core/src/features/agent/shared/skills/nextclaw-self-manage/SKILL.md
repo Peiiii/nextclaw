@@ -93,6 +93,9 @@ When the user reports missing messages, missing replies, intermittent failures, 
 
 ## High-frequency Intents
 
+- Native context compaction: `nextclaw context-compaction settings get --json`; persist changes with `settings set --timeout-seconds <seconds> --retain-recent-ratio <0..0.35> --summary-max-tokens <tokens|auto> --instructions <text> --json`. Defaults: 300 seconds, 16% raw retention, automatic summary budget (5% up to 16,000 tokens). Actual limits remain bounded by available context.
+- One session's compaction focus: add `--session <id>` to `settings get|set|reset`; only `--instructions` is writable at session scope. Empty text adds no focus; `reset` restores global inheritance. Read the result to verify source/support. Changes apply to the next compaction and survive upgrades; they do not replace the base template or control other runtimes.
+
 - CLI/runtime selected for this command: `nextclaw --version`
 - Runtime currently serving the local API: `nextclaw status --json` → `runtime.version`
 - Current installation and storage: `nextclaw status --json` → `instance` / `storage`

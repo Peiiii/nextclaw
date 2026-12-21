@@ -151,3 +151,24 @@ describe("ContextCompactionPreflightService summary budget", () => {
     expect(finishResult.contextWindow.usedContextTokens).toBeLessThanOrEqual(28_000);
   });
 });
+describe("compaction settings snapshot", () => {
+  it.each(["manual", "automatic"] as const)("snapshots global settings and session instructions for %s compaction", async trigger => {
+    const config = { contextCompaction: { timeoutSeconds: 600, retainRecentRatio: 0.2, summaryMaxTokens: 3000, instructions: "Global focus" } };
+    const chat = vi.fn(async () => ({ content: "Verified task; retain experimental parameters.", finishReason: "stop", usage: {} }));
+    const service = new ContextCompactionPreflightService({ resolveAgentProfileForRun: () => ({ contextTokens: 40000, reservedContextTokens: 4000, contextCompaction: config.contextCompaction }) }, { chat });
+    const messages: NcpMessage[] = Array.from({ length: 80 }, (_, index) => ({
+      id: `source-${index}`, sessionId: SESSION_ID, role: "assistant", status: "final",
+      timestamp: new Date(Date.UTC(2026, 11, 9, 0, index)).toISOString(), parts: [{ type: "text", text: "x".repeat(2000) }],
+    }));
+    const pending = service.begin({ model: "test-model", inputMessages: [], requestMetadata: {}, sessionId: SESSION_ID,
+      sessionMessages: messages, storedMetadata: { context_compaction_instructions: "Session experiment focus" }, trigger });
+    expect(pending.pendingCompaction).not.toBeNull();
+    config.contextCompaction.instructions = "Changed while running";
+    config.contextCompaction.summaryMaxTokens = 12000;
+    await service.finish(pending.pendingCompaction!);
+    const request = chat.mock.calls[0] as unknown as [{ messages: Record<string, unknown>[]; maxTokens: number }];
+    expect(JSON.stringify(request[0].messages)).toContain("Session experiment focus");
+    expect(JSON.stringify(request[0].messages)).not.toContain("Changed while running");
+    expect(request[0].maxTokens).toBeLessThanOrEqual(3512);
+  });
+});

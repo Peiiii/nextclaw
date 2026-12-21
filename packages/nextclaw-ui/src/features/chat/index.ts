@@ -10,6 +10,7 @@ export { ChatConversationPanel } from "./components/conversation/chat-conversati
 export { ChatConversationWorkspaceSection } from "./components/conversation/chat-conversation-workspace-section";
 export { ChatSidebar } from "./components/layout/chat-sidebar";
 export { ChatPresenterProvider } from "./components/providers/chat-presenter.provider";
+export { ChatSessionCompactionDialog } from "./features/session/components/session-header/chat-session-compaction-dialog";
 export { ChatRuntimeProvider } from "./components/providers/chat-runtime.provider";
 export { CHAT_SESSION_PANEL_RENDERERS } from './features/conversation/components/session-conversation-panel-tab';
 export { usePresenter } from "./components/providers/chat-presenter.provider";

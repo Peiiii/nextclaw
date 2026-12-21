@@ -45,6 +45,15 @@ describe("SessionsService.getUsage", () => {
 });
 
 describe("SessionsService.compactContext", () => {
+  it("CC-003 explicitly requests asynchronous compaction without claiming completion", async () => {
+    const accepted = { compacted: false as const, sessionId: "session / 1", requestId: "request-1", status: "queued" as const };
+    const post = vi.fn(async () => accepted);
+    const service = new SessionsService({ post } as never, { subscribeAll: vi.fn() } as never);
+
+    await expect(service.requestContextCompaction("session / 1")).resolves.toEqual(accepted);
+    expect(post).toHaveBeenCalledWith("/api/ncp/sessions/session%20%2F%201/context/compact", { mode: "async" });
+  });
+
   it("posts to the encoded session context action", async () => {
     const post = vi.fn(async () => ({
       compacted: true as const,

@@ -1,5 +1,6 @@
 import type {
   NcpSessionContextCompactionView,
+  SessionContextCompactionRequestView,
   NcpSessionSkillsView,
   SessionPatchUpdate,
   SessionListQuery,
@@ -174,6 +175,12 @@ export class SessionsService {
   ): Promise<NcpSessionContextCompactionView> => {
     return await this.requestService.post<NcpSessionContextCompactionView>(
       `/api/ncp/sessions/${encodeURIComponent(sessionId)}/context/compact`,
+    );
+  };
+
+  readonly requestContextCompaction = async (sessionId: string): Promise<SessionContextCompactionRequestView> => {
+    return await this.requestService.post<SessionContextCompactionRequestView>(
+      `/api/ncp/sessions/${encodeURIComponent(sessionId)}/context/compact`, { mode: "async" },
     );
   };
 

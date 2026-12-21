@@ -27,6 +27,7 @@ export type AgentRunContextCompactionInput = {
   tools?: readonly NcpTool[];
   overflow?: boolean;
   maxOutputTokens?: number;
+  trigger?: "automatic" | "manual";
 };
 
 export class AgentRunContextCompactionManager {
@@ -48,7 +49,7 @@ export class AgentRunContextCompactionManager {
   runPreflight = (
     input: AgentRunContextCompactionInput,
   ): AsyncIterable<NcpEndpointEvent> => {
-    return this.run(input, "automatic", input.phase ?? "pre-run");
+    return this.run(input, input.trigger ?? "automatic", input.phase ?? "pre-run");
   };
 
   runManual = async (
@@ -56,7 +57,7 @@ export class AgentRunContextCompactionManager {
   ): Promise<readonly NcpEndpointEvent[]> => {
     const events: NcpEndpointEvent[] = [];
     try {
-      for await (const event of this.run(input, "manual", "pre-run")) {
+      for await (const event of this.run(input, "manual", input.phase ?? "pre-run")) {
         events.push(event);
       }
     } catch (error) {
@@ -167,6 +168,11 @@ export class AgentRunContextCompactionManager {
       contextTokens: pending.contextTokens, estimatedInputTokens: pending.originalBudget.estimatedTokens,
       omittedSourceRanges: checkpoint?.source?.omittedRangeCount, sourceTruncated: diagnostics?.sourceTruncated,
       summaryOutcome: diagnostics?.recovery, providerInputTokens: diagnostics?.providerInputTokens,
+      providerInputTokensSource: "estimate", finishReason: diagnostics?.finishReason,
+      providerMaxOutputTokens: diagnostics?.providerMaxOutputTokens, rawSummaryTokens: diagnostics?.rawSummaryTokens,
+      installedSummaryTokens: diagnostics?.installedSummaryTokens, sourceMaxChars: diagnostics?.sourceMaxChars,
+      serializedSourceChars: diagnostics?.serializedSourceChars, estimatedFixedPromptTokens: diagnostics?.estimatedFixedPromptTokens,
+      providerInputTokenLimit: diagnostics?.providerInputTokenLimit, failure: diagnostics?.failure,
       providerReportedInputTokens: diagnostics?.providerUsage.prompt_tokens ?? diagnostics?.providerUsage.input_tokens,
       ...(contextLimit ? { providerContextLimit: Number(contextLimit[1]), providerRequestedTokens: Number(contextLimit[2]) } : {}),
     });

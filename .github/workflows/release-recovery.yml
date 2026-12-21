@@ -68,6 +68,34 @@ jobs:
                     retryable = resolved?.name === missing[1] && resolved?.version === missing[2];
                   }
                 }
+                if (!retryable && workflow === '.github/workflows/release.yml' &&
+                    job.name === 'publish stable Runtime channel' && job.steps?.some(step =>
+                      step.name === 'Publish and verify stable Runtime channel' && step.conclusion === 'failure')) {
+                  const {data: preparations} = await github.rest.actions.listWorkflowRuns({
+                    ...repo, workflow_id: 'npm-release-prepare.yml', head_sha: run.head_sha, per_page: 100});
+                  let dependency = preparations.workflow_runs.find(candidate =>
+                    candidate.head_sha === run.head_sha && candidate.head_branch === 'master' &&
+                    Date.parse(candidate.updated_at) >= Date.parse(job.started_at));
+                  const {data: log} = dependency ? await github.rest.actions.downloadJobLogsForWorkflowRun(
+                    {...repo, job_id: job.id}) : {data: null};
+                  if (typeof log !== 'string' || !log.includes(`Command failed: gh run watch ${dependency?.id} `)) dependency = null;
+                  if (dependency) {
+                    core.notice(`Waiting for exact-source preparation ${dependency.id}; its recovery owner controls retries.`);
+                    let lastTerminalAttempt = null;
+                    for (let poll = 0; poll < 120; poll++) {
+                      if (dependency.status === 'completed' && dependency.conclusion === 'success') {
+                        retryable = true;
+                        break;
+                      }
+                      if (dependency.status === 'completed') {
+                        if (lastTerminalAttempt === dependency.run_attempt) break;
+                        lastTerminalAttempt = dependency.run_attempt;
+                      }
+                      await new Promise(resolve => setTimeout(resolve, 45_000));
+                      ({data: dependency} = await github.rest.actions.getWorkflowRun({...repo, run_id: dependency.id}));
+                    }
+                  }
+                }
                 if (!retryable) {
                   core.notice(`No automatic recovery for unclassified failure: ${job.name}`);
                   return;
