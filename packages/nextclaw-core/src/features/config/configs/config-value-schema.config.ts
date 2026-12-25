@@ -538,6 +538,10 @@ export const ContextCompactionSettingsSchema = z.object({
 export type ContextCompactionSettings = z.infer<typeof ContextCompactionSettingsSchema>;
 export const CONTEXT_COMPACTION_INSTRUCTIONS_KEY = "context_compaction_instructions";
 
+export const CoreHealthConfigSchema = z.object({
+  autoDegrade: z.boolean().default(false)
+});
+
 export const ConfigSchema = z.object({
   contextCompaction: ContextCompactionSettingsSchema.default({}),
   agents: AgentsConfigSchema.default({}),
@@ -553,7 +557,8 @@ export const ConfigSchema = z.object({
   companion: CompanionConfigSchema.default({}),
   productAnalytics: ProductAnalyticsConfigSchema.default({}),
   tools: ToolsConfigSchema.default({}),
-  secrets: SecretsConfigSchema.default({})
+  secrets: SecretsConfigSchema.default({}),
+  coreHealth: CoreHealthConfigSchema.default({})
 });
 
 export type ConfigSchemaJson = Record<string, unknown>;
